@@ -12,6 +12,8 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as PlannerRouteImport } from './routes/planner'
 import { Route as ShareRouteImport } from './routes/share'
+import { Route as StationsRouteImport } from './routes/stations'
+import { Route as StationIdRouteImport } from './routes/station.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -28,35 +30,53 @@ const ShareRoute = ShareRouteImport.update({
   path: '/share',
   getParentRoute: () => rootRouteImport,
 } as any)
+const StationsRoute = StationsRouteImport.update({
+  id: '/stations',
+  path: '/stations',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StationIdRoute = StationIdRouteImport.update({
+  id: '/station/$id',
+  path: '/station/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/planner': typeof PlannerRoute
   '/share': typeof ShareRoute
+  '/stations': typeof StationsRoute
+  '/station/$id': typeof StationIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/planner': typeof PlannerRoute
   '/share': typeof ShareRoute
+  '/stations': typeof StationsRoute
+  '/station/$id': typeof StationIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/planner': typeof PlannerRoute
   '/share': typeof ShareRoute
+  '/stations': typeof StationsRoute
+  '/station/$id': typeof StationIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/planner' | '/share'
+  fullPaths: '/' | '/planner' | '/share' | '/stations' | '/station/$id'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/planner' | '/share'
-  id: '__root__' | '/' | '/planner' | '/share'
+  to: '/' | '/planner' | '/share' | '/stations' | '/station/$id'
+  id: '__root__' | '/' | '/planner' | '/share' | '/stations' | '/station/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   PlannerRoute: typeof PlannerRoute
   ShareRoute: typeof ShareRoute
+  StationsRoute: typeof StationsRoute
+  StationIdRoute: typeof StationIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -82,6 +102,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ShareRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/stations': {
+      id: '/stations'
+      path: '/stations'
+      fullPath: '/stations'
+      preLoaderRoute: typeof StationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/station/$id': {
+      id: '/station/$id'
+      path: '/station/$id'
+      fullPath: '/station/$id'
+      preLoaderRoute: typeof StationIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -89,6 +123,8 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   PlannerRoute: PlannerRoute,
   ShareRoute: ShareRoute,
+  StationsRoute: StationsRoute,
+  StationIdRoute: StationIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

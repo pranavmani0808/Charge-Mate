@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { SiteHeader } from "@/components/SiteHeader";
+import { Button } from "@/components/ui/button";
 import { ShieldCheck, Clock, Plug, IndianRupee, CalendarCheck } from "lucide-react";
 
 export const Route = createFileRoute("/share")({
@@ -27,11 +27,10 @@ const items = [
 function Share() {
   return (
     <div className="min-h-screen">
-      <SiteHeader />
-      <main className="mx-auto max-w-5xl px-4 py-12 md:px-6 md:py-16">
+      <main className="mx-auto w-full max-w-5xl px-4 py-9 md:px-6 md:py-10">
         <span className="label-mono inline-block border border-warn px-2 py-1 text-foreground">Coming later · Not yet available</span>
-        <h1 className="mt-5 max-w-2xl text-3xl font-semibold tracking-tight md:text-5xl">Share a home charger with drivers passing through.</h1>
-        <p className="mt-4 max-w-xl text-muted-foreground">We're designing a way for owners to offer their home charger on their own terms. Here's what it will cover — nothing on this page is functional yet.</p>
+        <h1 className="mt-5 max-w-2xl text-3xl font-semibold md:text-4xl">Share a home charger with drivers passing through.</h1>
+        <p className="mt-4 max-w-xl text-muted-foreground">A home charger should only be shared with its owner's explicit consent. Owners will choose access, time slots and terms; listing and booking are not available in this preview.</p>
 
         <div className="mt-10 grid border-t border-border md:grid-cols-2">
           {items.map(({ icon: I, t, d }) => (
@@ -49,7 +48,7 @@ function Share() {
               <div key={l}><div className="text-xs text-muted-foreground">{l}</div><div className="mt-1 h-10 border border-dashed border-input" /></div>
             ))}
           </div>
-          <button disabled className="mt-5 cursor-not-allowed bg-muted px-5 py-2.5 text-sm font-medium text-muted-foreground">List my charger — coming later</button>
+          <Button disabled variant="secondary" className="mt-5">List my charger — coming later</Button>
         </div>
         <Link to="/" className="mt-8 inline-block text-sm underline underline-offset-4 hover:text-moss">← Back to search</Link>
       </main>
