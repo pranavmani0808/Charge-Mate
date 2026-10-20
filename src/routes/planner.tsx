@@ -10,8 +10,8 @@ type Search = { from: string; to: string };
 
 export const Route = createFileRoute("/planner")({
   validateSearch: (s: Record<string, unknown>): Search => ({
-    from: typeof s.from === "string" ? s.from : "Chennai",
-    to: typeof s.to === "string" ? s.to : "Madurai",
+    from: typeof s["from"] === "string" ? s["from"] : "Chennai",
+    to: typeof s["to"] === "string" ? s["to"] : "Madurai",
   }),
   head: () => ({
     meta: [
@@ -171,7 +171,7 @@ function StationRow({ s, active, onClick }: { s: Station; active: boolean; onCli
           <div className="min-w-0">
             <div className="label-mono text-moss">{s.brand}</div>
             <div className="mt-0.5 truncate font-medium">{s.name}</div>
-            <div className="text-xs text-muted-foreground">{s.town} · km {s.km}</div>
+            <div className="text-xs text-muted-foreground">{s["to"]wn} · km {s.km}</div>
           </div>
           <div className="shrink-0 text-right">
             <div className="font-mono text-lg font-medium leading-none">{maxKw(s)}<span className="text-xs text-muted-foreground"> kW</span></div>
@@ -198,7 +198,7 @@ function StationDrawer({ s, onClose }: { s: Station; onClose: () => void }) {
           <div>
             <div className="label-mono text-moss">{s.brand}</div>
             <h2 className="mt-1 text-xl font-semibold tracking-tight">{s.name}</h2>
-            <p className="mt-1 flex items-center gap-1 text-sm text-muted-foreground"><MapPin className="size-3.5" />{s.town} · km {s.km} from Chennai</p>
+            <p className="mt-1 flex items-center gap-1 text-sm text-muted-foreground"><MapPin className="size-3.5" />{s["to"]wn} · km {s.km} from Chennai</p>
           </div>
           <button onClick={onClose} aria-label="Close details" className="grid size-8 place-items-center border border-border hover:border-foreground"><X className="size-4" /></button>
         </div>

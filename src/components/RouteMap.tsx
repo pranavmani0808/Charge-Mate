@@ -2,7 +2,7 @@ import { ROUTE_POINTS, TOWNS, type Station } from "@/lib/demo-data";
 
 const path = ROUTE_POINTS.map(([x, y], i) => `${i ? "L" : "M"}${x} ${y}`).join(" ");
 
-export function RouteMap({ stations, selectedId, onSelect, reversed }: { stations: Station[]; selectedId?: string; onSelect: (id: string) => void; reversed?: boolean }) {
+export function RouteMap({ stations, selectedId, onSelect, reversed }: { stations: Station[]; selectedId?: string | undefined; onSelect: (id: string) => void; reversed?: boolean }) {
   return (
     <div className="relative h-full w-full overflow-hidden border border-border bg-map-land">
       <svg viewBox="0 0 1000 640" preserveAspectRatio="xMidYMid meet" className="h-full w-full">
@@ -31,7 +31,7 @@ export function RouteMap({ stations, selectedId, onSelect, reversed }: { station
           </g>
         ))}
         {/* endpoints */}
-        {[ROUTE_POINTS[0], ROUTE_POINTS[ROUTE_POINTS.length - 1]].map(([x, y], i) => {
+        {([ROUTE_POINTS[0]!, ROUTE_POINTS[ROUTE_POINTS.length - 1]!] as [number, number][]).map(([x, y], i) => {
           const isStart = reversed ? i === 1 : i === 0;
           return isStart ? (
             <circle key={i} cx={x} cy={y} r="9" className="fill-background stroke-foreground" strokeWidth="4" />
