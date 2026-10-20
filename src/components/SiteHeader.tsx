@@ -13,7 +13,7 @@ export function Wordmark() {
 
 const nav = [
   { to: "/", label: "Explore" },
-  { to: "/route", label: "Route Planner" },
+  { to: "/route", label: "Route Planner", search: { from: "Chennai", to: "Madurai" } },
   { to: "/share", label: "Share a Charger" },
 ] as const;
 
@@ -27,6 +27,7 @@ export function SiteHeader() {
             <Link
               key={n.to}
               to={n.to}
+              search={"search" in n ? n.search : undefined}
               activeOptions={{ exact: true, includeSearch: false }}
               className="px-2.5 py-1.5 text-muted-foreground transition-colors hover:text-foreground data-[status=active]:text-foreground data-[status=active]:underline data-[status=active]:decoration-lime data-[status=active]:decoration-2 data-[status=active]:underline-offset-[6px] max-sm:[&:nth-child(1)]:hidden"
             >
