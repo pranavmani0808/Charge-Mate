@@ -42,9 +42,9 @@
 
 :root {
   --radius: 0.25rem;
-  --background: oklch(0.972 0.006 85);
+  --background: oklch(0.984 0.002 100);
   --foreground: oklch(0.22 0.008 250);
-  --card: oklch(0.988 0.004 85);
+  --card: oklch(1 0 0);
   --card-foreground: oklch(0.22 0.008 250);
   --popover: oklch(0.988 0.004 85);
   --popover-foreground: oklch(0.22 0.008 250);
@@ -58,7 +58,7 @@
   --accent-foreground: oklch(0.3 0.05 150);
   --destructive: oklch(0.55 0.18 30);
   --destructive-foreground: oklch(0.98 0 0);
-  --border: oklch(0.88 0.01 85);
+  --border: oklch(0.9 0.004 100);
   --input: oklch(0.86 0.01 85);
   --ring: oklch(0.55 0.08 145);
   --lime: oklch(0.89 0.2 125);
@@ -72,9 +72,17 @@
 }
 
 @layer base {
-  * { border-color: var(--color-border); }
-  :focus-visible { outline: 2px solid var(--color-ring); outline-offset: 2px; }
-  ::selection { background: var(--lime); color: var(--lime-foreground); }
+  * {
+    border-color: var(--color-border);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: var(--lime);
+    color: var(--lime-foreground);
+  }
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
@@ -86,6 +94,40 @@
 @utility label-mono {
   font-family: var(--font-mono);
   font-size: 0.6875rem;
-  letter-spacing: 0.06em;
+  letter-spacing: 0;
   text-transform: uppercase;
+}
+
+@layer base {
+  h1,
+  h2,
+  h3,
+  p,
+  a,
+  button {
+    letter-spacing: 0;
+  }
+  input[type="range"] {
+    accent-color: var(--moss);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@utility field-input {
+  width: 100%;
+  min-width: 0;
+  height: 2.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+  padding: 0 0.75rem;
+  font-size: 0.875rem;
+  color: var(--foreground);
 }

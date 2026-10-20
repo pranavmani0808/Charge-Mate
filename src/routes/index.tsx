@@ -1,85 +1,202 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { SiteHeader } from "@/components/SiteHeader";
+import { useState } from "react";
+import {
+  ArrowRight,
+  Search,
+  MapPin,
+  PlugZap,
+  Route as RouteIcon,
+  House,
+  ArrowUpRight,
+} from "lucide-react";
 import { SearchForm } from "@/components/SearchForm";
-import { BRANDS, CORRIDOR } from "@/lib/demo-data";
-
+import { StationCard } from "@/components/StationCard";
+import { Button } from "@/components/ui/button";
+import { STATIONS, BRANDS, CONNECTORS, POWER_TIERS } from "@/lib/demo-data";
+import { CITIES, pageMeta } from "@/lib/discovery";
+import plaza from "@/assets/charging-plaza.jpg";
 export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: "ChargeMate — Find the right EV charger along your Tamil Nadu journey" },
-      { name: "description", content: "Multi-brand EV charger discovery and route planning across Tamil Nadu. Design preview with demo data." },
-      { property: "og:title", content: "ChargeMate — EV charging along your route" },
-      { property: "og:description", content: "Plan Tamil Nadu road trips with multi-brand charger discovery. Design preview." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
-  component: Index,
+  head: () =>
+    pageMeta(
+      "Find your next charge in Tamil Nadu",
+      "Explore multi-brand EV charging stations and plan a Chennai to Madurai trip with illustrative local demo data.",
+    ),
+  component: Explore,
 });
-
-const steps = [
-  ["01", "Set your trip", "Origin and destination — city, landmark or address."],
-  ["02", "Filter what fits your car", "Connector, power tier, brand and opening hours."],
-  ["03", "Pick a stop", "Compare detour, indicative price and amenities in one list."],
-];
-
-function Index() {
+function Explore() {
+  const [city, setCity] = useState("");
+  const [connector, setConnector] = useState("");
+  const [power, setPower] = useState("");
+  const cities = CITIES.filter((c) => c.toLowerCase().includes(city.toLowerCase()));
   return (
-    <div className="min-h-screen">
-      <SiteHeader />
-      <main className="mx-auto max-w-7xl px-4 md:px-6">
-        <section className="grid gap-10 py-12 md:py-20 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
-          <div className="flex flex-col justify-center">
-            <p className="label-mono mb-5 flex items-center gap-2 text-moss"><span className="size-1.5 bg-lime" /> Tamil Nadu · Multi-brand</p>
-            <h1 className="text-4xl font-semibold leading-[1.05] tracking-tight md:text-6xl">
-              The right charger,<br />right where your<br />journey needs it.
-            </h1>
-            <p className="mt-5 max-w-md text-[17px] leading-relaxed text-muted-foreground">
-              ChargeMate brings stations from every major network onto one route — so you plan stops, not apps.
+    <main className="mx-auto w-full max-w-7xl px-5 pb-12 md:px-8">
+      <section className="border-b border-border pb-8 pt-9 md:pt-12">
+        <div className="mb-3 flex items-center gap-2 text-xs font-medium text-moss">
+          <MapPin className="size-3.5" />
+          Tamil Nadu, India
+        </div>
+        <h1 className="text-3xl font-semibold leading-tight md:text-4xl">Find your next charge.</h1>
+        <p className="mt-3 text-sm text-muted-foreground md:text-base">
+          Every network. One place to find a stop that fits your journey.
+        </p>
+        <div className="mt-7 max-w-5xl">
+          <SearchForm />
+        </div>
+      </section>
+      <section className="grid gap-8 py-8 lg:grid-cols-[1fr_340px] lg:gap-12">
+        <div>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <h2 className="text-xl font-semibold">Explore charging stations</h2>
+            <span className="text-xs text-muted-foreground">
+              {STATIONS.length} sample stations · {BRANDS.length} networks
+            </span>
+          </div>
+          <label className="relative mt-5 block">
+            <Search className="absolute left-3 top-3.5 size-4 text-muted-foreground" />
+            <input
+              aria-label="Search city or location"
+              className="field-input pl-10"
+              value={city}
+              onChange={(e) => setCity(e.target.value)}
+              placeholder="Search a city or location in Tamil Nadu"
+            />
+          </label>
+          <div className="mt-4 flex flex-wrap gap-2">
+            {CONNECTORS.slice(0, 3).map((c) => (
+              <Button
+                key={c}
+                variant={connector === c ? "secondary" : "outline"}
+                size="sm"
+                aria-pressed={connector === c}
+                onClick={() => setConnector(connector === c ? "" : c)}
+              >
+                <PlugZap />
+                {c}
+              </Button>
+            ))}
+            <span className="mx-1 hidden self-stretch border-l border-border sm:block" />
+            {POWER_TIERS.map((t) => (
+              <Button
+                key={t.id}
+                variant={power === t.id ? "secondary" : "outline"}
+                size="sm"
+                aria-pressed={power === t.id}
+                onClick={() => setPower(power === t.id ? "" : t.id)}
+              >
+                {t.label}
+              </Button>
+            ))}
+          </div>
+          <div className="mt-6 flex items-center justify-between border-b border-border pb-3">
+            <span className="label-mono text-muted-foreground">Browse by state</span>
+            <span className="text-xs font-medium text-moss">
+              Tamil Nadu <span className="ml-2 text-muted-foreground">Demo coverage</span>
+            </span>
+          </div>
+          <div className="mt-1 grid grid-cols-2 gap-x-5 md:grid-cols-3">
+            {cities.map((c) => {
+              const count = STATIONS.filter((s) => s.town === c).length;
+              return (
+                <Link
+                  key={c}
+                  to="/stations"
+                  search={{ q: c, connector, power, state: "Tamil Nadu" }}
+                  className="flex min-w-0 items-center justify-between gap-2 border-b border-border py-3 text-sm hover:text-moss"
+                >
+                  <span>{c}</span>
+                  <span className="flex items-center gap-2 text-xs text-muted-foreground">
+                    {count || "—"}
+                    <ArrowUpRight className="size-3.5" />
+                  </span>
+                </Link>
+              );
+            })}
+          </div>
+          {!cities.length && (
+            <p className="py-5 text-sm text-muted-foreground">
+              No matching city. Try Chennai or Madurai.
+            </p>
+          )}
+          <p className="mt-3 text-xs text-muted-foreground">
+            Counts are sample entries, not total station coverage.
+          </p>
+        </div>
+        <div className="overflow-hidden rounded-md border border-border bg-card">
+          <figure>
+            <img
+              src={plaza}
+              alt="Illustrative EV chargers at a Tamil Nadu-style roadside plaza"
+              width={1536}
+              height={1024}
+              className="aspect-[1.65] w-full object-cover"
+            />
+            <figcaption className="border-b border-border px-4 py-2 text-[10px] text-muted-foreground">
+              Illustrative image · not a listed station
+            </figcaption>
+          </figure>
+          <div className="p-5">
+            <span className="label-mono text-moss">Featured journey</span>
+            <h2 className="mt-2 text-xl font-semibold">Chennai → Madurai</h2>
+            <p className="mt-2 text-xs text-muted-foreground">
+              NH 32 / NH 38 · ~462 km · 7 h 40 min
+            </p>
+            <p className="mt-1 text-xs text-muted-foreground">Illustrative route figures</p>
+            <Button asChild variant="ghost" className="mt-4 h-auto p-0">
+              <Link to="/planner" search={{ from: "Chennai", to: "Madurai" }}>
+                Explore this route <ArrowRight />
+              </Link>
+            </Button>
+          </div>
+        </div>
+      </section>
+      <section className="border-t border-border py-8">
+        <div className="mb-5 flex items-center justify-between gap-3">
+          <div>
+            <h2 className="text-xl font-semibold">Along the highway</h2>
+            <p className="mt-1 text-xs text-muted-foreground">
+              A few stops on the Chennai–Madurai demo corridor.
             </p>
           </div>
-          <div className="flex flex-col justify-center">
-            <SearchForm />
-            <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground">
-              <span>Try:</span>
-              <Link to="/planner" search={{ from: "Chennai", to: "Madurai" }} className="underline-offset-4 hover:text-foreground hover:underline">Chennai → Madurai</Link>
-              <Link to="/planner" search={{ from: "Madurai", to: "Chennai" }} className="underline-offset-4 hover:text-foreground hover:underline">Madurai → Chennai</Link>
-              <Link to="/planner" search={{ from: "Coimbatore", to: "Ooty" }} className="underline-offset-4 hover:text-foreground hover:underline">Coimbatore → Ooty</Link>
-            </div>
-          </div>
-        </section>
-
-        <section className="grid border-y border-border md:grid-cols-3">
-          {steps.map(([n, t, d], i) => (
-            <div key={n} className={`py-6 md:px-6 ${i ? "border-t border-border md:border-l md:border-t-0" : "md:pl-0"}`}>
-              <span className="label-mono text-muted-foreground">{n}</span>
-              <h3 className="mt-2 font-semibold">{t}</h3>
-              <p className="mt-1 text-sm text-muted-foreground">{d}</p>
-            </div>
-          ))}
-        </section>
-
-        <section className="grid gap-8 py-12 md:grid-cols-[1fr_2fr]">
-          <div>
-            <p className="label-mono text-muted-foreground">Featured corridor</p>
-            <h2 className="mt-2 text-2xl font-semibold tracking-tight">{CORRIDOR.from} → {CORRIDOR.to}</h2>
-            <p className="mt-2 text-sm text-muted-foreground">{CORRIDOR.via} · ~{CORRIDOR.distanceKm} km · {CORRIDOR.driveTime} (illustrative)</p>
-          </div>
-          <div>
-            <p className="label-mono text-muted-foreground">Networks shown in this preview</p>
-            <ul className="mt-3 flex flex-wrap gap-2">
-              {BRANDS.map((b) => <li key={b} className="border border-border px-3 py-1.5 text-sm">{b}</li>)}
-            </ul>
-            <p className="mt-4 text-xs text-muted-foreground">Brand names are used as sample entries. Station details and availability in this preview are demo data, not verified or live.</p>
-          </div>
-        </section>
-      </main>
-      <footer className="border-t border-border">
-        <div className="mx-auto flex max-w-7xl flex-col justify-between gap-2 px-4 py-6 text-xs text-muted-foreground md:flex-row md:px-6">
-          <span>ChargeMate · Design preview</span>
-          <span>All stations, prices and availability are sample data.</span>
+          <Button asChild variant="ghost" size="sm">
+            <Link to="/stations" search={{ q: "", connector, power, state: "Tamil Nadu" }}>
+              All stations <ArrowRight />
+            </Link>
+          </Button>
         </div>
-      </footer>
-    </div>
+        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          {[STATIONS[0], STATIONS[2], STATIONS[5]]
+            .filter((s) => s !== undefined)
+            .map((s) => (
+              <StationCard key={s.id} station={s} />
+            ))}
+        </div>
+      </section>
+      <section className="grid gap-5 border-t border-border pt-7 md:grid-cols-2">
+        <div className="flex gap-4">
+          <RouteIcon className="mt-1 size-5 shrink-0 text-moss" />
+          <div>
+            <h3 className="text-sm font-semibold">Multiple brands, one journey</h3>
+            <p className="mt-2 text-sm text-muted-foreground">
+              Tata Power EZ, Statiq, ChargeZone, Zeon and Jio-bp pulse, together in this preview.
+            </p>
+          </div>
+        </div>
+        <Link to="/share" className="flex gap-4 hover:text-moss">
+          <House className="mt-1 size-5 shrink-0 text-moss" />
+          <div>
+            <div className="flex flex-wrap items-center gap-3">
+              <h3 className="text-sm font-semibold">Share a home charger</h3>
+              <span className="label-mono rounded-sm bg-accent px-2 py-1 text-moss">
+                Coming later
+              </span>
+            </div>
+            <p className="mt-2 text-sm text-muted-foreground">
+              Local charging, offered only with the owner’s consent.
+            </p>
+          </div>
+          <ArrowUpRight className="ml-auto size-4 shrink-0" />
+        </Link>
+      </section>
+    </main>
   );
 }

@@ -1,285 +1,408 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useEffect, useMemo, useState } from "react";
-import { ArrowLeft, X, MapPin, Navigation, SlidersHorizontal } from "lucide-react";
-import { SiteHeader } from "@/components/SiteHeader";
-import { SearchForm } from "@/components/SearchForm";
+import { useMemo, useState } from "react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  ArrowUpDown,
+  Battery,
+  CarFront,
+  ChevronDown,
+  Route as RouteIcon,
+  MapPin,
+  Zap,
+  X,
+} from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { RouteMap } from "@/components/RouteMap";
-import { BRANDS, CONNECTORS, CORRIDOR, POWER_TIERS, STATIONS, isDemoCorridor, maxKw, STATION_NUMBER, type Connector, type Station } from "@/lib/demo-data";
-
-type Search = { from: string; to: string };
-
+import { StationCard } from "@/components/StationCard";
+import { StationFilters } from "@/components/StationFilters";
+import { STATIONS, CORRIDOR, isDemoCorridor, maxKw, STATION_NUMBER } from "@/lib/demo-data";
+import { emptyFilters, matchesStation, demoStops, CITIES, pageMeta } from "@/lib/discovery";
 export const Route = createFileRoute("/planner")({
-  validateSearch: (s: Record<string, unknown>): Search => ({
+  validateSearch: (s: Record<string, unknown>) => ({
     from: typeof s["from"] === "string" ? s["from"] : "Chennai",
     to: typeof s["to"] === "string" ? s["to"] : "Madurai",
   }),
-  head: () => ({
-    meta: [
-      { title: "Route planner — ChargeMate" },
-      { name: "description", content: "Chargers along your route, with filters for connector, power and brand. Demo data preview." },
-      { property: "og:title", content: "Route planner — ChargeMate" },
-      { property: "og:description", content: "See EV chargers along Chennai → Madurai. Demo preview." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
-  component: RoutePage,
+  head: () =>
+    pageMeta(
+      "Trip planner",
+      "Explore a Chennai to Madurai EV trip with a large illustrative map, battery inputs and sample charging stops.",
+    ),
+  component: Planner,
 });
-
-type Sort = "route" | "detour" | "power";
-
-function toggle<T>(arr: T[], v: T) { return arr.includes(v) ? arr.filter((x) => x !== v) : [...arr, v]; }
-
-function Chip({ active, onClick, children }: { active: boolean; onClick: () => void; children: React.ReactNode }) {
+function Planner() {
+  const search = Route.useSearch();
   return (
-    <button onClick={onClick} aria-pressed={active} className={`border px-2.5 py-1 text-xs transition-colors ${active ? "border-foreground bg-foreground text-background" : "border-border bg-card text-foreground hover:border-foreground"}`}>
-      {children}
-    </button>
+    <Trip key={`${search.from}-${search.to}`} initialFrom={search.from} initialTo={search.to} />
   );
 }
-
-function RoutePage() {
-  const { from, to } = Route.useSearch();
-  const valid = isDemoCorridor(from, to);
-  const reversed = from.trim().toLowerCase().startsWith("madurai");
-
-  const [conn, setConn] = useState<Connector[]>([]);
-  const [power, setPower] = useState<string[]>([]);
-  const [brands, setBrands] = useState<string[]>([]);
-  const [openNow, setOpenNow] = useState(false);
-  const [avail, setAvail] = useState(false);
-  const [sort, setSort] = useState<Sort>("route");
-  const [selected, setSelected] = useState<string | undefined>();
-  const [detail, setDetail] = useState<Station | null>(null);
-  const [showFilters, setShowFilters] = useState(false);
-
-  const results = useMemo(() => {
-    let r = STATIONS.filter((s) =>
-      (!conn.length || s.connectors.some((c) => conn.includes(c.type))) &&
-      (!power.length || POWER_TIERS.some((t) => power.includes(t.id) && maxKw(s) >= t.min && maxKw(s) <= t.max)) &&
-      (!brands.length || brands.includes(s.brand)) &&
-      (!openNow || s.openNow) &&
-      (!avail || s.sampleAvailable > 0));
-    r = [...r].sort((a, b) =>
-      sort === "detour" ? a.detourKm - b.detourKm : sort === "power" ? maxKw(b) - maxKw(a) : reversed ? b.km - a.km : a.km - b.km);
-    return r;
-  }, [conn, power, brands, openNow, avail, sort, reversed]);
-
-  const activeCount = conn.length + power.length + brands.length + +openNow + +avail;
-  const clear = () => { setConn([]); setPower([]); setBrands([]); setOpenNow(false); setAvail(false); };
-  const select = (id: string) => { setSelected(id); setDetail(STATIONS.find((s) => s.id === id) ?? null); };
-
+function Trip({ initialFrom, initialTo }: { initialFrom: string; initialTo: string }) {
+  const [from, setFrom] = useState(initialFrom);
+  const [to, setTo] = useState(initialTo);
+  const [trip, setTrip] = useState({ from: initialFrom, to: initialTo });
+  const [model, setModel] = useState("Custom EV");
+  const [range, setRange] = useState(300);
+  const [battery, setBattery] = useState(80);
+  const [reserve, setReserve] = useState(10);
+  const [advanced, setAdvanced] = useState(false);
+  const [filters, setFilters] = useState({ ...emptyFilters });
+  const [sort, setSort] = useState("route");
+  const [selected, setSelected] = useState<string>();
+  const [applied, setApplied] = useState({ range: 300, battery: 80, reserve: 10 });
+  const valid = isDemoCorridor(trip.from, trip.to);
+  const reversed = trip.from.trim().toLowerCase().startsWith("madurai");
+  const stations = useMemo(
+    () =>
+      STATIONS.filter((s) => matchesStation(s, filters)).sort((a, b) =>
+        sort === "power"
+          ? maxKw(b) - maxKw(a)
+          : sort === "detour"
+            ? a.detourKm - b.detourKm
+            : reversed
+              ? b.km - a.km
+              : a.km - b.km,
+      ),
+    [filters, sort, reversed],
+  );
+  const plan = demoStops(applied.range, applied.battery, applied.reserve, reversed, stations);
+  const detail = stations.find((s) => s.id === selected);
+  const submit = (e: React.FormEvent) => {
+    e.preventDefault();
+    setTrip({ from, to });
+    setApplied({ range, battery, reserve });
+    setSelected(undefined);
+  };
   return (
-    <div className="flex min-h-screen flex-col">
-      <SiteHeader />
-      <div className="border-b border-border bg-background">
-        <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-3 md:px-6 lg:flex-row lg:items-center">
-          <Link to="/" className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground"><ArrowLeft className="size-4" /> Search</Link>
-          <div className="flex-1"><SearchForm key={from + to} initialFrom={from} initialTo={to} compact /></div>
+    <main className="mx-auto w-full max-w-7xl px-5 pb-10 pt-7 md:px-8">
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <Link
+            to="/"
+            className="mb-3 inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-moss"
+          >
+            <ArrowLeft className="size-3.5" />
+            Back to Explore
+          </Link>
+          <h1 className="text-3xl font-semibold">Plan your charging stops.</h1>
         </div>
+        <span className="label-mono text-muted-foreground">Trip planner · demo data</span>
       </div>
-
-      {!valid ? (
-        <EmptyCorridor from={from} to={to} />
-      ) : (
-        <main className="mx-auto grid w-full max-w-7xl flex-1 gap-0 lg:grid-cols-[1fr_440px]">
-          <section className="flex flex-col p-4 md:p-6 lg:pr-3">
-            <div className="mb-3 flex flex-wrap items-end justify-between gap-3">
-              <div>
-                <h1 className="text-2xl font-semibold tracking-tight">{from} → {to}</h1>
-                <p className="mt-1 text-sm text-muted-foreground">{CORRIDOR.via}</p>
-              </div>
-              <dl className="flex divide-x divide-border border border-border bg-card text-sm">
-                {[["Distance", `~${CORRIDOR.distanceKm} km`], ["Drive time", CORRIDOR.driveTime], ["Stations", `${results.length}`]].map(([k, v]) => (
-                  <div key={k} className="px-3 py-1.5"><dt className="label-mono text-muted-foreground">{k}</dt><dd className="font-mono font-medium">{v}</dd></div>
+      <div className="grid border-y border-border lg:grid-cols-[300px_1fr]">
+        <aside className="border-b border-border py-6 lg:border-b-0 lg:border-r lg:pr-6">
+          <form onSubmit={submit} className="space-y-5">
+            <h2 className="flex items-center gap-2 text-sm font-semibold">
+              <RouteIcon className="size-4 text-moss" />
+              Trip details
+            </h2>
+            <div className="relative space-y-3">
+              <label className="block text-xs font-medium">
+                From
+                <input
+                  aria-label="Origin"
+                  required
+                  list="trip-cities"
+                  className="field-input mt-1.5 pr-12"
+                  value={from}
+                  onChange={(e) => setFrom(e.target.value)}
+                />
+              </label>
+              <Button
+                type="button"
+                variant="outline"
+                size="icon"
+                className="absolute right-3 top-[53px] z-10 size-7"
+                title="Swap endpoints"
+                aria-label="Swap origin and destination"
+                onClick={() => {
+                  setFrom(to);
+                  setTo(from);
+                }}
+              >
+                <ArrowUpDown className="size-3" />
+              </Button>
+              <label className="block text-xs font-medium">
+                To
+                <input
+                  aria-label="Destination"
+                  required
+                  list="trip-cities"
+                  className="field-input mt-1.5 pr-12"
+                  value={to}
+                  onChange={(e) => setTo(e.target.value)}
+                />
+              </label>
+              <datalist id="trip-cities">
+                {CITIES.map((c) => (
+                  <option key={c} value={c} />
                 ))}
-              </dl>
+              </datalist>
             </div>
-            <p className="label-mono mb-3 flex items-center gap-2 text-muted-foreground"><span className="size-1.5 bg-warn" /> Route figures &amp; stations are illustrative demo data · not live</p>
-            <div className="h-[340px] md:h-[460px] lg:h-auto lg:flex-1 lg:min-h-[520px]">
-              <RouteMap stations={results} selectedId={selected} onSelect={select} reversed={reversed} />
+            <div className="space-y-4 border-t border-border pt-5">
+              <label className="block text-xs font-medium">
+                <span className="flex items-center gap-2">
+                  <CarFront className="size-3.5 text-muted-foreground" />
+                  Your EV
+                </span>
+                <select
+                  aria-label="EV model"
+                  className="field-input mt-2"
+                  value={model}
+                  onChange={(e) => setModel(e.target.value)}
+                >
+                  <option>Custom EV</option>
+                  <option>Tata Nexon EV</option>
+                  <option>MG ZS EV</option>
+                  <option>Hyundai Kona Electric</option>
+                </select>
+              </label>
+              <label className="block text-xs font-medium">
+                Driving range (km)
+                <input
+                  aria-label="Driving range"
+                  type="number"
+                  min="100"
+                  max="700"
+                  required
+                  className="field-input mt-1.5"
+                  value={range}
+                  onChange={(e) => setRange(Number(e.target.value))}
+                />
+              </label>
+              <p className="text-[11px] leading-relaxed text-muted-foreground">
+                Range is your own estimate, not a manufacturer specification.
+              </p>
+              <label className="block">
+                <span className="flex items-center justify-between text-xs font-medium">
+                  <span className="flex items-center gap-2">
+                    <Battery className="size-4 text-muted-foreground" />
+                    Current battery
+                  </span>
+                  <span className="font-mono text-sm">{battery}%</span>
+                </span>
+                <input
+                  aria-label="Current battery"
+                  type="range"
+                  min="10"
+                  max="100"
+                  step="5"
+                  value={battery}
+                  onChange={(e) => setBattery(Number(e.target.value))}
+                  className="mt-4 h-2 w-full"
+                />
+                <span className="mt-2 flex justify-between text-[10px] text-muted-foreground">
+                  <span>10%</span>
+                  <span>100%</span>
+                </span>
+              </label>
             </div>
-            <ProgressStrip stations={results} selectedId={selected} onSelect={select} reversed={reversed} from={from} to={to} />
+            <div className="border-t border-border pt-3">
+              <Button
+                type="button"
+                variant="ghost"
+                className="h-8 w-full justify-between px-0 text-xs"
+                aria-expanded={advanced}
+                onClick={() => setAdvanced(!advanced)}
+              >
+                Advanced options <ChevronDown className={advanced ? "rotate-180" : ""} />
+              </Button>
+              {advanced && (
+                <label className="mt-3 block text-xs font-medium">
+                  Arrival reserve
+                  <select
+                    aria-label="Arrival reserve"
+                    className="field-input mt-2"
+                    value={reserve}
+                    onChange={(e) => setReserve(Number(e.target.value))}
+                  >
+                    <option value="10">10%</option>
+                    <option value="15">15%</option>
+                    <option value="20">20%</option>
+                  </select>
+                  <span className="mt-2 block text-[11px] font-normal text-muted-foreground">
+                    Illustrative stops assume charging to 80%.
+                  </span>
+                </label>
+              )}
+            </div>
+            <Button type="submit" variant="lime" className="h-11 w-full">
+              Find charging stops <ArrowRight />
+            </Button>
+          </form>
+        </aside>
+        <section className="relative min-w-0 py-5 lg:pl-6">
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+            <h2 className="text-sm font-semibold">
+              {trip.from} → {trip.to}
+            </h2>
+            <span className="text-xs text-muted-foreground">
+              {valid ? CORRIDOR.via : "No sample corridor"}
+            </span>
+          </div>
+          {valid ? (
+            <>
+              <div className="h-[360px] md:h-[520px] lg:h-[560px]">
+                <RouteMap
+                  stations={stations}
+                  selectedId={selected}
+                  onSelect={setSelected}
+                  reversed={reversed}
+                />
+              </div>
+              {detail && (
+                <div className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-md border border-moss bg-card p-4">
+                  <div>
+                    <p className="text-xs text-moss">
+                      Stop {STATION_NUMBER[detail.id]} · {detail.brand}
+                    </p>
+                    <p className="mt-1 text-sm font-semibold">{detail.name}</p>
+                    <p className="mt-1 text-xs text-muted-foreground">
+                      {maxKw(detail)} kW · {detail.sampleAvailable}/{detail.sampleTotal} sample
+                      availability
+                    </p>
+                  </div>
+                  <div className="flex gap-2">
+                    <Button asChild size="sm" variant="outline">
+                      <Link to="/station/$id" params={{ id: detail.id }}>
+                        Station details <ArrowRight />
+                      </Link>
+                    </Button>
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      aria-label="Close selected station"
+                      onClick={() => setSelected(undefined)}
+                    >
+                      <X />
+                    </Button>
+                  </div>
+                </div>
+              )}
+            </>
+          ) : (
+            <div className="flex h-[400px] flex-col items-center justify-center border border-border bg-map-land px-6 text-center">
+              <MapPin className="size-8 text-moss" />
+              <h2 className="mt-4 text-xl font-semibold">No demo route for this journey</h2>
+              <p className="mt-3 max-w-sm text-sm text-muted-foreground">
+                This preview only covers Chennai ↔ Madurai. You can still browse all the sample
+                stations.
+              </p>
+              <Button
+                variant="outline"
+                className="mt-5"
+                onClick={() => {
+                  setFrom("Chennai");
+                  setTo("Madurai");
+                  setTrip({ from: "Chennai", to: "Madurai" });
+                }}
+              >
+                Try Chennai → Madurai
+              </Button>
+            </div>
+          )}
+        </section>
+      </div>
+      {valid && (
+        <>
+          <section className="grid gap-5 border-b border-border py-6 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              ["Trip distance", `~${CORRIDOR.distanceKm} km`, "Illustrative corridor"],
+              ["Driving time", CORRIDOR.driveTime, "Excludes charging · demo"],
+              ["Suggested stops", String(plan.stops.length), "Illustrative, not travel advice"],
+              [
+                "Starting range",
+                `${Math.round((applied.range * applied.battery) / 100)} km`,
+                "From your battery & range input",
+              ],
+            ].map(([label, value, note]) => (
+              <div key={label}>
+                <p className="text-xs text-muted-foreground">{label}</p>
+                <p className="mt-2 text-xl font-semibold">{value}</p>
+                <p className="mt-1 text-[11px] text-muted-foreground">{note}</p>
+              </div>
+            ))}
           </section>
-
-          <aside className="flex flex-col border-t border-border lg:border-l lg:border-t-0">
-            <div className="border-b border-border p-4">
-              <div className="flex items-center justify-between">
-                <button onClick={() => setShowFilters((v) => !v)} className="inline-flex items-center gap-2 text-sm font-medium lg:pointer-events-none">
-                  <SlidersHorizontal className="size-4" /> Filters {activeCount > 0 && <span className="bg-lime px-1.5 font-mono text-xs text-lime-foreground">{activeCount}</span>}
-                </button>
-                {activeCount > 0 && <button onClick={clear} className="text-xs text-muted-foreground underline-offset-4 hover:text-foreground hover:underline">Clear all</button>}
+          <section className="py-7">
+            <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 className="text-xl font-semibold">Charging stops along your route</h2>
+                <p className="mt-1 text-xs text-muted-foreground">
+                  {stations.length} sample stations · every price, detour and availability figure is
+                  demo data.
+                </p>
               </div>
-              <div className={`mt-4 space-y-4 ${showFilters ? "" : "hidden lg:block"}`}>
-                <FilterRow label="Connector">{CONNECTORS.map((c) => <Chip key={c} active={conn.includes(c)} onClick={() => setConn(toggle(conn, c))}>{c}</Chip>)}</FilterRow>
-                <FilterRow label="Power">{POWER_TIERS.map((t) => <Chip key={t.id} active={power.includes(t.id)} onClick={() => setPower(toggle(power, t.id))}>{t.label}</Chip>)}</FilterRow>
-                <FilterRow label="Brand">{BRANDS.map((b) => <Chip key={b} active={brands.includes(b)} onClick={() => setBrands(toggle(brands, b))}>{b}</Chip>)}</FilterRow>
-                <FilterRow label="Status">
-                  <Chip active={openNow} onClick={() => setOpenNow(!openNow)}>Open now (demo)</Chip>
-                  <Chip active={avail} onClick={() => setAvail(!avail)}>Available (demo)</Chip>
-                </FilterRow>
-              </div>
-            </div>
-            <div className="flex items-center justify-between border-b border-border px-4 py-2.5">
-              <span className="text-sm text-muted-foreground">{results.length} sample stations</span>
-              <label className="flex items-center gap-2 text-xs text-muted-foreground">Sort
-                <select value={sort} onChange={(e) => setSort(e.target.value as Sort)} className="border border-border bg-card px-2 py-1 text-xs text-foreground outline-none focus:border-foreground">
+              <label className="text-xs text-muted-foreground">
+                Sort{" "}
+                <select
+                  aria-label="Sort route stations"
+                  className="ml-2 h-9 border border-border bg-card px-2 text-foreground"
+                  value={sort}
+                  onChange={(e) => setSort(e.target.value)}
+                >
                   <option value="route">Along route</option>
                   <option value="detour">Shortest detour</option>
                   <option value="power">Highest power</option>
                 </select>
               </label>
             </div>
-            {results.length === 0 ? (
-              <div className="p-8 text-center">
-                <p className="font-medium">No stations match these filters</p>
-                <p className="mt-1 text-sm text-muted-foreground">Try removing a brand or lowering the power tier.</p>
-                <button onClick={clear} className="mt-4 border border-foreground px-4 py-2 text-sm hover:bg-foreground hover:text-background">Clear filters</button>
+            <div className="mb-6 border-y border-border py-4">
+              <StationFilters compact value={filters} onChange={setFilters} />
+            </div>
+            {plan.feasible && plan.stops.length > 0 && (
+              <div className="mb-5 flex flex-wrap items-center gap-2 text-xs">
+                <Zap className="size-4 text-moss" />
+                <span className="font-medium">Suggested sequence (demo):</span>
+                {plan.stops.map((s, i) => (
+                  <Button
+                    variant="secondary"
+                    size="sm"
+                    key={s.id}
+                    onClick={() => {
+                      setSelected(s.id);
+                      window.scrollTo({ top: 0, behavior: "smooth" });
+                    }}
+                  >
+                    {i + 1}. {s.town}
+                  </Button>
+                ))}
+              </div>
+            )}
+            {!plan.feasible && (
+              <p role="status" className="mb-5 border-l-2 border-warn bg-muted p-4 text-sm">
+                These inputs and filters leave a gap between sample stops. Try more battery, a
+                longer range, or fewer filters. This is not a verified charging plan.
+              </p>
+            )}
+            {stations.length ? (
+              <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+                {stations.map((s) => (
+                  <StationCard
+                    key={s.id}
+                    station={s}
+                    stop={STATION_NUMBER[s.id]}
+                    selected={selected === s.id}
+                    reversed={reversed}
+                    onSelect={() => {
+                      setSelected(s.id);
+                      window.scrollTo({ top: 0, behavior: "smooth" });
+                    }}
+                  />
+                ))}
               </div>
             ) : (
-              <ul className="lg:max-h-[calc(100vh-320px)] lg:overflow-y-auto">
-                {results.map((s) => <StationRow key={s.id} s={s} active={s.id === selected} onClick={() => select(s.id)} />)}
-              </ul>
+              <div className="py-10 text-center">
+                <h3 className="font-semibold">No stations match these filters</h3>
+                <Button
+                  variant="outline"
+                  className="mt-4"
+                  onClick={() => setFilters({ ...emptyFilters })}
+                >
+                  Clear filters
+                </Button>
+              </div>
             )}
-          </aside>
-        </main>
+          </section>
+        </>
       )}
-
-      {detail && <StationDrawer s={detail} onClose={() => setDetail(null)} />}
-    </div>
-  );
-}
-
-function FilterRow({ label, children }: { label: string; children: React.ReactNode }) {
-  return <div><div className="label-mono mb-1.5 text-muted-foreground">{label}</div><div className="flex flex-wrap gap-1.5">{children}</div></div>;
-}
-
-function Avail({ s }: { s: Station }) {
-  const none = s.sampleAvailable === 0;
-  return (
-    <span className="inline-flex items-center gap-1.5 text-xs">
-      <span className={`size-1.5 rounded-full ${none ? "bg-warn" : "bg-moss"}`} />
-      {s.sampleAvailable}/{s.sampleTotal} <span className="text-muted-foreground">sample availability</span>
-    </span>
-  );
-}
-
-function StationRow({ s, active, onClick }: { s: Station; active: boolean; onClick: () => void }) {
-  return (
-    <li>
-      <button onClick={onClick} className={`block w-full border-b border-border border-l-2 px-4 py-3.5 text-left outline-none transition-colors focus-visible:bg-card focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring ${active ? "border-l-lime bg-card" : "border-l-transparent hover:bg-card"}`}>
-        <div className="flex items-start justify-between gap-3">
-          <span className={`mt-0.5 grid size-6 shrink-0 place-items-center rounded-full font-mono text-xs font-semibold ${active ? "bg-lime text-foreground ring-2 ring-foreground" : "bg-moss text-background"}`}>{STATION_NUMBER[s.id]}</span>
-          <div className="min-w-0 flex-1">
-            <div className="label-mono text-moss">{s.brand}</div>
-            <div className="mt-0.5 truncate font-medium">{s.name}</div>
-            <div className="text-xs text-muted-foreground">{s.town} · km {s.km}</div>
-          </div>
-          <div className="shrink-0 text-right">
-            <div className="font-mono text-lg font-medium leading-none">{maxKw(s)}<span className="text-xs text-muted-foreground"> kW</span></div>
-            <div className="mt-1 text-xs text-muted-foreground">{[...new Set(s.connectors.map((c) => c.type))].join(" · ")}</div>
-          </div>
-        </div>
-        <div className="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-1 pl-9 text-xs">
-          <Avail s={s} />
-          <span className="text-muted-foreground">+{s.detourKm} km detour*</span>
-          <span className="text-muted-foreground">{s.priceLabel}*</span>
-          <span className="label-mono ml-auto border border-border px-1.5 py-0.5 text-muted-foreground">Demo data</span>
-        </div>
-      </button>
-    </li>
-  );
-}
-
-function StationDrawer({ s, onClose }: { s: Station; onClose: () => void }) {
-  useEffect(() => {
-    const k = (e: KeyboardEvent) => e.key === "Escape" && onClose();
-    window.addEventListener("keydown", k);
-    return () => window.removeEventListener("keydown", k);
-  }, [onClose]);
-  return (
-    <div className="fixed inset-0 z-50 flex justify-end" role="dialog" aria-modal="true" aria-label={s.name}>
-      <button aria-label="Close" onClick={onClose} className="absolute inset-0 bg-foreground/30 animate-in fade-in" />
-      <div className="relative flex h-full w-full max-w-md flex-col overflow-y-auto border-l border-border bg-background animate-in slide-in-from-right duration-200">
-        <button onClick={onClose} className="flex items-center gap-1.5 border-b border-border px-5 py-2.5 text-left text-xs text-muted-foreground hover:text-foreground"><ArrowLeft className="size-3.5" /> Back to results</button>
-        <div className="flex items-start justify-between border-b border-border p-5">
-          <div>
-            <span className="label-mono text-muted-foreground">Stop {STATION_NUMBER[s.id]} · </span>
-            <span className="label-mono text-moss">{s.brand}</span>
-            <h2 className="mt-1 text-xl font-semibold tracking-tight">{s.name}</h2>
-            <p className="mt-1 flex items-center gap-1 text-sm text-muted-foreground"><MapPin className="size-3.5" />{s.town} · km {s.km} from Chennai</p>
-          </div>
-          <button onClick={onClose} aria-label="Close details" className="grid size-8 place-items-center border border-border hover:border-foreground"><X className="size-4" /></button>
-        </div>
-        <div className="border-b border-warn/60 bg-muted px-5 py-2.5 text-xs">Sample entry for design preview — details and availability are not verified.</div>
-        <div className="space-y-6 p-5">
-          <section>
-            <h3 className="label-mono mb-2 text-muted-foreground">Connectors</h3>
-            <table className="w-full border border-border text-sm">
-              <thead className="bg-muted text-left text-xs text-muted-foreground"><tr><th className="px-3 py-2 font-medium">Type</th><th className="px-3 py-2 font-medium">Power</th><th className="px-3 py-2 text-right font-medium">Count</th></tr></thead>
-              <tbody>{s.connectors.map((c) => (
-                <tr key={c.type} className="border-t border-border"><td className="px-3 py-2">{c.type}</td><td className="px-3 py-2 font-mono">{c.kw} kW</td><td className="px-3 py-2 text-right font-mono">{c.count}</td></tr>
-              ))}</tbody>
-            </table>
-          </section>
-          <dl className="grid grid-cols-2 gap-px border border-border bg-border text-sm">
-            {[["Sample availability", `${s.sampleAvailable} of ${s.sampleTotal}`], ["Hours", s.hours], ["Indicative price", s.priceLabel], ["Route detour", `+${s.detourKm} km (est.)`]].map(([k, v]) => (
-              <div key={k} className="bg-background p-3"><dt className="text-xs text-muted-foreground">{k}</dt><dd className="mt-0.5 font-medium">{v}</dd></div>
-            ))}
-          </dl>
-          <section>
-            <h3 className="label-mono mb-2 text-muted-foreground">Amenities</h3>
-            <ul className="flex flex-wrap gap-1.5">{s.amenities.map((a) => <li key={a} className="border border-border px-2.5 py-1 text-sm">{a}</li>)}</ul>
-          </section>
-          <p className="text-xs text-muted-foreground">Freshness: Demo data · Prices and detours are placeholders.</p>
-        </div>
-        <div className="mt-auto flex gap-2 border-t border-border p-5">
-          <button onClick={onClose} className="flex flex-1 items-center justify-center gap-2 bg-lime px-4 py-3 text-sm font-semibold text-lime-foreground hover:bg-primary hover:text-lime">
-            <Navigation className="size-4" /> View route
-          </button>
-          <button onClick={onClose} className="border border-border px-4 py-3 text-sm hover:border-foreground">Back to results</button>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function EmptyCorridor({ from, to }: { from: string; to: string }) {
-  return (
-    <main className="mx-auto w-full max-w-xl flex-1 px-4 py-16 text-center">
-      <div className="mx-auto mb-6 h-px w-24 bg-foreground" />
-      <p className="label-mono text-muted-foreground">No demo route</p>
-      <h1 className="mt-3 text-2xl font-semibold tracking-tight">We don't have sample data for {from || "—"} → {to || "—"} yet</h1>
-      <p className="mt-3 text-muted-foreground">This preview covers the Chennai ↔ Madurai corridor only. Wider Tamil Nadu coverage will come with live data.</p>
-      <div className="mt-6 flex flex-wrap justify-center gap-2">
-        <Link to="/planner" search={{ from: "Chennai", to: "Madurai" }} className="bg-primary px-4 py-2.5 text-sm font-medium text-primary-foreground hover:bg-primary/90">Try Chennai → Madurai</Link>
-        <Link to="/" className="border border-border px-4 py-2.5 text-sm hover:border-foreground">Back to search</Link>
-      </div>
     </main>
-  );
-}
-
-function ProgressStrip({ stations, selectedId, onSelect, reversed, from, to }: { stations: Station[]; selectedId: string | undefined; onSelect: (id: string) => void; reversed: boolean; from: string; to: string }) {
-  const total = CORRIDOR.distanceKm;
-  const pos = (km: number) => ((reversed ? total - km : km) / total) * 100;
-  return (
-    <div className="mt-4 border border-border bg-card px-4 pb-3 pt-3">
-      <div className="mb-3 flex justify-between label-mono text-muted-foreground"><span>Route progress (demo)</span><span>km 0 – {total}</span></div>
-      <div className="relative mx-2 h-7">
-        <div className="absolute inset-x-0 top-1/2 h-0.5 -translate-y-1/2 bg-foreground" />
-        <span className="absolute left-0 top-1/2 size-3 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-foreground bg-background" />
-        <span className="absolute right-0 top-1/2 size-3 translate-x-1/2 -translate-y-1/2 bg-foreground" />
-        {stations.map((s) => {
-          const sel = s.id === selectedId;
-          return (
-            <button key={s.id} onClick={() => onSelect(s.id)} aria-label={`Stop ${STATION_NUMBER[s.id]}: ${s.name}`} style={{ left: `${pos(s.km)}%` }}
-              className={`absolute top-1/2 grid size-6 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full font-mono text-[10px] font-semibold outline-none transition-transform hover:scale-110 focus-visible:ring-2 focus-visible:ring-ring ${sel ? "z-10 bg-lime text-foreground ring-2 ring-foreground" : "border-2 border-card bg-moss text-background"}`}>
-              {STATION_NUMBER[s.id]}
-            </button>
-          );
-        })}
-      </div>
-      <div className="mt-2 flex justify-between text-xs font-medium"><span>{from}</span><span>{to}</span></div>
-    </div>
   );
 }
