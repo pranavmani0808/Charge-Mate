@@ -1,4 +1,4 @@
-import { ROUTE_POINTS, TOWNS, type Station } from "@/lib/demo-data";
+import { ROUTE_POINTS, STATION_NUMBER, TOWNS, type Station } from "@/lib/demo-data";
 
 const path = ROUTE_POINTS.map(([x, y], i) => `${i ? "L" : "M"}${x} ${y}`).join(" ");
 
@@ -43,15 +43,19 @@ export function RouteMap({ stations, selectedId, onSelect, reversed }: { station
           const sel = s.id === selectedId;
           return (
             <g key={s.id} onClick={() => onSelect(s.id)} className="cursor-pointer" role="button" aria-label={s.name}>
-              <circle cx={s.x} cy={s.y} r={sel ? 16 : 11} className={sel ? "fill-lime stroke-foreground" : "fill-moss stroke-background transition-all hover:fill-foreground"} strokeWidth={sel ? 3 : 2.5} />
-              <path d={`M${s.x + 1} ${s.y - 6} l-4 7 h3.5 l-1 5 l4.5 -7 h-3.5z`} className={sel ? "fill-foreground" : "fill-background"} pointerEvents="none" />
+              <circle cx={s.x} cy={s.y} r={sel ? 15 : 11} className={sel ? "fill-lime stroke-foreground" : "fill-moss stroke-background transition-colors hover:fill-foreground"} strokeWidth={sel ? 3 : 2.5} />
+              <text x={s.x} y={s.y + 4} textAnchor="middle" fontSize={sel ? 13 : 11} fontWeight="600" className={`font-mono ${sel ? "fill-foreground" : "fill-background"}`} pointerEvents="none">{STATION_NUMBER[s.id]}</text>
             </g>
           );
         })}
       </svg>
+      <div className="label-mono absolute right-3 top-3 hidden border border-border bg-background/95 px-2 py-1 text-muted-foreground sm:block">Tamil Nadu · NH 32 / NH 38 corridor</div>
       <div className="label-mono absolute left-3 top-3 border border-border bg-background/95 px-2 py-1 text-muted-foreground">Illustrative demo map · not to scale</div>
-      <div className="absolute bottom-3 left-3 flex gap-3 border border-border bg-background/95 px-3 py-2 text-xs text-muted-foreground">
-        <span className="flex items-center gap-1.5"><span className="size-2.5 rounded-full bg-moss" /> Sample station</span>
+      <div className="absolute bottom-3 left-3 flex flex-wrap gap-x-3 gap-y-1 border border-border bg-background/95 px-3 py-2 text-xs text-muted-foreground">
+        <span className="flex items-center gap-1.5"><span className="grid size-4 place-items-center rounded-full bg-moss font-mono text-[9px] text-background">1</span> Sample station</span>
+        <span className="flex items-center gap-1.5"><span className="size-3 rounded-full border-2 border-foreground bg-lime" /> Selected</span>
+        <span className="flex items-center gap-1.5"><span className="size-2.5 rounded-full border-2 border-foreground" /> Start</span>
+        <span className="flex items-center gap-1.5"><span className="size-2.5 bg-foreground" /> End</span>
         <span className="flex items-center gap-1.5"><span className="h-1 w-4 bg-foreground" /> Route</span>
       </div>
     </div>

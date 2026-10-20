@@ -125,3 +125,8 @@ export const isDemoCorridor = (from: string, to: string) => {
   const ok = (a: string, b: string) => a.startsWith("chennai") && b.startsWith("madurai");
   return ok(f, t) || ok(t, f);
 };
+
+// Stable along-route numbering (Chennai = start)
+export const STATION_NUMBER: Record<string, number> = Object.fromEntries(
+  [...STATIONS].sort((a, b) => a.km - b.km).map((s, i) => [s.id, i + 1]),
+);
