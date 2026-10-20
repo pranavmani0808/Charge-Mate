@@ -29,7 +29,7 @@ export function SiteHeader() {
               to={n.to}
               {...("search" in n ? { search: n.search } : {})}
               activeOptions={{ exact: true, includeSearch: false }}
-              className="px-2.5 py-1.5 text-muted-foreground transition-colors hover:text-foreground data-[status=active]:text-foreground data-[status=active]:underline data-[status=active]:decoration-lime data-[status=active]:decoration-2 data-[status=active]:underline-offset-[6px] max-sm:[&:nth-child(1)]:hidden"
+              className="whitespace-nowrap px-1.5 py-1.5 text-[13px] sm:px-2.5 sm:text-sm text-muted-foreground transition-colors hover:text-foreground data-[status=active]:text-foreground data-[status=active]:underline data-[status=active]:decoration-lime data-[status=active]:decoration-2 data-[status=active]:underline-offset-[6px] max-sm:[&:nth-child(1)]:hidden"
             >
               {n.label}
             </Link>
