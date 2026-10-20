@@ -1,10 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { ArrowLeft, X, MapPin, Navigation, SlidersHorizontal } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SearchForm } from "@/components/SearchForm";
 import { RouteMap } from "@/components/RouteMap";
-import { BRANDS, CONNECTORS, CORRIDOR, POWER_TIERS, STATIONS, isDemoCorridor, maxKw, type Connector, type Station } from "@/lib/demo-data";
+import { BRANDS, CONNECTORS, CORRIDOR, POWER_TIERS, STATIONS, isDemoCorridor, maxKw, STATION_NUMBER, type Connector, type Station } from "@/lib/demo-data";
 
 type Search = { from: string; to: string };
 
@@ -95,10 +95,11 @@ function RoutePage() {
                 ))}
               </dl>
             </div>
-            <p className="label-mono mb-3 text-muted-foreground">Illustrative demo values · not live</p>
+            <p className="label-mono mb-3 flex items-center gap-2 text-muted-foreground"><span className="size-1.5 bg-warn" /> Route figures &amp; stations are illustrative demo data · not live</p>
             <div className="h-[340px] md:h-[460px] lg:h-auto lg:flex-1 lg:min-h-[520px]">
               <RouteMap stations={results} selectedId={selected} onSelect={select} reversed={reversed} />
             </div>
+            <ProgressStrip stations={results} selectedId={selected} onSelect={select} reversed={reversed} from={from} to={to} />
           </section>
 
           <aside className="flex flex-col border-t border-border lg:border-l lg:border-t-0">
@@ -166,9 +167,10 @@ function Avail({ s }: { s: Station }) {
 function StationRow({ s, active, onClick }: { s: Station; active: boolean; onClick: () => void }) {
   return (
     <li>
-      <button onClick={onClick} className={`block w-full border-b border-border border-l-2 px-4 py-3.5 text-left transition-colors ${active ? "border-l-lime bg-card" : "border-l-transparent hover:bg-card"}`}>
+      <button onClick={onClick} className={`block w-full border-b border-border border-l-2 px-4 py-3.5 text-left outline-none transition-colors focus-visible:bg-card focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring ${active ? "border-l-lime bg-card" : "border-l-transparent hover:bg-card"}`}>
         <div className="flex items-start justify-between gap-3">
-          <div className="min-w-0">
+          <span className={`mt-0.5 grid size-6 shrink-0 place-items-center rounded-full font-mono text-xs font-semibold ${active ? "bg-lime text-foreground ring-2 ring-foreground" : "bg-moss text-background"}`}>{STATION_NUMBER[s.id]}</span>
+          <div className="min-w-0 flex-1">
             <div className="label-mono text-moss">{s.brand}</div>
             <div className="mt-0.5 truncate font-medium">{s.name}</div>
             <div className="text-xs text-muted-foreground">{s.town} · km {s.km}</div>
@@ -178,7 +180,7 @@ function StationRow({ s, active, onClick }: { s: Station; active: boolean; onCli
             <div className="mt-1 text-xs text-muted-foreground">{[...new Set(s.connectors.map((c) => c.type))].join(" · ")}</div>
           </div>
         </div>
-        <div className="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs">
+        <div className="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-1 pl-9 text-xs">
           <Avail s={s} />
           <span className="text-muted-foreground">+{s.detourKm} km detour*</span>
           <span className="text-muted-foreground">{s.priceLabel}*</span>
@@ -190,13 +192,20 @@ function StationRow({ s, active, onClick }: { s: Station; active: boolean; onCli
 }
 
 function StationDrawer({ s, onClose }: { s: Station; onClose: () => void }) {
+  useEffect(() => {
+    const k = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    window.addEventListener("keydown", k);
+    return () => window.removeEventListener("keydown", k);
+  }, [onClose]);
   return (
     <div className="fixed inset-0 z-50 flex justify-end" role="dialog" aria-modal="true" aria-label={s.name}>
       <button aria-label="Close" onClick={onClose} className="absolute inset-0 bg-foreground/30 animate-in fade-in" />
       <div className="relative flex h-full w-full max-w-md flex-col overflow-y-auto border-l border-border bg-background animate-in slide-in-from-right duration-200">
+        <button onClick={onClose} className="flex items-center gap-1.5 border-b border-border px-5 py-2.5 text-left text-xs text-muted-foreground hover:text-foreground"><ArrowLeft className="size-3.5" /> Back to results</button>
         <div className="flex items-start justify-between border-b border-border p-5">
           <div>
-            <div className="label-mono text-moss">{s.brand}</div>
+            <span className="label-mono text-muted-foreground">Stop {STATION_NUMBER[s.id]} · </span>
+            <span className="label-mono text-moss">{s.brand}</span>
             <h2 className="mt-1 text-xl font-semibold tracking-tight">{s.name}</h2>
             <p className="mt-1 flex items-center gap-1 text-sm text-muted-foreground"><MapPin className="size-3.5" />{s.town} · km {s.km} from Chennai</p>
           </div>
@@ -228,7 +237,7 @@ function StationDrawer({ s, onClose }: { s: Station; onClose: () => void }) {
           <button onClick={onClose} className="flex flex-1 items-center justify-center gap-2 bg-lime px-4 py-3 text-sm font-semibold text-lime-foreground hover:bg-primary hover:text-lime">
             <Navigation className="size-4" /> View route
           </button>
-          <button onClick={onClose} className="border border-border px-4 py-3 text-sm hover:border-foreground">Close</button>
+          <button onClick={onClose} className="border border-border px-4 py-3 text-sm hover:border-foreground">Back to results</button>
         </div>
       </div>
     </div>
@@ -247,5 +256,30 @@ function EmptyCorridor({ from, to }: { from: string; to: string }) {
         <Link to="/" className="border border-border px-4 py-2.5 text-sm hover:border-foreground">Back to search</Link>
       </div>
     </main>
+  );
+}
+
+function ProgressStrip({ stations, selectedId, onSelect, reversed, from, to }: { stations: Station[]; selectedId: string | undefined; onSelect: (id: string) => void; reversed: boolean; from: string; to: string }) {
+  const total = CORRIDOR.distanceKm;
+  const pos = (km: number) => ((reversed ? total - km : km) / total) * 100;
+  return (
+    <div className="mt-4 border border-border bg-card px-4 pb-3 pt-3">
+      <div className="mb-3 flex justify-between label-mono text-muted-foreground"><span>Route progress (demo)</span><span>km 0 – {total}</span></div>
+      <div className="relative mx-2 h-7">
+        <div className="absolute inset-x-0 top-1/2 h-0.5 -translate-y-1/2 bg-foreground" />
+        <span className="absolute left-0 top-1/2 size-3 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-foreground bg-background" />
+        <span className="absolute right-0 top-1/2 size-3 translate-x-1/2 -translate-y-1/2 bg-foreground" />
+        {stations.map((s) => {
+          const sel = s.id === selectedId;
+          return (
+            <button key={s.id} onClick={() => onSelect(s.id)} aria-label={`Stop ${STATION_NUMBER[s.id]}: ${s.name}`} style={{ left: `${pos(s.km)}%` }}
+              className={`absolute top-1/2 grid size-6 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full font-mono text-[10px] font-semibold outline-none transition-transform hover:scale-110 focus-visible:ring-2 focus-visible:ring-ring ${sel ? "z-10 bg-lime text-foreground ring-2 ring-foreground" : "border-2 border-card bg-moss text-background"}`}>
+              {STATION_NUMBER[s.id]}
+            </button>
+          );
+        })}
+      </div>
+      <div className="mt-2 flex justify-between text-xs font-medium"><span>{from}</span><span>{to}</span></div>
+    </div>
   );
 }
