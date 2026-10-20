@@ -72,9 +72,17 @@
 }
 
 @layer base {
-  * { border-color: var(--color-border); }
-  :focus-visible { outline: 2px solid var(--color-ring); outline-offset: 2px; }
-  ::selection { background: var(--lime); color: var(--lime-foreground); }
+  * {
+    border-color: var(--color-border);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: var(--lime);
+    color: var(--lime-foreground);
+  }
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
@@ -91,10 +99,24 @@
 }
 
 @layer base {
-  h1, h2, h3, p, a, button { letter-spacing: 0; }
-  input[type="range"] { accent-color: var(--moss); }
+  h1,
+  h2,
+  h3,
+  p,
+  a,
+  button {
+    letter-spacing: 0;
+  }
+  input[type="range"] {
+    accent-color: var(--moss);
+  }
   @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 }
 
