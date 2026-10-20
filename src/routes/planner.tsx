@@ -8,7 +8,7 @@ import { BRANDS, CONNECTORS, CORRIDOR, POWER_TIERS, STATIONS, isDemoCorridor, ma
 
 type Search = { from: string; to: string };
 
-export const Route = createFileRoute("")({
+export const Route = createFileRoute("/planner")({
   validateSearch: (s: Record<string, unknown>): Search => ({
     from: typeof s.from === "string" ? s.from : "Chennai",
     to: typeof s.to === "string" ? s.to : "Madurai",
