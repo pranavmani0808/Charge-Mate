@@ -13,7 +13,7 @@ export function Wordmark() {
 
 const nav = [
   { to: "/", label: "Explore" },
-  { to: "/route", label: "Route Planner", search: { from: "Chennai", to: "Madurai" } },
+  { to: "/planner", label: "Route Planner", search: { from: "Chennai", to: "Madurai" } },
   { to: "/share", label: "Share a Charger" },
 ] as const;
 

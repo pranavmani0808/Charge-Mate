@@ -243,7 +243,7 @@ function EmptyCorridor({ from, to }: { from: string; to: string }) {
       <h1 className="mt-3 text-2xl font-semibold tracking-tight">We don't have sample data for {from || "—"} → {to || "—"} yet</h1>
       <p className="mt-3 text-muted-foreground">This preview covers the Chennai ↔ Madurai corridor only. Wider Tamil Nadu coverage will come with live data.</p>
       <div className="mt-6 flex flex-wrap justify-center gap-2">
-        <Link to="/route" search={{ from: "Chennai", to: "Madurai" }} className="bg-primary px-4 py-2.5 text-sm font-medium text-primary-foreground hover:bg-primary/90">Try Chennai → Madurai</Link>
+        <Link to="/planner" search={{ from: "Chennai", to: "Madurai" }} className="bg-primary px-4 py-2.5 text-sm font-medium text-primary-foreground hover:bg-primary/90">Try Chennai → Madurai</Link>
         <Link to="/" className="border border-border px-4 py-2.5 text-sm hover:border-foreground">Back to search</Link>
       </div>
     </main>

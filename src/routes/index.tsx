@@ -42,9 +42,9 @@ function Index() {
             <SearchForm />
             <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground">
               <span>Try:</span>
-              <Link to="/route" search={{ from: "Chennai", to: "Madurai" }} className="underline-offset-4 hover:text-foreground hover:underline">Chennai → Madurai</Link>
-              <Link to="/route" search={{ from: "Madurai", to: "Chennai" }} className="underline-offset-4 hover:text-foreground hover:underline">Madurai → Chennai</Link>
-              <Link to="/route" search={{ from: "Coimbatore", to: "Ooty" }} className="underline-offset-4 hover:text-foreground hover:underline">Coimbatore → Ooty</Link>
+              <Link to="/planner" search={{ from: "Chennai", to: "Madurai" }} className="underline-offset-4 hover:text-foreground hover:underline">Chennai → Madurai</Link>
+              <Link to="/planner" search={{ from: "Madurai", to: "Chennai" }} className="underline-offset-4 hover:text-foreground hover:underline">Madurai → Chennai</Link>
+              <Link to="/planner" search={{ from: "Coimbatore", to: "Ooty" }} className="underline-offset-4 hover:text-foreground hover:underline">Coimbatore → Ooty</Link>
             </div>
           </div>
         </section>

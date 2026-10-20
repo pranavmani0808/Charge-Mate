@@ -21,7 +21,7 @@ export function SearchForm({ initialFrom = "Chennai", initialTo = "Madurai", com
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
     const f = from.startsWith("Current location") ? "Chennai" : from;
-    navigate({ to: "/route", search: { from: f, to } });
+    navigate({ to: "/planner", search: { from: f, to } });
   };
 
   const field = "w-full bg-transparent py-3 text-[15px] font-medium outline-none placeholder:text-muted-foreground";
