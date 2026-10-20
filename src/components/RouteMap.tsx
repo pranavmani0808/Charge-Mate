@@ -5,7 +5,7 @@ const path = ROUTE_POINTS.map(([x, y], i) => `${i ? "L" : "M"}${x} ${y}`).join("
 export function RouteMap({ stations, selectedId, onSelect, reversed }: { stations: Station[]; selectedId?: string; onSelect: (id: string) => void; reversed?: boolean }) {
   return (
     <div className="relative h-full w-full overflow-hidden border border-border bg-map-land">
-      <svg viewBox="0 0 1000 640" preserveAspectRatio="xMidYMid slice" className="h-full w-full">
+      <svg viewBox="0 0 1000 640" preserveAspectRatio="xMidYMid meet" className="h-full w-full">
         <defs>
           <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
             <path d="M40 0H0V40" fill="none" className="stroke-map-road" strokeWidth="0.5" />
