@@ -13,7 +13,9 @@ import {
 import { SearchForm } from "@/components/SearchForm";
 import { StationCard } from "@/components/StationCard";
 import { Button } from "@/components/ui/button";
-import { STATIONS, ALL_DIRECTORY_STATIONS, BRANDS, CONNECTORS, POWER_TIERS } from "@/lib/demo-data";
+import { ALL_DIRECTORY_STATIONS, BRANDS, CONNECTORS, POWER_TIERS } from "@/lib/demo-data";
+import { stationsAlongRoute } from "@/lib/route-stations";
+import { HIGHWAY_LAT_LONS } from "@/components/OpenStreetMap";
 import { CITIES, pageMeta } from "@/lib/discovery";
 import plaza from "@/assets/charging-plaza.jpg";
 export const Route = createFileRoute("/")({
@@ -99,7 +101,7 @@ function Explore() {
           <div className="mt-6 flex items-center justify-between border-b border-border pb-3">
             <span className="label-mono text-muted-foreground">Browse by state</span>
             <span className="text-xs font-medium text-moss">
-              Tamil Nadu <span className="ml-2 text-muted-foreground">Demo coverage</span>
+              Tamil Nadu <span className="ml-2 text-muted-foreground">Open Charge Map</span>
             </span>
           </div>
           <div className="mt-1 grid grid-cols-2 gap-x-5 md:grid-cols-3">
@@ -127,7 +129,7 @@ function Explore() {
             </p>
           )}
           <p className="mt-3 text-xs text-muted-foreground">
-            Counts are sample entries, not total station coverage.
+            Counts are Open Charge Map listings, not total station coverage.
           </p>
         </div>
         <div className="overflow-hidden rounded-md border border-border bg-card">
@@ -163,7 +165,7 @@ function Explore() {
           <div>
             <h2 className="text-xl font-semibold">Along the highway</h2>
             <p className="mt-1 text-xs text-muted-foreground">
-              A few stops on the Chennai–Madurai demo corridor.
+              Open Charge Map listings within 5 km of the Chennai–Madurai road.
             </p>
           </div>
           <Button asChild variant="ghost" size="sm">
@@ -173,8 +175,8 @@ function Explore() {
           </Button>
         </div>
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {[STATIONS[0], STATIONS[2], STATIONS[5]]
-            .filter((s) => s !== undefined)
+          {stationsAlongRoute(HIGHWAY_LAT_LONS, ALL_DIRECTORY_STATIONS)
+            .slice(0, 3)
             .map((s) => (
               <StationCard key={s.id} station={s} />
             ))}

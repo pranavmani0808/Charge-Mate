@@ -49,7 +49,7 @@ export function SiteFooter() {
     <footer className="mt-auto border-t border-border">
       <div className="mx-auto flex max-w-7xl flex-wrap justify-between gap-3 px-5 py-6 text-xs text-muted-foreground md:px-8">
         <span>ChargeMate · Tamil Nadu</span>
-        <span>Illustrative stations, prices, availability & route figures. Not live.</span>
+        <span>Station data: Open Charge Map, CC BY 4.0. Live availability is not reported.</span>
       </div>
     </footer>
   );

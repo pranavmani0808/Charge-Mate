@@ -23,7 +23,7 @@ import { OpenStreetMap } from "@/components/OpenStreetMap";
 import { StationCard } from "@/components/StationCard";
 import { StationFilters } from "@/components/StationFilters";
 import {
-  STATIONS,
+  ALL_DIRECTORY_STATIONS,
   CORRIDOR,
   EV_PROFILES,
   isDemoCorridor,
@@ -33,6 +33,8 @@ import {
 } from "@/lib/demo-data";
 import { emptyFilters, matchesStation, demoStops, CITIES, pageMeta } from "@/lib/discovery";
 import { calculateArbitraryTrip, type DynamicArbitraryTrip } from "@/lib/dynamic-routing";
+import { stationsAlongRoute } from "@/lib/route-stations";
+import { CBE_HIGHWAY_LAT_LONS, HIGHWAY_LAT_LONS } from "@/components/OpenStreetMap";
 import { Mountain, TrendingUp, TrendingDown, Info } from "lucide-react";
 
 export const Route = createFileRoute("/planner")({
@@ -150,20 +152,17 @@ function Trip({ initialFrom, initialTo }: { initialFrom: string; initialTo: stri
         // Use dynamically discovered stations along the arbitrary path
         return arbitraryTrip.stationsAlongRoute.filter((s) => matchesStation(s, filters));
       }
-      return STATIONS.filter(
-        (s) => {
-          if (isCbe) {
-            if (s.corridor !== "chennai-coimbatore") return false;
-          } else {
-            if (s.corridor === "chennai-coimbatore") return false;
-          }
-          return (
+      return stationsAlongRoute(
+        isCbe ? CBE_HIGHWAY_LAT_LONS : HIGHWAY_LAT_LONS,
+        ALL_DIRECTORY_STATIONS,
+      )
+        .filter(
+          (s) =>
             matchesStation(s, filters) &&
             s.km >= activeCorridor.startKm - 5 &&
-            s.km <= activeCorridor.endKm + 5
-          );
-        }
-      ).sort((a, b) =>
+            s.km <= activeCorridor.endKm + 5,
+        )
+        .sort((a, b) =>
         sort === "power"
           ? maxKw(b) - maxKw(a)
           : sort === "detour"
@@ -598,8 +597,7 @@ function Trip({ initialFrom, initialTo }: { initialFrom: string; initialTo: stri
                     </p>
                     <p className="mt-1 text-sm font-semibold">{detail.name}</p>
                     <p className="mt-1 text-xs text-muted-foreground">
-                      {maxKw(detail)} kW · {detail.sampleAvailable}/{detail.sampleTotal} sample
-                      availability
+                      {maxKw(detail)} kW · {detail.priceLabel}
                     </p>
                   </div>
                   <div className="flex gap-2">
@@ -784,8 +782,7 @@ function Trip({ initialFrom, initialTo }: { initialFrom: string; initialTo: stri
               <div>
                 <h2 className="text-xl font-semibold">Charging stops along your route</h2>
                 <p className="mt-1 text-xs text-muted-foreground">
-                  {stations.length} sample stations · every price, detour and availability figure is
-                  demo data.
+                  {stations.length} Open Charge Map stations within 5 km of the road. Live availability is not reported.
                 </p>
               </div>
               <label className="text-xs text-muted-foreground">

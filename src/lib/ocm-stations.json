@@ -1,0 +1,5224 @@
+[
+ {
+  "id": "ocm-171101",
+  "name": "Saravana Bhavan",
+  "operator": "(Unknown Operator)",
+  "town": "Vaigundam",
+  "address": "Sankagiri Toll, Vaigundam, Tamil Nadu",
+  "lat": 11.519422436107646,
+  "lng": 77.93477088670943,
+  "maxKw": 50,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 50,
+    "count": 2
+   }
+  ],
+  "pricePerKwh": 23.0,
+  "usageCost": "Rs. 23/kWh",
+  "usage": null,
+  "lastVerified": "2025-04-02",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 171101,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-195397",
+  "name": "Spencer plaza",
+  "operator": "(Unknown Operator)",
+  "town": "Chennai",
+  "address": "768, Spencer Plaza, Anna Salai, Chennai, Tamil Nadu 600002, Chennai, Tamil Nadu",
+  "lat": 13.086440939321662,
+  "lng": 80.24611761923632,
+  "maxKw": 25,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 25,
+    "count": 1
+   }
+  ],
+  "pricePerKwh": null,
+  "usageCost": null,
+  "usage": null,
+  "lastVerified": "2022-08-20",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 195397,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-195399",
+  "name": "Holiday Inn Chennai OMR",
+  "operator": "(Unknown Operator)",
+  "town": "Chennai",
+  "address": " 110, Rajiv Gandhi Salai, Thiruvanmiyur, Chennai, Tamil Nadu 600096, Chennai, Tamil Nadu",
+  "lat": 12.98007448484978,
+  "lng": 80.25315304085922,
+  "maxKw": 25,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 25,
+    "count": 1
+   }
+  ],
+  "pricePerKwh": 20.5,
+  "usageCost": "Rs. 20.5/kWh",
+  "usage": null,
+  "lastVerified": "2022-08-20",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 195399,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-195400",
+  "name": "Muscat bakery & Restaurants",
+  "operator": "(Unknown Operator)",
+  "town": "Irungattukottai",
+  "address": "A16& A17, SIPCOT Industrial Park , Bangalore highway, Near Hyundai Company, Irungattukottai, Tamil Nadu 602105, Irungattukottai, Tamil Nadu",
+  "lat": 13.008010578515618,
+  "lng": 79.99673028011085,
+  "maxKw": 50,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 50,
+    "count": 1
+   },
+   {
+    "type": "CHAdeMO",
+    "kw": 46,
+    "count": 1
+   }
+  ],
+  "pricePerKwh": 20.5,
+  "usageCost": "Rs 20.5/kWh",
+  "usage": null,
+  "lastVerified": "2022-08-20",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 195400,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-195401",
+  "name": "Kalyan Grand Business Hotel",
+  "operator": "(Unknown Operator)",
+  "town": "Vandalur",
+  "address": " 247 Grand Southern Trunk Rd, Next to Vandalur Zoo, Chennai, Tamil Nadu 600048, Vandalur, Tamil Nadu",
+  "lat": 12.873800155645254,
+  "lng": 80.07849378133422,
+  "maxKw": 24,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 24,
+    "count": 1
+   }
+  ],
+  "pricePerKwh": 20.5,
+  "usageCost": "Rs 20.5/kWh",
+  "usage": null,
+  "lastVerified": "2022-08-20",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 195401,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-297622",
+  "name": "Regency Tirunelveli By GRT Hotels",
+  "operator": "Zeon Charging",
+  "town": "Tirunelveli",
+  "address": "10 A, 1 B, Trivandrum Road, Vannarpettai, Tirunelveli, Tamil Nadu",
+  "lat": 8.72921,
+  "lng": 77.72092,
+  "maxKw": 50,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 50,
+    "count": 1
+   }
+  ],
+  "pricePerKwh": null,
+  "usageCost": null,
+  "usage": null,
+  "lastVerified": "2025-04-07",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 297622,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-297624",
+  "name": "Statiq 60kW Tirunelveli",
+  "operator": "(Unknown Operator)",
+  "town": "Tirunelveli",
+  "address": "Near Showroom Entrance, 7/147-A1, Tuckammalpuram, Nagercoil Main Road, Tirunelveli, Tamil Nadu",
+  "lat": 8.66847,
+  "lng": 77.71834,
+  "maxKw": 60,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 60,
+    "count": 1
+   }
+  ],
+  "pricePerKwh": null,
+  "usageCost": null,
+  "usage": null,
+  "lastVerified": "2025-03-31",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 297624,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-297625",
+  "name": "Relux 30KW Hotel Himalaya",
+  "operator": "(Unknown Operator)",
+  "town": "Annamalai R.F",
+  "address": "687 D, Polur Rd, Vengikkal, Tiruvannamalai, , Annamalai R.F., Tamil Nadu 606604, India , Annamalai R.F, Tamil Nadu",
+  "lat": 12.246919944087182,
+  "lng": 78.07576854682719,
+  "maxKw": 30,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 30,
+    "count": 1
+   }
+  ],
+  "pricePerKwh": null,
+  "usageCost": null,
+  "usage": null,
+  "lastVerified": "2024-04-25",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 297625,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-297626",
+  "name": "chargemod 30kw Amoha hotel",
+  "operator": "(Unknown Operator)",
+  "town": "Tiruvannamalai",
+  "address": "23 7th cross Street, Gandhi Nagar,  Tiruvannamalai, Tamil Nadu",
+  "lat": 11.485037495015149,
+  "lng": 78.01971132004519,
+  "maxKw": 30,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 30,
+    "count": 1
+   }
+  ],
+  "pricePerKwh": null,
+  "usageCost": null,
+  "usage": null,
+  "lastVerified": "2024-04-25",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 297626,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-297627",
+  "name": "Relux 25KW Chidambaram",
+  "operator": "(Unknown Operator)",
+  "town": "Chidambaram",
+  "address": "Chidambaram Bypass Bridge, Kannangudi, Chidambaram, Tamil Nadu 608602, India , Chidambaram, Tamil Nadu",
+  "lat": 11.485037495015149,
+  "lng": 78.01971132004519,
+  "maxKw": 30,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 30,
+    "count": 1
+   }
+  ],
+  "pricePerKwh": null,
+  "usageCost": null,
+  "usage": null,
+  "lastVerified": "2024-04-25",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 297627,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-300744",
+  "name": "Saravana Stores - Padi - Relux Electric",
+  "operator": "Relux Electric (India)",
+  "town": "Chennai",
+  "address": "15, Madras Thiruvallur High Rd,,  Padi,,  Chennai, Tamil Nadu",
+  "lat": 13.10080944,
+  "lng": 80.19059824,
+  "maxKw": 60,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 60,
+    "count": 2
+   }
+  ],
+  "pricePerKwh": null,
+  "usageCost": "Rs.22/-",
+  "usage": null,
+  "lastVerified": "2024-07-12",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 300744,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-300745",
+  "name": "Cosmopolitan Club - Relux Electric",
+  "operator": "Relux Electric (India)",
+  "town": "Chennai",
+  "address": "15, Madras Thiruvallur High Rd, , Padi,  Chennai, Tamil Nadu",
+  "lat": 13.10080944,
+  "lng": 80.19059824,
+  "maxKw": 30,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 30,
+    "count": 1
+   }
+  ],
+  "pricePerKwh": null,
+  "usageCost": "Rs.22/-",
+  "usage": null,
+  "lastVerified": "2024-07-12",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 300745,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-300746",
+  "name": "Hotel Aaryas Garden - Relux Electric",
+  "operator": "Relux Electric (India)",
+  "town": "kandigai",
+  "address": "GST Road,  ,  Thenpakkam, , kandigai, Tamil Nadu",
+  "lat": 12.38530243,
+  "lng": 79.7960046,
+  "maxKw": 49,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 49,
+    "count": 2
+   }
+  ],
+  "pricePerKwh": null,
+  "usageCost": "Rs.24/-",
+  "usage": null,
+  "lastVerified": "2024-07-12",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 300746,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-301153",
+  "name": "EVP Cinemas - Relux Charging Station",
+  "operator": "Relux Electric (India)",
+  "town": "Chembarambakkam",
+  "address": "NH 48 (Chennai to Bengaluru), Survey no 167/4A & 3A, Santhosha Nagar, Chembarambakkam, Tamil Nadu",
+  "lat": 13.03601745,
+  "lng": 80.04651678,
+  "maxKw": 30,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 30,
+    "count": 1
+   }
+  ],
+  "pricePerKwh": null,
+  "usageCost": "Rs.22/-",
+  "usage": null,
+  "lastVerified": "2024-07-26",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 301153,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-301154",
+  "name": "MM Legacy",
+  "operator": "Relux Electric (India)",
+  "town": "Kanchipuram",
+  "address": "Jameen Bus Stop, NH45, Kanchipuram, Tamil Nadu",
+  "lat": 12.9036054,
+  "lng": 80.167116,
+  "maxKw": 60,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 60,
+    "count": 2
+   }
+  ],
+  "pricePerKwh": null,
+  "usageCost": "Rs.22/-",
+  "usage": null,
+  "lastVerified": "2024-07-26",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 301154,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-301155",
+  "name": "Hotel Aishwarya Bhavan",
+  "operator": "Relux Electric (India)",
+  "town": "Tindivanam - Villupuram",
+  "address": "Chennai - Trichy Highway, Tindivanam, , Tindivanam - Villupuram, Tamil Nadu",
+  "lat": 12.24034498,
+  "lng": 79.66228159,
+  "maxKw": 110,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 110,
+    "count": 4
+   }
+  ],
+  "pricePerKwh": null,
+  "usageCost": "Rs.22/-",
+  "usage": null,
+  "lastVerified": "2024-07-26",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 301155,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-301226",
+  "name": "Hotel Himalayaa",
+  "operator": "Relux Electric (India)",
+  "town": "Thiruvanamalai",
+  "address": "Old No: 80, New No: 40,, Sannathi Street, Opp Karur Vysya Bank, Thiruvanamalai, Tamil Nadu",
+  "lat": 12.23639376,
+  "lng": 79.08960088,
+  "maxKw": 40,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 40,
+    "count": 1
+   }
+  ],
+  "pricePerKwh": null,
+  "usageCost": "Rs.24/-",
+  "usage": null,
+  "lastVerified": "2024-07-26",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 301226,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-301227",
+  "name": "Vaniyambadi Toll Plaza - Relux Charaging station",
+  "operator": "Relux Electric (India)",
+  "town": "Vaniyambadi",
+  "address": "NH 48, Vaniyambadi  , Vaniyambadi, Tamil Nadu",
+  "lat": 12.64875446,
+  "lng": 78.58332854,
+  "maxKw": 40,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 40,
+    "count": 1
+   }
+  ],
+  "pricePerKwh": 19.0,
+  "usageCost": "₹19 / kWh",
+  "usage": null,
+  "lastVerified": "2024-07-26",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 301227,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-301228",
+  "name": "Thoppur Toll Plaza",
+  "operator": "Relux Electric (India)",
+  "town": "Thoppur",
+  "address": "NH 44, Palayam,, Thoppur, Tamil Nadu",
+  "lat": 12.00702592,
+  "lng": 78.08084312,
+  "maxKw": 82,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 82,
+    "count": 2
+   }
+  ],
+  "pricePerKwh": 28.3,
+  "usageCost": "₹28.3/kWh",
+  "usage": null,
+  "lastVerified": "2024-07-26",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 301228,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-301229",
+  "name": "Sree Annapoorna Restaurant",
+  "operator": "Chargezone (India)",
+  "town": "Ambur - Vellore",
+  "address": "Jameen Bus Stop, NH45, Ambur - Vellore, Tamil Nadu",
+  "lat": 12.85301412,
+  "lng": 78.81703476,
+  "maxKw": 120,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 120,
+    "count": 10
+   }
+  ],
+  "pricePerKwh": null,
+  "usageCost": "Rs.23",
+  "usage": null,
+  "lastVerified": "2025-01-25",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 301229,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-301365",
+  "name": "Ero G Electric Charging Station",
+  "operator": "Relux Electric (India)",
+  "town": "perundurai",
+  "address": "\"NH544, Kovai to Salem Road,, Solipalayam, perundurai , Tamil Nadu",
+  "lat": 11.230770773921392,
+  "lng": 78.57300876756312,
+  "maxKw": 44,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 44,
+    "count": 1
+   }
+  ],
+  "pricePerKwh": null,
+  "usageCost": "Rs.20/-",
+  "usage": null,
+  "lastVerified": "2024-07-26",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 301365,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-301385",
+  "name": "Dr. MGR University",
+  "operator": "Relux Electric (India)",
+  "town": "chennai",
+  "address": "Poonamallee High Rd, , Vishwas Nagar, Maduravoyal, chennai, Tamil Nadu",
+  "lat": 13.06959746,
+  "lng": 80.1779609,
+  "maxKw": 30,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 30,
+    "count": 1
+   }
+  ],
+  "pricePerKwh": null,
+  "usageCost": "Rs.22/-",
+  "usage": null,
+  "lastVerified": "2024-07-24",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 301385,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-301398",
+  "name": "Haribhavanam KMCH",
+  "operator": "Relux Electric (India)",
+  "town": "Coimbatore",
+  "address": "KMCH, Avinashi Rd, TNHB Colony,, Indira Nagar, Civil Aerodrome Post , Coimbatore, Tamil Nadu",
+  "lat": 11.04036238,
+  "lng": 77.04093889,
+  "maxKw": 30,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 30,
+    "count": 1
+   }
+  ],
+  "pricePerKwh": null,
+  "usageCost": "Rs.24/-",
+  "usage": null,
+  "lastVerified": "2024-07-26",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 301398,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-301539",
+  "name": "Hotel Temple City Lake Inn",
+  "operator": "Relux Electric (India)",
+  "town": "Valaichcherippatti",
+  "address": "Trichy - Madurai Highway, Valaichcherippatti, Tamil Nadu",
+  "lat": 9.987081053,
+  "lng": 78.24154444,
+  "maxKw": 37,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 37,
+    "count": 1
+   }
+  ],
+  "pricePerKwh": null,
+  "usageCost": "Rs.22/-",
+  "usage": null,
+  "lastVerified": "2024-07-26",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 301539,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-301540",
+  "name": "Hotel VPS Grand - Palani",
+  "operator": "Relux Electric (India)",
+  "town": "Palani",
+  "address": "23 Ayyampulli Road, , Adivaram Rd, Giri Veethi, Palani, Tamil Nadu",
+  "lat": 10.44303096,
+  "lng": 77.51617095,
+  "maxKw": 49,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 49,
+    "count": 1
+   }
+  ],
+  "pricePerKwh": null,
+  "usageCost": "Rs.18/-",
+  "usage": null,
+  "lastVerified": "2024-07-26",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 301540,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-301541",
+  "name": "KSN Charging Station",
+  "operator": "Relux Electric (India)",
+  "town": "Ramanathapuram",
+  "address": "ECR junction , Devipattnam Road, , Ramanathapuram, Tamil Nadu",
+  "lat": 9.357267832,
+  "lng": 78.87360869,
+  "maxKw": 35,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 35,
+    "count": 1
+   }
+  ],
+  "pricePerKwh": null,
+  "usageCost": "Rs.24/-",
+  "usage": null,
+  "lastVerified": "2024-07-26",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 301541,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-301543",
+  "name": "Alps Residency - A Bergamont Group of Hotel",
+  "operator": "Relux Electric (India)",
+  "town": "Krishnagiri",
+  "address": "Bangalore Bye Pass Road Near Toll Plaza, , Krishnagiri, Tamil Nadu",
+  "lat": 12.54195,
+  "lng": 78.20175,
+  "maxKw": 66,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 66,
+    "count": 2
+   }
+  ],
+  "pricePerKwh": null,
+  "usageCost": "Rs.24/-",
+  "usage": null,
+  "lastVerified": "2025-04-02",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 301543,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-301544",
+  "name": "Hotel Benzz Park",
+  "operator": "Relux Electric (India)",
+  "town": "Vellore",
+  "address": "4, Thottapalayam Pillayar Koil St, Thottapalayam, Vellore, Tamil Nadu",
+  "lat": 12.929099273160231,
+  "lng": 79.1336516,
+  "maxKw": 30,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 30,
+    "count": 1
+   }
+  ],
+  "pricePerKwh": null,
+  "usageCost": "Rs.22/-",
+  "usage": null,
+  "lastVerified": "2024-07-26",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 301544,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-301545",
+  "name": "Dr. MGR University",
+  "operator": "Relux Electric (India)",
+  "town": "Maduravoyal, chennai",
+  "address": "Poonamallee High Rd, Vishwas Nagar, Maduravoyal, chennai, Tamil Nadu",
+  "lat": 13.06959746,
+  "lng": 80.1779609,
+  "maxKw": 30,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 30,
+    "count": 2
+   }
+  ],
+  "pricePerKwh": null,
+  "usageCost": null,
+  "usage": null,
+  "lastVerified": "2024-10-21",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 301545,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-301546",
+  "name": "HR Legacy",
+  "operator": "Relux Electric (India)",
+  "town": "yercaud",
+  "address": "Kuppanur - Yercaud Ghat Rd,, yercaud, Tamil Nadu",
+  "lat": 11.77470055,
+  "lng": 78.22697854,
+  "maxKw": 49,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 49,
+    "count": 2
+   }
+  ],
+  "pricePerKwh": null,
+  "usageCost": "Rs.24/-",
+  "usage": null,
+  "lastVerified": "2024-07-26",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 301546,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-301547",
+  "name": "Siva Selvi Charging Station",
+  "operator": "Relux Electric (India)",
+  "town": "Pollachi",
+  "address": "334/1A Servaikaranpalayam, Govindanoor, Pollachi, Tamil Nadu",
+  "lat": 10.72709336,
+  "lng": 76.92989238,
+  "maxKw": 49,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 49,
+    "count": 2
+   }
+  ],
+  "pricePerKwh": null,
+  "usageCost": "Rs.24/-",
+  "usage": null,
+  "lastVerified": "2024-07-26",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 301547,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-301550",
+  "name": "Haribhavanam KMCH",
+  "operator": "Relux Electric (India)",
+  "town": "Coimbatore",
+  "address": "KMCH, Avinashi Rd, TNHB Colony,, Indira Nagar, Civil Aerodrome Post , Coimbatore, Tamil Nadu",
+  "lat": 11.040221081024029,
+  "lng": 77.04083279280997,
+  "maxKw": 30,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 30,
+    "count": 1
+   }
+  ],
+  "pricePerKwh": null,
+  "usageCost": "Rs.24/-",
+  "usage": null,
+  "lastVerified": "2025-06-11",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 301550,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-301643",
+  "name": "DYNASTY AK Plaza",
+  "operator": "Relux Electric (India)",
+  "town": "Virudhunagar",
+  "address": "NH 744 (Madurai to Kollam), , No. 53C, AK Plaza, Rajapalayam, Virudhunagar, Tamil Nadu",
+  "lat": 9.468266612,
+  "lng": 77.56613528,
+  "maxKw": 30,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 30,
+    "count": 1
+   }
+  ],
+  "pricePerKwh": null,
+  "usageCost": "Rs.24/-",
+  "usage": null,
+  "lastVerified": "2024-07-26",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 301643,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-301644",
+  "name": "Charles Mahal",
+  "operator": "Relux Electric (India)",
+  "town": "Tiruchirappalli",
+  "address": "19, 4a, Thanjavur Rd, Near Reliance Smart Bazaar, Rail Nagar, Ariyamangalam Area, Tiruchirappalli, Tamil Nadu",
+  "lat": 10.80578,
+  "lng": 78.73219,
+  "maxKw": 30,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 30,
+    "count": 1
+   }
+  ],
+  "pricePerKwh": 24.0,
+  "usageCost": "Rs.24/kWh",
+  "usage": null,
+  "lastVerified": "2025-02-18",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 301644,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-301645",
+  "name": "VASAN Charging Station",
+  "operator": "Relux Electric (India)",
+  "town": "Tamil Nadu",
+  "address": "36R mandaiyur pudukotai , Tamil Nadu",
+  "lat": 10.65218943,
+  "lng": 78.7421418,
+  "maxKw": 30,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 30,
+    "count": 1
+   }
+  ],
+  "pricePerKwh": null,
+  "usageCost": "Rs.22/-",
+  "usage": null,
+  "lastVerified": "2024-07-26",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 301645,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-301646",
+  "name": "Ocean Spray Resort",
+  "operator": "Relux Electric (India)",
+  "town": "Villupuram",
+  "address": "No: 7, 8, 9, SH 49, Manjakuppam, Villupuram, Tamil Nadu",
+  "lat": 12.06587465,
+  "lng": 79.88027083,
+  "maxKw": 30,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 30,
+    "count": 1
+   }
+  ],
+  "pricePerKwh": null,
+  "usageCost": "Rs.22/-",
+  "usage": null,
+  "lastVerified": "2024-07-26",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 301646,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-301647",
+  "name": "Prashanth Charging Station",
+  "operator": "Relux Electric (India)",
+  "town": "Chidambaram",
+  "address": "SH 212, Kadavul Nagar, , Chidambaram, Tamil Nadu",
+  "lat": 11.40802995,
+  "lng": 79.67390344,
+  "maxKw": 33,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 33,
+    "count": 1
+   }
+  ],
+  "pricePerKwh": null,
+  "usageCost": "Rs.22/-",
+  "usage": null,
+  "lastVerified": "2024-07-26",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 301647,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-301648",
+  "name": "NS Charging Station",
+  "operator": "Relux Electric (India)",
+  "town": "sirkali",
+  "address": "SH 210, Sirkali, sirkali, Tamil Nadu",
+  "lat": 11.22135782,
+  "lng": 79.73769503,
+  "maxKw": 30,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 30,
+    "count": 1
+   }
+  ],
+  "pricePerKwh": null,
+  "usageCost": "Rs.22/-",
+  "usage": null,
+  "lastVerified": "2024-07-26",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 301648,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-301649",
+  "name": "Mettupatty Toll Plaza",
+  "operator": "Relux Electric (India)",
+  "town": "selam",
+  "address": "M86J+M7G, Salem - Ulundurpettai Hwy, Vellalagundam Pirivu Road, Gudamalai R.F, selam, Tamil Nadu",
+  "lat": 11.66173152,
+  "lng": 78.33119546,
+  "maxKw": 31,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 31,
+    "count": 1
+   }
+  ],
+  "pricePerKwh": null,
+  "usageCost": "Rs.16/-",
+  "usage": null,
+  "lastVerified": "2024-07-26",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 301649,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-301650",
+  "name": "Kallukurichi Toll Plaza",
+  "operator": "Relux Electric (India)",
+  "town": "Viluppuram",
+  "address": "Madur, Kallakurichi, Viluppuram NH-68, Salem , - Ulundurpettai Hwy, Viluppuram,,  Viluppuram, Tamil Nadu",
+  "lat": 11.73619658,
+  "lng": 79.00933295,
+  "maxKw": 30,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 30,
+    "count": 1
+   }
+  ],
+  "pricePerKwh": null,
+  "usageCost": "Rs.16/-",
+  "usage": null,
+  "lastVerified": "2024-07-26",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 301650,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-301962",
+  "name": "Marshal E Tech Station",
+  "operator": "Relux Electric (India)",
+  "town": "Kanyakumari",
+  "address": "2/119-5, Mission compound, Kottaram, Kanyakumari , Tamil Nadu",
+  "lat": 8.115411,
+  "lng": 77.532217,
+  "maxKw": 49,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 49,
+    "count": 2
+   }
+  ],
+  "pricePerKwh": null,
+  "usageCost": "Rs.15/-",
+  "usage": null,
+  "lastVerified": "2024-07-27",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 301962,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-301963",
+  "name": "Quality Inn VIHA",
+  "operator": "Relux Electric (India)",
+  "town": "Kumbakonam",
+  "address": "No:2, New Railway Rd, Gandhi Nagar,, Kumbakonam, Tamil Nadu",
+  "lat": 10.9601063,
+  "lng": 79.3926127,
+  "maxKw": 40,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 40,
+    "count": 1
+   }
+  ],
+  "pricePerKwh": null,
+  "usageCost": "Rs.24/-",
+  "usage": null,
+  "lastVerified": "2024-07-27",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 301963,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-301964",
+  "name": "HPCL Shoolagiri",
+  "operator": "Relux Electric (India)",
+  "town": "Krishnagiri",
+  "address": "NH 44, Shoolagiri, , Krishnagiri, Tamil Nadu",
+  "lat": 12.6667009,
+  "lng": 78.00280462,
+  "maxKw": 30,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 30,
+    "count": 1
+   }
+  ],
+  "pricePerKwh": null,
+  "usageCost": "Rs.24/-",
+  "usage": null,
+  "lastVerified": "2024-07-27",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 301964,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-308365",
+  "name": "Cafe Coffee Day",
+  "operator": "Chargezone (India)",
+  "town": "Chennai",
+  "address": "Ground Floor No 161-1A Kuthampakkam Village, Chennai, Tamil Nadu",
+  "lat": 12.888168188363297,
+  "lng": 78.87963197158584,
+  "maxKw": 360,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 150,
+    "count": 4
+   },
+   {
+    "type": "CCS2",
+    "kw": 360,
+    "count": 1
+   }
+  ],
+  "pricePerKwh": null,
+  "usageCost": null,
+  "usage": null,
+  "lastVerified": "2025-02-09",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 308365,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-308366",
+  "name": "Aryaas Pure Veg",
+  "operator": "Zeon Charging",
+  "town": "Tamil Nadu",
+  "address": "NH - 48, Veppangal, Pallikonda, Tamil Nadu",
+  "lat": 12.90702,
+  "lng": 78.9619,
+  "maxKw": 50,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 30,
+    "count": 2
+   },
+   {
+    "type": "CCS2",
+    "kw": 50,
+    "count": 1
+   }
+  ],
+  "pricePerKwh": null,
+  "usageCost": "27",
+  "usage": null,
+  "lastVerified": "2025-04-08",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 308366,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-308928",
+  "name": "Savoy, Ooty - IHCL SeleQtions",
+  "operator": "Tata Power",
+  "town": "Ooty",
+  "address": "77, Sylks Rd, Monterosa Colony, Ooty, Ooty, Tamil Nadu",
+  "lat": 11.41494,
+  "lng": 76.69288,
+  "maxKw": 50,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 50,
+    "count": 2
+   }
+  ],
+  "pricePerKwh": 21.0,
+  "usageCost": "21/kWh",
+  "usage": null,
+  "lastVerified": "2025-03-04",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 308928,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-308929",
+  "name": "Hotel Gem Park",
+  "operator": "Zeon Charging",
+  "town": "Ooty",
+  "address": "Sheddon Rd, Pudumund, Ooty, Tamil Nadu",
+  "lat": 11.42074,
+  "lng": 76.70407,
+  "maxKw": 24,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 24,
+    "count": 1
+   }
+  ],
+  "pricePerKwh": 22.5,
+  "usageCost": "22.5/kWh",
+  "usage": null,
+  "lastVerified": "2025-03-04",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 308929,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-308930",
+  "name": "Sterling Ooty - Fern Hill",
+  "operator": "Tata Power",
+  "town": "Ooty",
+  "address": "No. 73, Kundah House Road, Fern Hill, Ooty, Tamil Nadu",
+  "lat": 11.39057,
+  "lng": 76.69866,
+  "maxKw": 60,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 60,
+    "count": 2
+   }
+  ],
+  "pricePerKwh": 28.0,
+  "usageCost": "28/kWh",
+  "usage": null,
+  "lastVerified": "2025-03-04",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 308930,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-308933",
+  "name": "Gateway Coonoor",
+  "operator": "Tata Power",
+  "town": "Coonoo",
+  "address": "Upper Coonoor, Coonoo, Tamil Nadu",
+  "lat": 11.34605,
+  "lng": 76.80108,
+  "maxKw": 30,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 30,
+    "count": 1
+   }
+  ],
+  "pricePerKwh": 21.0,
+  "usageCost": "21/kWh",
+  "usage": null,
+  "lastVerified": "2025-03-04",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 308933,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-308935",
+  "name": "Adyar Ananda Bhavan",
+  "operator": "Statiq (IN)",
+  "town": "Mettupalayam",
+  "address": "Ooty-Conoor, Road, Mettupalayam, Tamil Nadu",
+  "lat": 11.32163,
+  "lng": 76.9161,
+  "maxKw": 60,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 60,
+    "count": 2
+   }
+  ],
+  "pricePerKwh": 24.0,
+  "usageCost": "24/kWh",
+  "usage": null,
+  "lastVerified": "2025-03-04",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 308935,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-308936",
+  "name": "Jio BP Pulse - Mettupalayam",
+  "operator": "JIO BP Pulse (India)",
+  "town": "Mettupalayam",
+  "address": "Survey No 720/1A, SH 31 Karamadai, Kuttaiyur, near Metro Matriculation School  , Mettupalayam, Tamil Nadu",
+  "lat": 11.27928,
+  "lng": 76.94778,
+  "maxKw": 60,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 60,
+    "count": 2
+   }
+  ],
+  "pricePerKwh": 20.0,
+  "usageCost": "20/kWh",
+  "usage": null,
+  "lastVerified": "2025-03-04",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 308936,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-311450",
+  "name": "Zeon Charging, Sathy",
+  "operator": "Zeon Charging",
+  "town": "Sathyamangalam",
+  "address": "Rangasamuthiram 199, near Jayasakthi Cinemas, Nehru Nagar, Sathyamangalam , Tamil Nadu",
+  "lat": 11.489923919919761,
+  "lng": 77.24369168562515,
+  "maxKw": 24,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 24,
+    "count": 1
+   }
+  ],
+  "pricePerKwh": null,
+  "usageCost": null,
+  "usage": null,
+  "lastVerified": "2025-03-31",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 311450,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-311456",
+  "name": "Hotel Hills, Hosur",
+  "operator": "Tata Power",
+  "town": "Hosur",
+  "address": "No 41, SIPCOT Industrial Complex, Phase 1, Mookondapalli , Hosur, Tamil Nadu",
+  "lat": 12.75413,
+  "lng": 77.80406,
+  "maxKw": 30,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 30,
+    "count": 2
+   }
+  ],
+  "pricePerKwh": 21.0,
+  "usageCost": "21/kWh",
+  "usage": null,
+  "lastVerified": "2025-03-31",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 311456,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-311457",
+  "name": "Chennai Silks Hosur",
+  "operator": "(Unknown Operator)",
+  "town": "Tamil Nadu",
+  "address": "181/182 Sipcot Complex Phase 1 Mookondapalli, Bengaluru - Chennai Highway, Hosur, Tamil Nadu",
+  "lat": 12.74717,
+  "lng": 77.81056,
+  "maxKw": 60,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 60,
+    "count": 2
+   }
+  ],
+  "pricePerKwh": 18.0,
+  "usageCost": "18/kWh",
+  "usage": null,
+  "lastVerified": "2025-03-31",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 311457,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-311458",
+  "name": "True Sai Tata",
+  "operator": "Tata Power",
+  "town": "Hosur",
+  "address": "Survey No 46/ 1A and 47/1A , Thorapalli Agraharam, Hosur, Tamil Nadu",
+  "lat": 12.71741,
+  "lng": 77.87594,
+  "maxKw": 25,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 25,
+    "count": 1
+   },
+   {
+    "type": "CHAdeMO",
+    "kw": 25,
+    "count": 1
+   }
+  ],
+  "pricePerKwh": 21.0,
+  "usageCost": "21/kWh",
+  "usage": null,
+  "lastVerified": "2025-03-31",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 311458,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-311459",
+  "name": "Siri Motors",
+  "operator": "Statiq (IN)",
+  "town": "Hosur",
+  "address": "S3 Plaza, Door No 3/61 Opp to Ashok Leyland Phase II, Plot no 14 and 23, Eshwar Nagar Gandhinagar, Hosur, Tamil Nadu",
+  "lat": 12.71462,
+  "lng": 77.88475,
+  "maxKw": 60,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 60,
+    "count": 1
+   }
+  ],
+  "pricePerKwh": 14.99,
+  "usageCost": "14.99/kWh",
+  "usage": null,
+  "lastVerified": "2025-03-31",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 311459,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-311460",
+  "name": "Jio BP Hosur",
+  "operator": "JIO BP Pulse (India)",
+  "town": "Kamandoddi",
+  "address": "NH - 44, Kamandoddi, Tamil Nadu",
+  "lat": 12.68784,
+  "lng": 77.92684,
+  "maxKw": 30,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 30,
+    "count": 2
+   }
+  ],
+  "pricePerKwh": 20.0,
+  "usageCost": "20/kWh",
+  "usage": null,
+  "lastVerified": "2025-04-03",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 311460,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-311461",
+  "name": "Starbucks & KFC Shoolagiri",
+  "operator": "Statiq (IN)",
+  "town": "Shoolagiri",
+  "address": "Survey No 192 /4, No 2, 149/3, NH - 44, next to IOCL Bunk, Addakurukki, Shoolagiri, Tamil Nadu",
+  "lat": 12.6807,
+  "lng": 77.95265,
+  "maxKw": 60,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 60,
+    "count": 2
+   }
+  ],
+  "pricePerKwh": 14.99,
+  "usageCost": "14.99/kWh",
+  "usage": null,
+  "lastVerified": "2025-03-31",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 311461,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-311462",
+  "name": "Jio BP Hosur - 2",
+  "operator": "JIO BP Pulse (India)",
+  "town": "Nallaganakothapalli",
+  "address": "Survey No 322/1B & 2B & 3B, Sappadi, Hosur - Krishnagiri Road, Nallaganakothapalli, Tamil Nadu",
+  "lat": 12.67108,
+  "lng": 77.97997,
+  "maxKw": 60,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 60,
+    "count": 2
+   }
+  ],
+  "pricePerKwh": 20.0,
+  "usageCost": "20/kWh",
+  "usage": null,
+  "lastVerified": "2025-03-31",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 311462,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-311463",
+  "name": "DSquare Food Hub",
+  "operator": "Zeon Charging",
+  "town": "Sundagiri",
+  "address": "NH - 44, Sundagiri, Tamil Nadu",
+  "lat": 12.64608,
+  "lng": 78.04741,
+  "maxKw": 24,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 24,
+    "count": 1
+   }
+  ],
+  "pricePerKwh": 21.9,
+  "usageCost": "21.9/kWh",
+  "usage": null,
+  "lastVerified": "2025-03-31",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 311463,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-311464",
+  "name": "Adyar Ananda Bhavan",
+  "operator": "(Unknown Operator)",
+  "town": "Chinnar",
+  "address": "NH - 44, Chinnar, Tamil Nadu",
+  "lat": 12.63869,
+  "lng": 78.06529,
+  "maxKw": 120,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 120,
+    "count": 2
+   }
+  ],
+  "pricePerKwh": null,
+  "usageCost": null,
+  "usage": null,
+  "lastVerified": "2025-03-31",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 311464,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-311480",
+  "name": "Saravana Bhavan Classic",
+  "operator": "Statiq (IN)",
+  "town": "Sikkarimedu",
+  "address": "NH - 44, near Krishnagiri, Sikkarimedu, Tamil Nadu",
+  "lat": 12.58858,
+  "lng": 78.14646,
+  "maxKw": 60,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 60,
+    "count": 2
+   }
+  ],
+  "pricePerKwh": 14.99,
+  "usageCost": "14.99/kWh",
+  "usage": null,
+  "lastVerified": "2025-04-02",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 311480,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-311481",
+  "name": "Sree Saravana Bhavan Veg. Treat",
+  "operator": "Zeon Charging",
+  "town": "Krishnagiri",
+  "address": "Hotel Surya Complex , NH - 44, Polupalli, Krishnagiri, Tamil Nadu",
+  "lat": 12.5819,
+  "lng": 78.15707,
+  "maxKw": 60,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 50,
+    "count": 1
+   },
+   {
+    "type": "CCS2",
+    "kw": 60,
+    "count": 2
+   }
+  ],
+  "pricePerKwh": null,
+  "usageCost": null,
+  "usage": null,
+  "lastVerified": "2025-04-02",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 311481,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-311482",
+  "name": "Hotel Saravanaa Bavaa",
+  "operator": "Chargezone (India)",
+  "town": "Krishnagiri",
+  "address": "NH - 44, Krishnagiri, Tamil Nadu",
+  "lat": 12.589202811747697,
+  "lng": 78.14394723142271,
+  "maxKw": 120,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 120,
+    "count": 4
+   }
+  ],
+  "pricePerKwh": 21.0,
+  "usageCost": "21/kWh",
+  "usage": null,
+  "lastVerified": "2025-04-02",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 311482,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-311483",
+  "name": "LAVATO - A Premium Lounge",
+  "operator": "Statiq (IN)",
+  "town": "Junjupalli",
+  "address": "Survey No: 20/5B2B, Pillnayakuppam Post, NH44, near Hotel Sri venkateshwara Pure Veg Highway Restaurant, Bandarapalli Village, Junjupalli, Tamil Nadu",
+  "lat": 12.57339,
+  "lng": 78.16922,
+  "maxKw": 30,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 30,
+    "count": 2
+   }
+  ],
+  "pricePerKwh": 18.99,
+  "usageCost": "18.99/kWh",
+  "usage": null,
+  "lastVerified": "2025-04-02",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 311483,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-311484",
+  "name": "Hotel Saravanaa Bhava",
+  "operator": "Chargezone (India)",
+  "town": "Krishnagiri",
+  "address": "Next toTollgate, Opp to IOC Ptrol Bunk, Krishnagiri to Bangalore Highway , Krishnagiri, Tamil Nadu",
+  "lat": 12.57037,
+  "lng": 78.17235,
+  "maxKw": 120,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 120,
+    "count": 3
+   }
+  ],
+  "pricePerKwh": 21.0,
+  "usageCost": "21/kWh",
+  "usage": null,
+  "lastVerified": "2025-04-02",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 311484,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-311485",
+  "name": "Hotel Saravana Bhavan Classic",
+  "operator": "Statiq (IN)",
+  "town": "Krishnagiri",
+  "address": "D.No. 2/77,Bangalore Bye Pass Road, Baiyanapalli Village, Bayanapalli, Krishnagiri, Tamil Nadu",
+  "lat": 12.55407,
+  "lng": 78.18823,
+  "maxKw": 60,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 60,
+    "count": 2
+   }
+  ],
+  "pricePerKwh": 14.99,
+  "usageCost": "14.99/kWh",
+  "usage": null,
+  "lastVerified": "2025-04-02",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 311485,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-311486",
+  "name": "The True Saai Works Krishnagiri",
+  "operator": "Tata Power",
+  "town": "Krishnagiri",
+  "address": "No 417A/1A, Bengaluru - Chennai Highway, , Krishnagiri, Tamil Nadu",
+  "lat": 12.53084,
+  "lng": 78.23787,
+  "maxKw": 25,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 25,
+    "count": 1
+   },
+   {
+    "type": "CHAdeMO",
+    "kw": 25,
+    "count": 1
+   }
+  ],
+  "pricePerKwh": 21.0,
+  "usageCost": "21/kWh",
+  "usage": null,
+  "lastVerified": "2025-04-02",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 311486,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-311487",
+  "name": "Italian Lounge - Cafe 66",
+  "operator": "Chargezone (India)",
+  "town": "Sappanipatti",
+  "address": "NH - 44, Kariamangalam, Sappanipatti, Tamil Nadu",
+  "lat": 12.34146,
+  "lng": 78.21598,
+  "maxKw": 60,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 60,
+    "count": 2
+   }
+  ],
+  "pricePerKwh": null,
+  "usageCost": null,
+  "usage": null,
+  "lastVerified": "2025-04-02",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 311487,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-311488",
+  "name": "M K Agencies",
+  "operator": "Statiq (IN)",
+  "town": "Kerakodahalli",
+  "address": "NH - 44, Dharmapuri to Krishnagiri Highway, Kerakodahalli, Tamil Nadu",
+  "lat": 12.27429,
+  "lng": 78.197,
+  "maxKw": 60,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 60,
+    "count": 2
+   }
+  ],
+  "pricePerKwh": null,
+  "usageCost": null,
+  "usage": null,
+  "lastVerified": "2025-04-02",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 311488,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-311489",
+  "name": "Annai Ananda Bhavan Restaurant",
+  "operator": "(Unknown Operator)",
+  "town": "A.Reddihalli",
+  "address": "NH - 44, Pappinaickanahalli, A.Reddihalli, Tamil Nadu",
+  "lat": 12.12502,
+  "lng": 78.13515,
+  "maxKw": 60,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 60,
+    "count": 2
+   }
+  ],
+  "pricePerKwh": null,
+  "usageCost": null,
+  "usage": null,
+  "lastVerified": "2025-04-02",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 311489,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-311490",
+  "name": "Jio BP Pulse Salem",
+  "operator": "JIO BP Pulse (India)",
+  "town": "Pallapatti",
+  "address": "NH - 44, Pannapatti, Pallapatti, Tamil Nadu",
+  "lat": 11.82426,
+  "lng": 78.06513,
+  "maxKw": 60,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 60,
+    "count": 2
+   }
+  ],
+  "pricePerKwh": 20.0,
+  "usageCost": "20/kWh",
+  "usage": null,
+  "lastVerified": "2025-04-02",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 311490,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-311491",
+  "name": "Anandha Bhavan",
+  "operator": "Zeon Charging",
+  "town": "Omalur",
+  "address": "NH - 44, Bangalore to Salem Highway, Omalur, Tamil Nadu",
+  "lat": 11.75518,
+  "lng": 78.05113,
+  "maxKw": 50,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 50,
+    "count": 1
+   }
+  ],
+  "pricePerKwh": null,
+  "usageCost": null,
+  "usage": null,
+  "lastVerified": "2025-04-02",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 311491,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-311492",
+  "name": "Aasai Aasai Anandha Bhavan",
+  "operator": "Zeon Charging",
+  "town": "Omalur",
+  "address": "NH - 44, Delight Restaurant Aasai, Omalur, Tamil Nadu",
+  "lat": 11.75299,
+  "lng": 78.05057,
+  "maxKw": 120,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 120,
+    "count": 2
+   }
+  ],
+  "pricePerKwh": 20.5,
+  "usageCost": "20.5kWh",
+  "usage": null,
+  "lastVerified": "2025-04-02",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 311492,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-311493",
+  "name": "Salem RR Biryani",
+  "operator": "(Unknown Operator)",
+  "town": "Salem",
+  "address": "315, NH - 44 Service Road, Kottagoundampatti, Salem, Tamil Nadu",
+  "lat": 11.72134,
+  "lng": 78.07146,
+  "maxKw": 60,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 60,
+    "count": 2
+   }
+  ],
+  "pricePerKwh": null,
+  "usageCost": null,
+  "usage": null,
+  "lastVerified": "2025-04-02",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 311493,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-311494",
+  "name": "MG Salem",
+  "operator": "Tata Power",
+  "town": "Salem",
+  "address": "3rd St, Anna Nagar, Mamangam, Salem, Tamil Nadu",
+  "lat": 11.69299,
+  "lng": 78.11234,
+  "maxKw": 30,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 30,
+    "count": 1
+   }
+  ],
+  "pricePerKwh": 21.0,
+  "usageCost": "21/kWh",
+  "usage": null,
+  "lastVerified": "2025-04-02",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 311494,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-311495",
+  "name": "The True Saai Works Salem",
+  "operator": "Tata Power",
+  "town": "Salem",
+  "address": "73, Omalur Main Road, next to Hotel Grand Estancia, Narasothipatti, Salem, Tamil Nadu",
+  "lat": 11.68287,
+  "lng": 78.12606,
+  "maxKw": 25,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 25,
+    "count": 1
+   },
+   {
+    "type": "CHAdeMO",
+    "kw": 25,
+    "count": 1
+   }
+  ],
+  "pricePerKwh": 21.0,
+  "usageCost": "21/kWh",
+  "usage": null,
+  "lastVerified": "2025-04-02",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 311495,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-311496",
+  "name": "Adyar Ananda Bhavan - A2B",
+  "operator": "(Unknown Operator)",
+  "town": "Salem",
+  "address": "3/659, Neikarapatti Road, , Sandaipet, Kondalampatti, Salem, Tamil Nadu",
+  "lat": 11.61856,
+  "lng": 78.107,
+  "maxKw": 60,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 60,
+    "count": 2
+   }
+  ],
+  "pricePerKwh": null,
+  "usageCost": null,
+  "usage": null,
+  "lastVerified": "2025-04-02",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 311496,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-311497",
+  "name": "RRK Hitech Petroleum",
+  "operator": "Statiq (IN)",
+  "town": "Santhiyur",
+  "address": " NH - 44, Sandiyur Attayampatti, , Santhiyur, Tamil Nadu",
+  "lat": 11.57853,
+  "lng": 78.14611,
+  "maxKw": 60,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 60,
+    "count": 2
+   }
+  ],
+  "pricePerKwh": 14.99,
+  "usageCost": "14.99/kWh",
+  "usage": null,
+  "lastVerified": "2025-04-02",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 311497,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-311498",
+  "name": "Sai Annapoorna Veg",
+  "operator": "(Unknown Operator)",
+  "town": "Santhiyur",
+  "address": "NH - 44, Sandiyur Attayampatti, Santhiyur, Tamil Nadu",
+  "lat": 11.57838,
+  "lng": 78.14588,
+  "maxKw": 60,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 60,
+    "count": 2
+   }
+  ],
+  "pricePerKwh": null,
+  "usageCost": null,
+  "usage": null,
+  "lastVerified": "2025-04-02",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 311498,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-311499",
+  "name": "Saravana Parottas",
+  "operator": "Chargezone (India)",
+  "town": "Mallur",
+  "address": "Trichy Highway, near Vetri Vikas School, Mallur, Tamil Nadu",
+  "lat": 11.53586,
+  "lng": 78.14556,
+  "maxKw": 60,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 60,
+    "count": 4
+   }
+  ],
+  "pricePerKwh": null,
+  "usageCost": null,
+  "usage": null,
+  "lastVerified": "2026-02-25",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 311499,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-311500",
+  "name": "Adyar Ananda Bhavan - A2B",
+  "operator": "Zeon Charging",
+  "town": "Rasipuram",
+  "address": "Brindavan Garden, 301, Salem - Madurai Road, Athanur, Rasipuram, Tamil Nadu",
+  "lat": 11.49253,
+  "lng": 78.15367,
+  "maxKw": 60,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 60,
+    "count": 2
+   }
+  ],
+  "pricePerKwh": 20.5,
+  "usageCost": "20.5kWh",
+  "usage": null,
+  "lastVerified": "2025-04-02",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 311500,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-311501",
+  "name": "NEW POESH GARDEN - FAMILY RESTAURANT",
+  "operator": "(Unknown Operator)",
+  "town": "Rasipuram",
+  "address": "Andagaloor Gate, 67, Attur - Rasipuram Road, Rasipuram, Tamil Nadu",
+  "lat": 11.44779,
+  "lng": 78.16161,
+  "maxKw": 60,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 60,
+    "count": 2
+   }
+  ],
+  "pricePerKwh": null,
+  "usageCost": null,
+  "usage": null,
+  "lastVerified": "2025-04-02",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 311501,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-311502",
+  "name": "Jio-BP Namakkal",
+  "operator": "JIO BP Pulse (India)",
+  "town": "Namakkal",
+  "address": "Survey No 88/2B2, NH - 44, Pappaniackanpatti, Namakkal, Tamil Nadu",
+  "lat": 11.27967,
+  "lng": 78.16411,
+  "maxKw": 30,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 30,
+    "count": 2
+   }
+  ],
+  "pricePerKwh": null,
+  "usageCost": null,
+  "usage": null,
+  "lastVerified": "2025-04-02",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 311502,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-311503",
+  "name": "Sri Nathi Restaurant",
+  "operator": "(Unknown Operator)",
+  "town": "Pappinayakkanpatti",
+  "address": "opp. to Selvam College Road, Salem Main Road, Ponnusamy Nagar, Pappinayakkanpatti, Tamil Nadu",
+  "lat": 11.27246,
+  "lng": 78.16423,
+  "maxKw": 30,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 30,
+    "count": 2
+   }
+  ],
+  "pricePerKwh": null,
+  "usageCost": null,
+  "usage": null,
+  "lastVerified": "2025-04-02",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 311503,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-311504",
+  "name": "Coastal Grand Hotel",
+  "operator": "Tata Power",
+  "town": "Namakkal",
+  "address": "1/134, Ayyampalayam, Nallipalayam, Namakkal, Tamil Nadu",
+  "lat": 11.23999,
+  "lng": 78.14177,
+  "maxKw": 30,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 30,
+    "count": 1
+   }
+  ],
+  "pricePerKwh": 21.0,
+  "usageCost": "21/kWh",
+  "usage": null,
+  "lastVerified": "2025-04-02",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 311504,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-311518",
+  "name": "Sri Nathi Restaurant",
+  "operator": "(Unknown Operator)",
+  "town": "Paramathi",
+  "address": "Bus Stop, NH - 44, Karur - Namakkal Highway, near to PGP College, Paramathi, Tamil Nadu",
+  "lat": 11.17039,
+  "lng": 78.03892,
+  "maxKw": 25,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 25,
+    "count": 1
+   }
+  ],
+  "pricePerKwh": null,
+  "usageCost": null,
+  "usage": null,
+  "lastVerified": "2025-04-03",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 311518,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-311523",
+  "name": "11 to 11 Family Restaurant",
+  "operator": "GO EC (IN)",
+  "town": "Karur",
+  "address": "2, Manmangalam Semmadai, Karur Bypass, Karur, Tamil Nadu",
+  "lat": 11.012148322555575,
+  "lng": 78.06795342843543,
+  "maxKw": 25,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 25,
+    "count": 1
+   }
+  ],
+  "pricePerKwh": 25.5,
+  "usageCost": "₹ 25.5/kWh",
+  "usage": null,
+  "lastVerified": "2025-12-15",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 311523,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-311524",
+  "name": "The True Saai Works Karur",
+  "operator": "Tata Power",
+  "town": "Karur",
+  "address": "Salem Bypass Road, opposite Spring Field, Kulathupalayam, Periya, Karur, Tamil Nadu",
+  "lat": 10.97867,
+  "lng": 78.06428,
+  "maxKw": 30,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 30,
+    "count": 2
+   }
+  ],
+  "pricePerKwh": 21.0,
+  "usageCost": "21/kWh",
+  "usage": null,
+  "lastVerified": "2025-04-04",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 311524,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-311525",
+  "name": "Subbanna Hotel",
+  "operator": "Zeon Charging",
+  "town": "Karur",
+  "address": "Madurai Bypass Road, Service Road, L G B Nagar, Karur, Tamil Nadu",
+  "lat": 10.95773,
+  "lng": 78.06033,
+  "maxKw": 60,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 60,
+    "count": 2
+   }
+  ],
+  "pricePerKwh": 26.49,
+  "usageCost": "₹ 26.49/kWh",
+  "usage": null,
+  "lastVerified": "2025-12-12",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 311525,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-311526",
+  "name": "Sri Venkateshwara Auto Fuels",
+  "operator": "Statiq (IN)",
+  "town": "Karur",
+  "address": "Karur - Trichy Bypass, Karur, Tamil Nadu",
+  "lat": 10.90851,
+  "lng": 78.10009,
+  "maxKw": 30,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 30,
+    "count": 1
+   }
+  ],
+  "pricePerKwh": null,
+  "usageCost": null,
+  "usage": null,
+  "lastVerified": "2025-04-04",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 311526,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-311527",
+  "name": "Adyar Ananda Bhavan",
+  "operator": "(Unknown Operator)",
+  "town": "Thennilai",
+  "address": "SF.No.144, NH - 67, Opp Toll Gate, Nagapattinam - Coimbatore - Gundlupet Highway  , Thennilai, Tamil Nadu",
+  "lat": 10.95696,
+  "lng": 77.85174,
+  "maxKw": 30,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 30,
+    "count": 2
+   }
+  ],
+  "pricePerKwh": null,
+  "usageCost": null,
+  "usage": null,
+  "lastVerified": "2025-04-04",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 311527,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-311528",
+  "name": "A.R. Fuels",
+  "operator": "Statiq (IN)",
+  "town": "Thadikombu",
+  "address": "NH - 44, Thadikombu, Tamil Nadu",
+  "lat": 10.42743,
+  "lng": 77.95434,
+  "maxKw": 30,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 30,
+    "count": 2
+   }
+  ],
+  "pricePerKwh": null,
+  "usageCost": null,
+  "usage": null,
+  "lastVerified": "2025-04-04",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 311528,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-311529",
+  "name": "Jio BP Dindigul",
+  "operator": "JIO BP Pulse (India)",
+  "town": "Thadikombu",
+  "address": "Marambadi Road, Innasiyarpuram, Thadikombu, Tamil Nadu",
+  "lat": 10.42633,
+  "lng": 77.95391,
+  "maxKw": 30,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 30,
+    "count": 2
+   }
+  ],
+  "pricePerKwh": 20.0,
+  "usageCost": "20/kWh",
+  "usage": null,
+  "lastVerified": "2025-04-04",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 311529,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-311530",
+  "name": "Vel Saravana bhavan",
+  "operator": "Zeon Charging",
+  "town": "Dindigul",
+  "address": "Bypass Road, opp. Velu Mahal, Collectrate Post, Chennamanayakkanpatti, Rajakkapatti, Dindigul, Tamil Nadu",
+  "lat": 10.386,
+  "lng": 77.96756,
+  "maxKw": 60,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 60,
+    "count": 2
+   }
+  ],
+  "pricePerKwh": 24.9,
+  "usageCost": "24.90/kWh",
+  "usage": null,
+  "lastVerified": "2025-06-14",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 311530,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-311531",
+  "name": "Kaveri Garage, Seelapadi",
+  "operator": "Zeon Charging",
+  "town": "Dindugal",
+  "address": "No 478/1A2, Trichy - Dindugal Road, Nandhavanappatty, Seelapadi, Dindugal, Tamil Nadu",
+  "lat": 10.38031,
+  "lng": 77.99536,
+  "maxKw": 60,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 60,
+    "count": 2
+   }
+  ],
+  "pricePerKwh": 21.9,
+  "usageCost": "21.90/kWh",
+  "usage": null,
+  "lastVerified": "2025-04-04",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 311531,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-311532",
+  "name": "Hotel PVK Grand",
+  "operator": "(Unknown Operator)",
+  "town": "Dindigul",
+  "address": "80, Thadicombu Road, Ashok Nagar, Dindigul, Tamil Nadu",
+  "lat": 10.3741,
+  "lng": 77.96772,
+  "maxKw": 25,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 25,
+    "count": 1
+   }
+  ],
+  "pricePerKwh": null,
+  "usageCost": null,
+  "usage": null,
+  "lastVerified": "2025-04-04",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 311532,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-311534",
+  "name": "Adyar Ananda Bhavan",
+  "operator": "(Unknown Operator)",
+  "town": "Dindigul",
+  "address": "NH - 44, Thomaiyar Puram, , Adiyanuthu, Dindigul, Tamil Nadu",
+  "lat": 10.33668,
+  "lng": 77.95701,
+  "maxKw": 30,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 30,
+    "count": 2
+   }
+  ],
+  "pricePerKwh": null,
+  "usageCost": null,
+  "usage": null,
+  "lastVerified": "2025-04-04",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 311534,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-311535",
+  "name": "Bharat Petroleum e-charge station",
+  "operator": "Statiq (IN)",
+  "town": "Chinnalapatti",
+  "address": "NH - 44, Chinnalapatti, Tamil Nadu",
+  "lat": 10.2998,
+  "lng": 77.9413,
+  "maxKw": 30,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 30,
+    "count": 2
+   }
+  ],
+  "pricePerKwh": null,
+  "usageCost": null,
+  "usage": null,
+  "lastVerified": "2025-04-04",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 311535,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-311536",
+  "name": "Hotel Eden Garden",
+  "operator": "Tata Power",
+  "town": "Pandiarajapuram",
+  "address": "NH - 44, Pandiarajapuram, Tamil Nadu",
+  "lat": 10.11237,
+  "lng": 77.93769,
+  "maxKw": 30,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 30,
+    "count": 2
+   }
+  ],
+  "pricePerKwh": 21.0,
+  "usageCost": "21/kWh",
+  "usage": null,
+  "lastVerified": "2025-04-04",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 311536,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-311537",
+  "name": "Hotel Temple City",
+  "operator": "Zeon Charging",
+  "town": "Thathampatti",
+  "address": "NH 44, Chellakulam, Thathampatti, Tamil Nadu",
+  "lat": 10.07991,
+  "lng": 77.97778,
+  "maxKw": 50,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 30,
+    "count": 2
+   },
+   {
+    "type": "CCS2",
+    "kw": 50,
+    "count": 1
+   }
+  ],
+  "pricePerKwh": null,
+  "usageCost": null,
+  "usage": null,
+  "lastVerified": "2025-04-04",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 311537,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-311538",
+  "name": "Aras Kia, Nagarai",
+  "operator": "Tata Power",
+  "town": "Nagari",
+  "address": "No 63/6A1B, TV Nallur, Nagari, Tamil Nadu",
+  "lat": 10.0124,
+  "lng": 78.01737,
+  "maxKw": 75,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 75,
+    "count": 2
+   }
+  ],
+  "pricePerKwh": 21.0,
+  "usageCost": "21/kWh",
+  "usage": null,
+  "lastVerified": "2025-04-04",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 311538,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-311539",
+  "name": "Kaveri Auto Garage, Madurai",
+  "operator": "Tata Power",
+  "town": "Madurai",
+  "address": "Survey No 146/2C1, 148/1A, 149/1B2A, Paravai, Madurai, Tamil Nadu",
+  "lat": 9.96434,
+  "lng": 78.06483,
+  "maxKw": 30,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 30,
+    "count": 1
+   }
+  ],
+  "pricePerKwh": 21.0,
+  "usageCost": "21/kWh",
+  "usage": null,
+  "lastVerified": "2025-04-04",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 311539,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-311541",
+  "name": "Courtyard by Marriott Madurai",
+  "operator": "Chargezone (India)",
+  "town": "Madurai",
+  "address": "168, Alagar Kovil Main Rd, next to Circuit House, KK Nagar, Ramaond Reserve Line, Madurai, Tamil Nadu",
+  "lat": 9.941091589488616,
+  "lng": 78.13946537829216,
+  "maxKw": 30,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 30,
+    "count": 2
+   }
+  ],
+  "pricePerKwh": 21.0,
+  "usageCost": "21/kWh",
+  "usage": null,
+  "lastVerified": "2025-04-04",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 311541,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-311542",
+  "name": "JC Residency Madurai",
+  "operator": "Zeon Charging",
+  "town": "Madurai",
+  "address": "14, Lady Doak College Road, Chinna Chokikulam, Madurai, Tamil Nadu",
+  "lat": 9.9371685988613,
+  "lng": 78.13268945175275,
+  "maxKw": 50,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 50,
+    "count": 1
+   }
+  ],
+  "pricePerKwh": 21.9,
+  "usageCost": "21.9/kWh",
+  "usage": null,
+  "lastVerified": "2025-04-04",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 311542,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-311543",
+  "name": "Regency Madurai by GRT Hotels",
+  "operator": "Zeon Charging",
+  "town": "Madurai",
+  "address": "38, Madakulam Main Rd, next to SARVA CENTER, Vinayai Nagar, Palanganatham, Signal Junction, Madurai, Tamil Nadu",
+  "lat": 9.9049121240053,
+  "lng": 78.09660199741175,
+  "maxKw": 24,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 24,
+    "count": 1
+   }
+  ],
+  "pricePerKwh": null,
+  "usageCost": null,
+  "usage": null,
+  "lastVerified": "2025-04-04",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 311543,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-311544",
+  "name": "Grand Madurai by GRT Hotels",
+  "operator": "Zeon Charging",
+  "town": "Madurai",
+  "address": "79/1A1, Madurai - Thoothukudi Highway, next to Velammal Hospital and Medical College, Velammal Village , Anuppanadi, Chinthamani, Madurai, Tamil Nadu",
+  "lat": 9.885731968730875,
+  "lng": 78.14862818711826,
+  "maxKw": 60,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 60,
+    "count": 2
+   }
+  ],
+  "pricePerKwh": null,
+  "usageCost": null,
+  "usage": null,
+  "lastVerified": "2025-04-04",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 311544,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-311545",
+  "name": "Velammal Hospital and Medical College Parking - 1",
+  "operator": "Zeon Charging",
+  "town": "Madurai",
+  "address": "Velammal Village, Madurai - Tuticorin Highway, Airport-Mattuthavani Ring Rd, Chinthamani, Madurai, Tamil Nadu",
+  "lat": 9.886238411475286,
+  "lng": 78.15058162707278,
+  "maxKw": 24,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 24,
+    "count": 1
+   }
+  ],
+  "pricePerKwh": null,
+  "usageCost": null,
+  "usage": null,
+  "lastVerified": "2025-04-04",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 311545,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-311546",
+  "name": "Velammal Hospital and Medical College Parking - 2",
+  "operator": "Zeon Charging",
+  "town": "Madurai",
+  "address": "Velammal Village, Madurai - Tuticorin Highway, Airport-Mattuthavani Ring Road, Chinthamani, Madurai , Tamil Nadu",
+  "lat": 9.886214390792743,
+  "lng": 78.15132219132656,
+  "maxKw": 30,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 30,
+    "count": 2
+   }
+  ],
+  "pricePerKwh": null,
+  "usageCost": null,
+  "usage": null,
+  "lastVerified": "2025-04-04",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 311546,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-311547",
+  "name": "Tucker Motors Private Limited",
+  "operator": "(Unknown Operator)",
+  "town": "Madurai",
+  "address": "190/3, Manika Vasakar Street, near Lakshmi Stores, Madurai, Tamil Nadu",
+  "lat": 9.91161,
+  "lng": 78.09279,
+  "maxKw": 30,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 30,
+    "count": 1
+   }
+  ],
+  "pricePerKwh": null,
+  "usageCost": null,
+  "usage": null,
+  "lastVerified": "2025-04-04",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 311547,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-311548",
+  "name": "The Gateway Hotel Madurai",
+  "operator": "Tata Power",
+  "town": "Madurai",
+  "address": " No 40, Tirupparankunram Road, Pasumalai, Madurai, Tamil Nadu",
+  "lat": 9.89713,
+  "lng": 78.08755,
+  "maxKw": 30,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 30,
+    "count": 1
+   }
+  ],
+  "pricePerKwh": 21.0,
+  "usageCost": "21/kWh",
+  "usage": null,
+  "lastVerified": "2025-04-04",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 311548,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-311549",
+  "name": "Ever Power Charging Station",
+  "operator": "(Unknown Operator)",
+  "town": "Madurai",
+  "address": "NH - 44, near Anna University, Srinivasa Colony, Kilakuyilkudi, Madurai, Tamil Nadu",
+  "lat": 9.9017,
+  "lng": 78.04536,
+  "maxKw": 25,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 25,
+    "count": 2
+   }
+  ],
+  "pricePerKwh": null,
+  "usageCost": null,
+  "usage": null,
+  "lastVerified": "2025-04-04",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 311549,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-311550",
+  "name": "Amika Hotel, Madurai",
+  "operator": "(Unknown Operator)",
+  "town": "Madurai",
+  "address": "269/1D1, NH - 38, Airport Mattuthavani Ring Road, Rajamanickamnadar Nagar, Avaniyapuram, Madurai, Tamil Nadu",
+  "lat": 9.86373,
+  "lng": 78.12427,
+  "maxKw": 30,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 30,
+    "count": 1
+   }
+  ],
+  "pricePerKwh": null,
+  "usageCost": null,
+  "usage": null,
+  "lastVerified": "2025-04-04",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 311550,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-311551",
+  "name": "Jasmine Filling Station",
+  "operator": "Statiq (IN)",
+  "town": "Madurai",
+  "address": "NH - 38, Mandela Nagar, Madurai, Tamil Nadu",
+  "lat": 9.84111,
+  "lng": 78.10481,
+  "maxKw": 30,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 30,
+    "count": 2
+   }
+  ],
+  "pricePerKwh": 14.99,
+  "usageCost": "14.99/kWh",
+  "usage": null,
+  "lastVerified": "2025-04-04",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 311551,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-311552",
+  "name": "Jacks Charging Station",
+  "operator": "(Unknown Operator)",
+  "town": "Madurai",
+  "address": "APK road, near police check post, Mandela Nagar, Perungudi, Madurai, Tamil Nadu",
+  "lat": 9.84301,
+  "lng": 78.10406,
+  "maxKw": 30,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 30,
+    "count": 2
+   }
+  ],
+  "pricePerKwh": null,
+  "usageCost": null,
+  "usage": null,
+  "lastVerified": "2025-04-04",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 311552,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-311553",
+  "name": "Bharat Petroleum COCO Pump Thirupuvanam",
+  "operator": "(Unknown Operator)",
+  "town": "Tiruppuvanam",
+  "address": "Sy No 225/1A, NH - 87, Tiruppuvanam, Tamil Nadu",
+  "lat": 9.81293,
+  "lng": 78.26301,
+  "maxKw": 30,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 30,
+    "count": 1
+   }
+  ],
+  "pricePerKwh": null,
+  "usageCost": null,
+  "usage": null,
+  "lastVerified": "2025-04-04",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 311553,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-311554",
+  "name": "BPCL Manamadurai",
+  "operator": "Statiq (IN)",
+  "town": "ManaMadurai",
+  "address": "NH - 87, near Bus Stand, Kilangattur, ManaMadurai, Tamil Nadu",
+  "lat": 9.68846,
+  "lng": 78.44998,
+  "maxKw": 30,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 30,
+    "count": 1
+   }
+  ],
+  "pricePerKwh": null,
+  "usageCost": null,
+  "usage": null,
+  "lastVerified": "2025-04-04",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 311554,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-311555",
+  "name": "Chima Cars",
+  "operator": "Tata Power",
+  "town": "Ramanathapuram",
+  "address": "No 2/211, Madurai Road, Kooriyur, Ramanathapuram, Tamil Nadu",
+  "lat": 9.36718,
+  "lng": 78.8099,
+  "maxKw": 25,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 25,
+    "count": 1
+   }
+  ],
+  "pricePerKwh": 21.0,
+  "usageCost": "21/kWh",
+  "usage": null,
+  "lastVerified": "2025-04-04",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 311555,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-311558",
+  "name": "MDS Bakery",
+  "operator": "(Unknown Operator)",
+  "town": "Ramanathapuram",
+  "address": "East Coast Road, Chalai Bazar, Ramanathapuram, Tamil Nadu",
+  "lat": 9.3909,
+  "lng": 78.8514,
+  "maxKw": 30,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 30,
+    "count": 2
+   }
+  ],
+  "pricePerKwh": null,
+  "usageCost": null,
+  "usage": null,
+  "lastVerified": "2025-04-04",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 311558,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-311560",
+  "name": "Tucker Rameswaram",
+  "operator": "(Unknown Operator)",
+  "town": "Rameshwaram",
+  "address": "Santhiya Nagar, near Green Leaf Resort , Rameshwaram, Tamil Nadu",
+  "lat": 9.28616,
+  "lng": 79.27707,
+  "maxKw": 25,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 25,
+    "count": 2
+   }
+  ],
+  "pricePerKwh": null,
+  "usageCost": null,
+  "usage": null,
+  "lastVerified": "2025-04-04",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 311560,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-311580",
+  "name": "OM MADURAI SARAVANA BHAVAN",
+  "operator": "(Unknown Operator)",
+  "town": "Thangalacheri",
+  "address": "Tuticorin Madurai Road, near Toll Plaza Eliyarpathi, Thiruparankundram, Thangalacheri, Tamil Nadu",
+  "lat": 9.78446,
+  "lng": 78.094274,
+  "maxKw": 30,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 30,
+    "count": 1
+   }
+  ],
+  "pricePerKwh": null,
+  "usageCost": null,
+  "usage": null,
+  "lastVerified": "2025-04-05",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 311580,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-311593",
+  "name": "Sasthapuri Hotels",
+  "operator": "(Unknown Operator)",
+  "town": "Gudalur",
+  "address": "9/4 H5, Mysore Ooty Highway, R G Puram, Gudalur, Tamil Nadu",
+  "lat": 11.49862,
+  "lng": 76.49398,
+  "maxKw": 30,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 30,
+    "count": 2
+   }
+  ],
+  "pricePerKwh": null,
+  "usageCost": null,
+  "usage": null,
+  "lastVerified": "2025-04-06",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 311593,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-311596",
+  "name": "Annalakshmi Drive in",
+  "operator": "(Unknown Operator)",
+  "town": "Kotagiri",
+  "address": "HRM Building, 27/172, Donnington Road, Johnstone Square, Kotagiri, Tamil Nadu",
+  "lat": 11.42336,
+  "lng": 76.86669,
+  "maxKw": 15,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 15,
+    "count": 2
+   }
+  ],
+  "pricePerKwh": null,
+  "usageCost": null,
+  "usage": null,
+  "lastVerified": "2025-04-06",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 311596,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-311597",
+  "name": "PSV EV Point",
+  "operator": "(Unknown Operator)",
+  "town": "Coimbatore",
+  "address": "No, 88/7, ARR Complex, Thudiyalur Road, Saravanampatti, Coimbatore, Tamil Nadu",
+  "lat": 11.08231,
+  "lng": 76.98681,
+  "maxKw": 30,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 30,
+    "count": 1
+   }
+  ],
+  "pricePerKwh": null,
+  "usageCost": null,
+  "usage": null,
+  "lastVerified": "2025-04-06",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 311597,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-311598",
+  "name": "Corporation Parking Lot",
+  "operator": "(Unknown Operator)",
+  "town": "Coimbatore",
+  "address": "Cross Cut Road, Peranaidu Layout, Ram Nagar, Gandhipuram, Coimbatore, Tamil Nadu",
+  "lat": 11.01695,
+  "lng": 76.96566,
+  "maxKw": 50,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 50,
+    "count": 1
+   }
+  ],
+  "pricePerKwh": null,
+  "usageCost": null,
+  "usage": null,
+  "lastVerified": "2025-04-06",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 311598,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-311599",
+  "name": "VEEV Brookfields",
+  "operator": "Zeon Charging",
+  "town": "Coimbatore",
+  "address": "F-20, G17A, 67-71, Dr Krishnasamy Mudaliyar Road, Puthiyavan Nagar, Sukrawar Pettai, R.S. Puram, Coimbatore, Tamil Nadu",
+  "lat": 11.00939,
+  "lng": 76.95905,
+  "maxKw": 30,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 24,
+    "count": 3
+   },
+   {
+    "type": "CCS2",
+    "kw": 30,
+    "count": 3
+   }
+  ],
+  "pricePerKwh": null,
+  "usageCost": null,
+  "usage": null,
+  "lastVerified": "2025-04-06",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 311599,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-311600",
+  "name": "Welcomhotel By ITC Hotels, Race Course, Coimbatore",
+  "operator": "Statiq (IN)",
+  "town": "Coimbatore",
+  "address": "1266/14, W Club Road, Race Course, Gopalapuram, Coimbatore, Tamil Nadu",
+  "lat": 10.99713,
+  "lng": 76.97389,
+  "maxKw": 60,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 60,
+    "count": 1
+   }
+  ],
+  "pricePerKwh": 14.99,
+  "usageCost": "14.99/kWh",
+  "usage": null,
+  "lastVerified": "2025-04-06",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 311600,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-311601",
+  "name": "Taj Vivanta Coimbatore",
+  "operator": "Tata Power",
+  "town": "Coimbatore",
+  "address": "105, Race Course Road, Gopalapuram, Coimbatore, Tamil Nadu",
+  "lat": 11.0025,
+  "lng": 76.97363,
+  "maxKw": 30,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 30,
+    "count": 2
+   }
+  ],
+  "pricePerKwh": 21.0,
+  "usageCost": "21/kWh",
+  "usage": null,
+  "lastVerified": "2025-04-06",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 311601,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-311602",
+  "name": "Zone by The Park Hotel",
+  "operator": "Tata Power",
+  "town": "Coimbatore",
+  "address": "33/3, Avinashi Road, Lakshmi Mills, Coimbatore, Tamil Nadu",
+  "lat": 11.01157,
+  "lng": 76.98444,
+  "maxKw": 30,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 30,
+    "count": 1
+   }
+  ],
+  "pricePerKwh": 21.0,
+  "usageCost": "21/kWh",
+  "usage": null,
+  "lastVerified": "2025-04-06",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 311602,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-311603",
+  "name": "Ibis Coimbatore City Centre",
+  "operator": "Chargezone (India)",
+  "town": "Coimbatore",
+  "address": "Lakshmi Mills Junction, Puliakulam Road, Coimbatore, Tamil Nadu",
+  "lat": 11.01223,
+  "lng": 76.98654,
+  "maxKw": 60,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 60,
+    "count": 2
+   }
+  ],
+  "pricePerKwh": 21.0,
+  "usageCost": "21/kWh",
+  "usage": null,
+  "lastVerified": "2026-02-25",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 311603,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-311604",
+  "name": "3 Star Auto Care",
+  "operator": "(Unknown Operator)",
+  "town": "Coimbatore",
+  "address": "34-1, Ground Floor, LML Colony, Amman Kulam Road, P.N.Palayam, Back side LULU Hyper Market, Coimbatore, Tamil Nadu",
+  "lat": 11.01434,
+  "lng": 76.98979,
+  "maxKw": 30,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 30,
+    "count": 1
+   }
+  ],
+  "pricePerKwh": null,
+  "usageCost": null,
+  "usage": null,
+  "lastVerified": "2025-04-06",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 311604,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-311606",
+  "name": "Fairfield by Marriott Coimbatore",
+  "operator": "Chargezone (India)",
+  "town": "Coimbatore",
+  "address": "2b, Airport Road, Peelamedu, Civil Aerodrome Post, Coimbatore, Tamil Nadu",
+  "lat": 11.03623,
+  "lng": 77.03736,
+  "maxKw": 30,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 30,
+    "count": 1
+   }
+  ],
+  "pricePerKwh": 19.0,
+  "usageCost": "19/kWh",
+  "usage": null,
+  "lastVerified": "2025-04-06",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 311606,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-311607",
+  "name": "PPS MG Motors",
+  "operator": "Tata Power",
+  "town": "Coimbatore",
+  "address": "138, Avinashi Road, Chinniyampalayam, Coimbatore, Tamil Nadu",
+  "lat": 11.05013,
+  "lng": 77.05773,
+  "maxKw": 25,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 25,
+    "count": 2
+   }
+  ],
+  "pricePerKwh": 21.0,
+  "usageCost": "21/kWh",
+  "usage": null,
+  "lastVerified": "2025-04-06",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 311607,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-311608",
+  "name": "IOCL Singanallur",
+  "operator": "Tata Power",
+  "town": "Coimbatore",
+  "address": "SF No 128, Trichy Road, Singanallur, Coimbatore, Tamil Nadu",
+  "lat": 11.0028,
+  "lng": 77.03874,
+  "maxKw": 30,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 30,
+    "count": 1
+   }
+  ],
+  "pricePerKwh": null,
+  "usageCost": null,
+  "usage": null,
+  "lastVerified": "2025-04-06",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 311608,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-311609",
+  "name": "Hotel Sri Mu Saravana Bhavan",
+  "operator": "(Unknown Operator)",
+  "town": "Coimbatore",
+  "address": "NH - 544, Meenakshi Amman Nagar, Kamachipuram, Coimbatore, Tamil Nadu",
+  "lat": 11.00142,
+  "lng": 77.06625,
+  "maxKw": 25,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 25,
+    "count": 1
+   }
+  ],
+  "pricePerKwh": null,
+  "usageCost": null,
+  "usage": null,
+  "lastVerified": "2025-04-06",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 311609,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-311610",
+  "name": "Sundaram Motors Coimbatore",
+  "operator": "Chargezone (India)",
+  "town": "Coimbatore",
+  "address": "1/166, Pollachi Main Road, Rangasamykonar Nagar, Eachanari, Coimbatore, Tamil Nadu",
+  "lat": 10.91863,
+  "lng": 76.98461,
+  "maxKw": 180,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 180,
+    "count": 2
+   }
+  ],
+  "pricePerKwh": null,
+  "usageCost": null,
+  "usage": null,
+  "lastVerified": "2026-02-25",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 311610,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-311623",
+  "name": "Adyar Ananda Bhavan Navakkarai",
+  "operator": "Zeon Charging",
+  "town": "Navakkarai",
+  "address": "No.2, Mahendra Medu, Palakkad - Coimbatore Road, Navakkarai, Tamil Nadu",
+  "lat": 10.85592,
+  "lng": 76.86251,
+  "maxKw": 60,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 50,
+    "count": 1
+   },
+   {
+    "type": "CCS2",
+    "kw": 60,
+    "count": 1
+   }
+  ],
+  "pricePerKwh": null,
+  "usageCost": null,
+  "usage": null,
+  "lastVerified": "2025-04-07",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 311623,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-311626",
+  "name": "Annapoorna - NH Avinashi",
+  "operator": "Zeon Charging",
+  "town": "Avinashi",
+  "address": "Rayan Kovil, Avinashi Bye Pass Road, Avinashi, Tamil Nadu",
+  "lat": 11.1778,
+  "lng": 77.28318,
+  "maxKw": 30,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 30,
+    "count": 2
+   }
+  ],
+  "pricePerKwh": null,
+  "usageCost": null,
+  "usage": null,
+  "lastVerified": "2025-04-07",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 311626,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-311627",
+  "name": "Cafe Udupi Ruchi",
+  "operator": "Zeon Charging",
+  "town": "Avinashi",
+  "address": "NH - 544, 6-Track Bypass Road, Avinashi, Tamil Nadu",
+  "lat": 11.17719,
+  "lng": 77.28392,
+  "maxKw": 50,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 50,
+    "count": 1
+   }
+  ],
+  "pricePerKwh": null,
+  "usageCost": null,
+  "usage": null,
+  "lastVerified": "2025-04-07",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 311627,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-311628",
+  "name": "Sree Annapoorna Hotel, Avinashi",
+  "operator": "Zeon Charging",
+  "town": "Avinashi",
+  "address": "NH - 544, Rayan Kovil, Avinashi Bye Pass Road, Avinashi, Tamil Nadu",
+  "lat": 11.17513,
+  "lng": 77.26342,
+  "maxKw": 60,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 60,
+    "count": 2
+   }
+  ],
+  "pricePerKwh": null,
+  "usageCost": null,
+  "usage": null,
+  "lastVerified": "2025-04-07",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 311628,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-311629",
+  "name": "Junior Kuppanna",
+  "operator": "Zeon Charging",
+  "town": "Avinashi",
+  "address": "NH - 544, Salem - Kochi Highway, Avinashi, Tamil Nadu",
+  "lat": 11.17708,
+  "lng": 77.24713,
+  "maxKw": 30,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 30,
+    "count": 2
+   }
+  ],
+  "pricePerKwh": null,
+  "usageCost": null,
+  "usage": null,
+  "lastVerified": "2025-04-07",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 311629,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-311630",
+  "name": "Sri Kongu Bakes",
+  "operator": "Zeon Charging",
+  "town": "Perundurai",
+  "address": "NH - 544 Bye Pass, Perundurai, Tamil Nadu",
+  "lat": 11.28353,
+  "lng": 77.55823,
+  "maxKw": 30,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 30,
+    "count": 2
+   }
+  ],
+  "pricePerKwh": null,
+  "usageCost": null,
+  "usage": null,
+  "lastVerified": "2025-04-07",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 311630,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-311631",
+  "name": "Victory Tata",
+  "operator": "Zeon Charging",
+  "town": "Erode",
+  "address": "No 327, S.F, 2B, Erode - Perundurai Road, Erode, Tamil Nadu",
+  "lat": 11.31239,
+  "lng": 77.66505,
+  "maxKw": 24,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 24,
+    "count": 1
+   }
+  ],
+  "pricePerKwh": null,
+  "usageCost": null,
+  "usage": null,
+  "lastVerified": "2025-04-07",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 311631,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-311632",
+  "name": "Texvalley",
+  "operator": "Zeon Charging",
+  "town": "Erode",
+  "address": "NH 544, Salem - Cochin Highway, Gangapuram Chithode, Erode, Tamil Nadu",
+  "lat": 11.37172,
+  "lng": 77.64731,
+  "maxKw": 60,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 30,
+    "count": 2
+   },
+   {
+    "type": "CCS2",
+    "kw": 60,
+    "count": 2
+   }
+  ],
+  "pricePerKwh": null,
+  "usageCost": null,
+  "usage": null,
+  "lastVerified": "2025-04-07",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 311632,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-311633",
+  "name": "Milky Mist Cafe, Erode Sathy Highway",
+  "operator": "Zeon Charging",
+  "town": "Erode",
+  "address": "Kandhasamiyur, Gobi Main Road, Ellispettai, Erode, Tamil Nadu",
+  "lat": 11.3998,
+  "lng": 77.62536,
+  "maxKw": 50,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 50,
+    "count": 1
+   }
+  ],
+  "pricePerKwh": null,
+  "usageCost": null,
+  "usage": null,
+  "lastVerified": "2025-04-07",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 311633,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-311634",
+  "name": "Sree Saravana Bhavan, Sankagiri",
+  "operator": "Zeon Charging",
+  "town": "Sangagiri",
+  "address": "Near Sankagiri Toll Gate, NH - 544 Salem Kochi Highway, Vaikundam , Sangagiri, Tamil Nadu",
+  "lat": 11.4866,
+  "lng": 77.99226,
+  "maxKw": 30,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 30,
+    "count": 4
+   }
+  ],
+  "pricePerKwh": null,
+  "usageCost": null,
+  "usage": null,
+  "lastVerified": "2025-04-07",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 311634,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-311635",
+  "name": "Pearl Garden Resort",
+  "operator": "Zeon Charging",
+  "town": "Veerapandianpattinam",
+  "address": "Thoothukudi - Tiruchendur Road, Veerapandianpattinam, Tamil Nadu",
+  "lat": 8.53918,
+  "lng": 78.11771,
+  "maxKw": 24,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 24,
+    "count": 1
+   }
+  ],
+  "pricePerKwh": null,
+  "usageCost": null,
+  "usage": null,
+  "lastVerified": "2025-04-07",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 311635,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-311636",
+  "name": "Regency Tuticorin by GRT Hotels",
+  "operator": "Zeon Charging",
+  "town": "Thoothukudi",
+  "address": "3/187 Periyanayagapuram Main Road, opp. Collectorate, Korampallam, Thoothukudi, Tamil Nadu",
+  "lat": 8.7816,
+  "lng": 78.10053,
+  "maxKw": 30,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 30,
+    "count": 2
+   }
+  ],
+  "pricePerKwh": null,
+  "usageCost": null,
+  "usage": null,
+  "lastVerified": "2025-04-07",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 311636,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-311637",
+  "name": "Hotel Malar",
+  "operator": "Zeon Charging",
+  "town": "Karaikudi",
+  "address": "159, Madurai Main Road, Karaikudi, Tamil Nadu",
+  "lat": 10.07009,
+  "lng": 78.76079,
+  "maxKw": 30,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 30,
+    "count": 1
+   }
+  ],
+  "pricePerKwh": null,
+  "usageCost": null,
+  "usage": null,
+  "lastVerified": "2025-04-07",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 311637,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-311638",
+  "name": "Kaveri Garage, Piratiyur",
+  "operator": "Zeon Charging",
+  "town": "Piratiyur",
+  "address": "No 27/5, Dindigul Main Road, Dheeran Nagar, Piratiyur, Tamil Nadu",
+  "lat": 10.79194,
+  "lng": 78.65714,
+  "maxKw": 24,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 24,
+    "count": 1
+   }
+  ],
+  "pricePerKwh": null,
+  "usageCost": null,
+  "usage": null,
+  "lastVerified": "2025-04-07",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 311638,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-311639",
+  "name": "Hotel Arun Cafe",
+  "operator": "Zeon Charging",
+  "town": "Viralimalai",
+  "address": "NH - 45B, Trichy - Madurai Highway, Vadugappatti , Viralimalai, Tamil Nadu",
+  "lat": 10.6244,
+  "lng": 78.56317,
+  "maxKw": 24,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 24,
+    "count": 1
+   }
+  ],
+  "pricePerKwh": null,
+  "usageCost": null,
+  "usage": null,
+  "lastVerified": "2025-04-07",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 311639,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-311640",
+  "name": "Kaveri Garage, Tiruchirapalli",
+  "operator": "Zeon Charging",
+  "town": "Tiruchirappalli",
+  "address": "Grand Southern Trunk Road, Srirangam, Thiruvanaikoil, Tiruchirappalli, Tamil Nadu",
+  "lat": 10.85843,
+  "lng": 78.71129,
+  "maxKw": 50,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 30,
+    "count": 2
+   },
+   {
+    "type": "CCS2",
+    "kw": 50,
+    "count": 1
+   }
+  ],
+  "pricePerKwh": null,
+  "usageCost": null,
+  "usage": null,
+  "lastVerified": "2025-04-07",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 311640,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-311641",
+  "name": "Jayaraj Karz, Vallam Pudur Sethi",
+  "operator": "Zeon Charging",
+  "town": "Thanjavur",
+  "address": "Vallam Puthur Sethi, NH 83 , Thanjavur, Tamil Nadu",
+  "lat": 10.728,
+  "lng": 79.04692,
+  "maxKw": 30,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 30,
+    "count": 2
+   }
+  ],
+  "pricePerKwh": null,
+  "usageCost": null,
+  "usage": null,
+  "lastVerified": "2025-04-07",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 311641,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-311642",
+  "name": "Golden Sand",
+  "operator": "Zeon Charging",
+  "town": "Velankanni",
+  "address": "Chruch Main Road, Velankanni, Tamil Nadu",
+  "lat": 10.68292,
+  "lng": 79.8478,
+  "maxKw": 24,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 24,
+    "count": 1
+   }
+  ],
+  "pricePerKwh": null,
+  "usageCost": null,
+  "usage": null,
+  "lastVerified": "2025-04-07",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 311642,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-311644",
+  "name": "Aswins Veg Restaurant",
+  "operator": "Zeon Charging",
+  "town": "Perambalur",
+  "address": "NH - 38, Kalpady Road, Eraiyasamuthiram, Perambalur, Tamil Nadu",
+  "lat": 11.209,
+  "lng": 78.8828,
+  "maxKw": 50,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 30,
+    "count": 2
+   },
+   {
+    "type": "CCS2",
+    "kw": 50,
+    "count": 1
+   }
+  ],
+  "pricePerKwh": null,
+  "usageCost": null,
+  "usage": null,
+  "lastVerified": "2025-04-07",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 311644,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-311645",
+  "name": "Adyar Ananda Bhavan, Attur",
+  "operator": "Zeon Charging",
+  "town": "Attur",
+  "address": "No.82/6, A2, Thulakanoor Village, Attur, Tamil Nadu",
+  "lat": 11.592,
+  "lng": 78.62726,
+  "maxKw": 50,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 50,
+    "count": 2
+   }
+  ],
+  "pricePerKwh": null,
+  "usageCost": null,
+  "usage": null,
+  "lastVerified": "2025-04-07",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 311645,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-311646",
+  "name": "Adyar Ananda Bhavan, Kallakurichi",
+  "operator": "Zeon Charging",
+  "town": "Kallakurichi",
+  "address": "SF NO 185, 1 B, Salem Main Road, near Kallakkurichi Block, Raja Nagar, Kallakurichi, Tamil Nadu",
+  "lat": 11.71086,
+  "lng": 78.94797,
+  "maxKw": 60,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 60,
+    "count": 2
+   }
+  ],
+  "pricePerKwh": null,
+  "usageCost": null,
+  "usage": null,
+  "lastVerified": "2025-04-07",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 311646,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-311647",
+  "name": "Hotel Sri Anandhas",
+  "operator": "Zeon Charging",
+  "town": "Veppur",
+  "address": "Near SMC Hospital, Ivathukudi Village, Trichy - Chennai Highway, Veppur, Tamil Nadu",
+  "lat": 11.59206,
+  "lng": 79.15621,
+  "maxKw": 50,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 50,
+    "count": 1
+   }
+  ],
+  "pricePerKwh": null,
+  "usageCost": null,
+  "usage": null,
+  "lastVerified": "2025-04-07",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 311647,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-311648",
+  "name": "Cafe Udupi Ruchi, Ulundurpet",
+  "operator": "Zeon Charging",
+  "town": "Ulundurpet",
+  "address": "102/19, Chennai Trichy Highway , Sengurichi Village, Ulundurpet, Tamil Nadu",
+  "lat": 11.71937,
+  "lng": 79.33668,
+  "maxKw": 30,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 30,
+    "count": 2
+   }
+  ],
+  "pricePerKwh": null,
+  "usageCost": null,
+  "usage": null,
+  "lastVerified": "2025-04-07",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 311648,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-311676",
+  "name": "7 Star Green Veg Restaurant",
+  "operator": "Zeon Charging",
+  "town": "Vaniyambadi",
+  "address": "Toll gate, Bengaluru - Chennai Highway, Vaniyambadi, Tamil Nadu",
+  "lat": 12.64682,
+  "lng": 78.58269,
+  "maxKw": 60,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 60,
+    "count": 4
+   }
+  ],
+  "pricePerKwh": null,
+  "usageCost": null,
+  "usage": null,
+  "lastVerified": "2025-04-08",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 311676,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-311677",
+  "name": "Regency Sameera Vellore by GRT Hotels",
+  "operator": "Zeon Charging",
+  "town": "Vellore",
+  "address": "No.145, Green Circle, New Bypass Road, Vellore, Tamil Nadu",
+  "lat": 12.93209,
+  "lng": 79.13843,
+  "maxKw": 24,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 24,
+    "count": 1
+   }
+  ],
+  "pricePerKwh": null,
+  "usageCost": null,
+  "usage": null,
+  "lastVerified": "2025-04-08",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 311677,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-311678",
+  "name": "RB Business Centre",
+  "operator": "Zeon Charging",
+  "town": "Vellore",
+  "address": "18, NH - 38, near Arni Road, Adukkamparai, Vellore, Tamil Nadu",
+  "lat": 12.86196,
+  "lng": 79.13251,
+  "maxKw": 30,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 30,
+    "count": 2
+   }
+  ],
+  "pricePerKwh": null,
+  "usageCost": null,
+  "usage": null,
+  "lastVerified": "2025-04-08",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 311678,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-311679",
+  "name": "Regency Tiruttani by GRT Hotels",
+  "operator": "Zeon Charging",
+  "town": "Thiruttani",
+  "address": "Mahalakshmi Nagar Opposite GRT College, Chennai Tirupathi Highway, Thiruttani, Tamil Nadu",
+  "lat": 13.19516,
+  "lng": 79.64576,
+  "maxKw": 24,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 24,
+    "count": 1
+   }
+  ],
+  "pricePerKwh": null,
+  "usageCost": null,
+  "usage": null,
+  "lastVerified": "2025-04-08",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 311679,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-311680",
+  "name": "Etron Energies",
+  "operator": "Zeon Charging",
+  "town": "Chennai",
+  "address": "Avadi Road, Thiruverkadu, Chennai, Tamil Nadu",
+  "lat": 13.07148,
+  "lng": 80.11256,
+  "maxKw": 30,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 30,
+    "count": 1
+   }
+  ],
+  "pricePerKwh": null,
+  "usageCost": null,
+  "usage": null,
+  "lastVerified": "2025-04-08",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 311680,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-470709",
+  "name": "AKR Textiles",
+  "operator": "Zeon Charging",
+  "town": "Karur",
+  "address": "NH81, Ramagoundanpudur, Karur, Tamil Nadu",
+  "lat": 10.963961710013322,
+  "lng": 78.0480420514914,
+  "maxKw": 60,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 60,
+    "count": 2
+   }
+  ],
+  "pricePerKwh": 26.49,
+  "usageCost": "₹26.49/kWh",
+  "usage": null,
+  "lastVerified": "2025-12-11",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 470709,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-470710",
+  "name": "VSB Auto Care",
+  "operator": "Relux Electric (India)",
+  "town": "Karur",
+  "address": "Coimbatore - Trichy Road, Ramagoundanpudur, Karur, Tamil Nadu",
+  "lat": 10.964214297245903,
+  "lng": 78.04655560696892,
+  "maxKw": 60,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 60,
+    "count": 2
+   }
+  ],
+  "pricePerKwh": 23.0,
+  "usageCost": "₹23/kWh",
+  "usage": null,
+  "lastVerified": "2025-12-11",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 470710,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-470760",
+  "name": "Aravai Aanandas",
+  "operator": "Hydra Charging (IN)",
+  "town": "Karur",
+  "address": "Kanyakumari - Varanasi Highway, Aravakurichi, Karur, Tamil Nadu",
+  "lat": 10.777439,
+  "lng": 77.920825,
+  "maxKw": 60,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 60,
+    "count": 2
+   }
+  ],
+  "pricePerKwh": 23.9,
+  "usageCost": "₹ 23.9/kWh",
+  "usage": null,
+  "lastVerified": "2026-02-25",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 470760,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-470897",
+  "name": "RK Mess & Restaurant",
+  "operator": "Statiq (IN)",
+  "town": "Manmangalam",
+  "address": "Kanyakumari - Varanasi Higway, Manmangalam, Tamil Nadu",
+  "lat": 11.044939,
+  "lng": 78.055861,
+  "maxKw": 60,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 60,
+    "count": 2
+   }
+  ],
+  "pricePerKwh": null,
+  "usageCost": "26",
+  "usage": null,
+  "lastVerified": "2025-12-15",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 470897,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-472532",
+  "name": "ev",
+  "operator": "(Unknown Operator)",
+  "town": "COIMBATORE",
+  "address": "Kulathur, CoiMBATORE, COIMBATORE, Tamil Nadu",
+  "lat": 11.046407561050373,
+  "lng": 77.07956128281876,
+  "maxKw": 30,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 30,
+    "count": 1
+   }
+  ],
+  "pricePerKwh": null,
+  "usageCost": null,
+  "usage": null,
+  "lastVerified": "2026-01-07",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 472532,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-478855",
+  "name": "KKOH",
+  "operator": "ChargeMod (IN)",
+  "town": "Nagercoil",
+  "address": "Salem - Kochi - Kanyakumari Road, 15/82E Overbridge, Nagercoil, Tamil Nadu",
+  "lat": 8.194502907329976,
+  "lng": 77.39441636405729,
+  "maxKw": 60,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 60,
+    "count": 2
+   }
+  ],
+  "pricePerKwh": null,
+  "usageCost": null,
+  "usage": null,
+  "lastVerified": "2026-02-25",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 478855,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-478861",
+  "name": "Hydra Charging Station",
+  "operator": "ChargeMod (IN)",
+  "town": "Mettupalayam",
+  "address": "Coonoor-Mettupalayam Road, Kavin Garden, Mettupalayam, Tamil Nadu",
+  "lat": 11.318649525285707,
+  "lng": 76.92080873008081,
+  "maxKw": 30,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 30,
+    "count": 1
+   }
+  ],
+  "pricePerKwh": null,
+  "usageCost": null,
+  "usage": null,
+  "lastVerified": "2026-02-25",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 478861,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-478862",
+  "name": "Hydra Charging",
+  "operator": "ChargeMod (IN)",
+  "town": "Coimbatore",
+  "address": "Coimbatore-Mettupalayam Road, GN Mills, Coimbatore, Tamil Nadu",
+  "lat": 11.052857748144802,
+  "lng": 76.94583684438237,
+  "maxKw": 60,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 60,
+    "count": 1
+   }
+  ],
+  "pricePerKwh": null,
+  "usageCost": null,
+  "usage": null,
+  "lastVerified": "2026-02-25",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 478862,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-478863",
+  "name": "Hydra Charging Station",
+  "operator": "ChargeMod (IN)",
+  "town": "Singallur",
+  "address": "656, Trichy Road, Sowripalayam, Singallur, Tamil Nadu",
+  "lat": 10.996757801064945,
+  "lng": 77.00865211137602,
+  "maxKw": 60,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 60,
+    "count": 2
+   }
+  ],
+  "pricePerKwh": null,
+  "usageCost": null,
+  "usage": null,
+  "lastVerified": "2026-02-25",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 478863,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-478864",
+  "name": "Hydra Charging Station",
+  "operator": "ChargeMod (IN)",
+  "town": "Dharapuram",
+  "address": "89, Olaikadai, Palaya Junction, Dharapuram, Tamil Nadu",
+  "lat": 10.71722242604902,
+  "lng": 77.55621379831837,
+  "maxKw": 60,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 60,
+    "count": 2
+   }
+  ],
+  "pricePerKwh": null,
+  "usageCost": null,
+  "usage": null,
+  "lastVerified": "2026-02-25",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 478864,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-478865",
+  "name": "JBS Bistro Cafe",
+  "operator": "ChargeMod (IN)",
+  "town": "Tirunelveli",
+  "address": "Kanyakumari - Maudrai - Bangalore - Varanasi, Near Bharat Petroleum Bunk, Tirunelveli, Tamil Nadu",
+  "lat": 8.540251135444834,
+  "lng": 77.6695171019943,
+  "maxKw": 30,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 30,
+    "count": 2
+   }
+  ],
+  "pricePerKwh": null,
+  "usageCost": null,
+  "usage": null,
+  "lastVerified": "2026-02-25",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 478865,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-478868",
+  "name": "M. S. Shanmuganadar Mattai Kadai",
+  "operator": "Chargezone (India)",
+  "town": "Mettupatti",
+  "address": "NH44, Near Odapatti Othayal, Mettupatti, Tamil Nadu",
+  "lat": 9.300003538238656,
+  "lng": 77.91565810874727,
+  "maxKw": 30,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 30,
+    "count": 2
+   }
+  ],
+  "pricePerKwh": 21.0,
+  "usageCost": "21.0/kWh",
+  "usage": null,
+  "lastVerified": "2026-02-25",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 478868,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-478869",
+  "name": "Veepees Bistro And Cafè",
+  "operator": "Chargezone (India)",
+  "town": "Tirumangalam",
+  "address": "112, Venkatasamuthiram, Usilampetti Road, Tirumangalam, Tamil Nadu",
+  "lat": 9.817119728793585,
+  "lng": 77.97834106844039,
+  "maxKw": 60,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 60,
+    "count": 2
+   }
+  ],
+  "pricePerKwh": 21.0,
+  "usageCost": "21.0/kWh",
+  "usage": null,
+  "lastVerified": "2026-02-25",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 478869,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-478870",
+  "name": "Sree Karpagamoorthy Automobiles",
+  "operator": "Chargezone (India)",
+  "town": "Karaikudi",
+  "address": "Thanjavur - Pattukkottai - Aranthangi - Karaikudi - Paramakudi - Sayalkudi Road, Managiri, Karaikudi, Tamil Nadu",
+  "lat": 10.070078412437482,
+  "lng": 78.72750457905886,
+  "maxKw": 120,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 120,
+    "count": 2
+   }
+  ],
+  "pricePerKwh": 21.0,
+  "usageCost": "21.0/kWh",
+  "usage": null,
+  "lastVerified": "2026-02-25",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 478870,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-478871",
+  "name": "Surya's Veggie Restaurant",
+  "operator": "Chargezone (India)",
+  "town": "Vaiyampatti",
+  "address": "NH 83 - Trichy Dindugal Highway, Vaiyampatti, Tamil Nadu",
+  "lat": 10.560668956103342,
+  "lng": 78.32180842129367,
+  "maxKw": 30,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 30,
+    "count": 2
+   }
+  ],
+  "pricePerKwh": 21.0,
+  "usageCost": "21.0/kWh",
+  "usage": null,
+  "lastVerified": "2026-02-25",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 478871,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-478872",
+  "name": "Oxina Hyundai",
+  "operator": "Chargezone (India)",
+  "town": "Tiruchirappalli",
+  "address": "Chennai - Trichy - Dindigul Road, Trichy Zone IV, Tiruchirappalli, Tamil Nadu",
+  "lat": 10.79120739742136,
+  "lng": 78.65778447767138,
+  "maxKw": 60,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 60,
+    "count": 2
+   }
+  ],
+  "pricePerKwh": null,
+  "usageCost": null,
+  "usage": null,
+  "lastVerified": "2026-02-25",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 478872,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-478873",
+  "name": "Courtyard By Marriott",
+  "operator": "Chargezone (India)",
+  "town": "Tiruchirappalli",
+  "address": "Collector Office Road, Trichy Zone IV, Tiruchirappalli, Tamil Nadu",
+  "lat": 10.804353216764468,
+  "lng": 78.67725322133538,
+  "maxKw": 60,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 60,
+    "count": 2
+   }
+  ],
+  "pricePerKwh": null,
+  "usageCost": "21++",
+  "usage": null,
+  "lastVerified": "2026-02-25",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 478873,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-478874",
+  "name": "Vetri Hyundai",
+  "operator": "Chargezone (India)",
+  "town": "Thanjavur",
+  "address": "Trichy Main Road, Thiruvengadam nagar, Thanjavur, Tamil Nadu",
+  "lat": 10.74085676932485,
+  "lng": 79.10755813243168,
+  "maxKw": 60,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 60,
+    "count": 2
+   }
+  ],
+  "pricePerKwh": null,
+  "usageCost": null,
+  "usage": null,
+  "lastVerified": "2026-02-25",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 478874,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-478875",
+  "name": "Lotus Hyundai",
+  "operator": "Chargezone (India)",
+  "town": "Coimbatore",
+  "address": "Sathyamangalam Road, Bharathi Nagar, Coimbatore, Tamil Nadu",
+  "lat": 11.045483552313343,
+  "lng": 76.98578975061423,
+  "maxKw": 60,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 60,
+    "count": 2
+   }
+  ],
+  "pricePerKwh": null,
+  "usageCost": "22",
+  "usage": null,
+  "lastVerified": "2026-02-25",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 478875,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-478876",
+  "name": "Kovai Hyundai",
+  "operator": "Chargezone (India)",
+  "town": "Salem",
+  "address": "NH 44, Kandhampatty, Salem, Tamil Nadu",
+  "lat": 11.648355238581189,
+  "lng": 78.12020883197545,
+  "maxKw": 60,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 60,
+    "count": 2
+   }
+  ],
+  "pricePerKwh": null,
+  "usageCost": null,
+  "usage": null,
+  "lastVerified": "2026-02-25",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 478876,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-478877",
+  "name": "Ashva Hyundai",
+  "operator": "Chargezone (India)",
+  "town": "Elambalur",
+  "address": "Grand Southern Trunk Road, Elambalur, Tamil Nadu",
+  "lat": 11.26305138193004,
+  "lng": 78.89741317551022,
+  "maxKw": 60,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 60,
+    "count": 2
+   }
+  ],
+  "pricePerKwh": null,
+  "usageCost": "21",
+  "usage": null,
+  "lastVerified": "2026-02-25",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 478877,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-478878",
+  "name": "Sugam Hospitality",
+  "operator": "Chargezone (India)",
+  "town": "Arasur",
+  "address": "Grand Southern Trunk Road, Arasur, Tamil Nadu",
+  "lat": 11.812845967903257,
+  "lng": 79.41801965083755,
+  "maxKw": 240,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 240,
+    "count": 4
+   }
+  ],
+  "pricePerKwh": 21.0,
+  "usageCost": "21.0/kWh",
+  "usage": null,
+  "lastVerified": "2026-02-25",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 478878,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-478879",
+  "name": "Hotel Seasons",
+  "operator": "Chargezone (India)",
+  "town": "Tiruvannamalai",
+  "address": "Cuddalore - Chittoor Road, Tiruvannamalai, Tamil Nadu",
+  "lat": 12.258660691700726,
+  "lng": 79.06838859499601,
+  "maxKw": 30,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 30,
+    "count": 2
+   }
+  ],
+  "pricePerKwh": 21.0,
+  "usageCost": "21.0/kWh",
+  "usage": null,
+  "lastVerified": "2026-02-25",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 478879,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-478880",
+  "name": "Fairfield By Marriott",
+  "operator": "Chargezone (India)",
+  "town": "Sriperumbudur",
+  "address": "Chennai - Ranipet - Chitoor - Kolar - Bangalore, Sriperumbudur, Tamil Nadu",
+  "lat": 12.932607263975811,
+  "lng": 79.90581636365982,
+  "maxKw": 60,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 60,
+    "count": 2
+   }
+  ],
+  "pricePerKwh": 21.0,
+  "usageCost": "21.0/kWh",
+  "usage": null,
+  "lastVerified": "2026-02-25",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 478880,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-478881",
+  "name": "Pondur - Oragadam",
+  "operator": "Chargezone (India)",
+  "town": "Sriperumbudur",
+  "address": "SH 57, SIPCOT Vallam Vadagal, Sriperumbudur, Tamil Nadu",
+  "lat": 12.9274339889228,
+  "lng": 79.93416222500605,
+  "maxKw": 240,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 240,
+    "count": 4
+   }
+  ],
+  "pricePerKwh": 21.0,
+  "usageCost": "21.0/kWh",
+  "usage": null,
+  "lastVerified": "2026-02-25",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 478881,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-478882",
+  "name": "Four Points By Sheraton",
+  "operator": "Chargezone (India)",
+  "town": "Mahabalipuram",
+  "address": "East Coast Road, ECR - OMR Junction, Mahabalipuram, Tamil Nadu",
+  "lat": 12.613079212258143,
+  "lng": 80.16879623508567,
+  "maxKw": 60,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 60,
+    "count": 2
+   }
+  ],
+  "pricePerKwh": null,
+  "usageCost": null,
+  "usage": null,
+  "lastVerified": "2026-02-25",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 478882,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ },
+ {
+  "id": "ocm-478883",
+  "name": "Sheraton Grand Chennai Resort",
+  "operator": "Chargezone (India)",
+  "town": "Chennai",
+  "address": "East Coast Road (Thiruvanmiyur - Mahabalipuram - Marakkanam - Pondicherry Road), Chennai, Tamil Nadu",
+  "lat": 12.744285810719333,
+  "lng": 80.23928129928231,
+  "maxKw": 60,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 60,
+    "count": 2
+   }
+  ],
+  "pricePerKwh": null,
+  "usageCost": null,
+  "usage": null,
+  "lastVerified": "2026-02-25",
+  "source": {
+   "name": "Open Charge Map",
+   "poi": 478883,
+   "licence": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "dataProvider": "Open Charge Map Contributors"
+  }
+ }
+]

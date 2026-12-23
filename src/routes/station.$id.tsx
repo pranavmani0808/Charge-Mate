@@ -67,7 +67,7 @@ export const Route = createFileRoute("/station/$id")({
   head: ({ params }) =>
     pageMeta(
       ALL_DIRECTORY_STATIONS.find((s) => s.id === params.id)?.name ?? "Station not found",
-      "Illustrative station details, connectors, power, amenities and sample pricing in the ChargeMate design preview.",
+      "Station details, connectors and power from Open Charge Map listings. Live availability is not reported.",
     ),
   component: StationDetail,
 });
@@ -152,7 +152,7 @@ function StationDetail() {
             </span>
           ) : (
             <span className="label-mono rounded-sm border border-border px-3 py-1.5 text-muted-foreground">
-              Illustrative station · demo data
+              Open Charge Map listing
             </span>
           )}
         </div>
@@ -162,7 +162,7 @@ function StationDetail() {
           <dl className="grid grid-cols-2 gap-y-5 border-b border-border pb-6 sm:grid-cols-4">
             {[
               [Zap, "Max power", `${maxKw(s)} kW`],
-              [Shield, "Access", "Public (demo)"],
+              [Shield, "Access", "Public listing"],
               [Clock, "Hours", s.hours],
               [MapPin, "State", "Tamil Nadu"],
             ].map(([Icon, label, val]) => {
@@ -219,7 +219,7 @@ function StationDetail() {
               </tbody>
             </table>
             <p className="mt-3 text-xs text-muted-foreground">
-              Connector specifications and counts are sample data.
+              Connector types and power from Open Charge Map. Live status not reported.
             </p>
           </section>
 
@@ -274,7 +274,7 @@ function StationDetail() {
                   </p>
                 ) : (
                   <p className="mt-1 text-xs text-muted-foreground">
-                    Illustrative price · not an operator quote
+                    Price from the Open Charge Map listing, not an operator quote
                   </p>
                 )}
               </div>
@@ -442,9 +442,6 @@ function StationDetail() {
             <p className="mt-2 text-sm text-muted-foreground">
               {s.town} · Tamil Nadu EV Network
             </p>
-            <p className="mt-1 text-xs text-muted-foreground">
-              +{s.detourKm} km route detour · illustrative
-            </p>
             <Button
               className="mt-5 w-full"
               variant="lime"
@@ -485,8 +482,8 @@ function StationDetail() {
             )}
           </div>
           <p className="mt-4 text-xs leading-relaxed text-muted-foreground">
-            This is an invented station entry for the design preview. Check actual location, access,
-            pricing and charger status with the operator before travelling.
+            Listing data from Open Charge Map (CC BY 4.0). Check location, access, pricing and
+            charger status with the operator before travelling.
           </p>
         </aside>
       </div>

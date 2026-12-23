@@ -1,5 +1,6 @@
 import { haversineDistance } from "@/hooks/useGeolocation";
 import { ALL_DIRECTORY_STATIONS, type Station } from "@/lib/demo-data";
+import { stationsAlongRoute } from "@/lib/route-stations";
 
 /**
  * Known Coordinates and Elevations (in meters above sea level) for key Tamil Nadu towns.
@@ -137,22 +138,10 @@ export function calculateArbitraryTrip(from: string, to: string): DynamicArbitra
   }
 
   // Find EV charging stations within 18 km corridor of the route line
-  const stationsAlongRoute = ALL_DIRECTORY_STATIONS.filter((s) => {
-    if (!s.lat || !s.lng) return false;
-    // Check if station is close to any segment on the polyline
-    return polyline.some(([pLat, pLng]) => haversineDistance(s.lat!, s.lng!, pLat, pLng) <= 18);
-  })
-    .map((s) => {
-      // Calculate realistic along-route highway km for the station from the origin
-      const distFromOrigin = haversineDistance(origin.lat, origin.lng, s.lat!, s.lng!);
-      const alongRoadKm = Math.min(roadDistanceKm, Math.round(distFromOrigin * 1.22));
-      return {
-        ...s,
-        km: alongRoadKm,
-        detourKm: s.detourKm ?? Math.round(Math.random() * 2 + 0.5),
-      };
-    })
-    .sort((a, b) => a.km - b.km);
+  const stationsOnRoute = stationsAlongRoute(polyline, ALL_DIRECTORY_STATIONS, 18).map((s) => ({
+    ...s,
+    km: Math.min(roadDistanceKm, Math.round(s.km * 1.22)),
+  }));
 
   return {
     fromName: origin.name,
@@ -165,6 +154,6 @@ export function calculateArbitraryTrip(from: string, to: string): DynamicArbitra
     elevationDeltaM,
     elevationEnergyImpactKwh: Number(elevationEnergyImpactKwh.toFixed(2)),
     polyline,
-    stationsAlongRoute,
+    stationsAlongRoute: stationsOnRoute,
   };
 }

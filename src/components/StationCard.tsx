@@ -62,7 +62,7 @@ export function StationCard({
 
   const priceDisplay = statusInfo?.tariff
     ? formatOcpiTariffLabel(statusInfo.tariff)
-    : `${s.priceLabel} · demo`;
+    : s.priceLabel;
 
   return (
     <article
@@ -86,7 +86,7 @@ export function StationCard({
               {distanceKm < 1 ? `${Math.round(distanceKm * 1000)} m away` : `${distanceKm.toFixed(1)} km away`}
             </span>
           ) : !isVerified ? (
-            <span className="label-mono text-muted-foreground">Demo entry</span>
+            <span className="label-mono text-muted-foreground">Listed</span>
           ) : null}
         </div>
       </div>
@@ -148,7 +148,7 @@ export function StationCard({
         <span className="text-muted-foreground">
           {updatedAt
             ? `Updated ${formatDistanceToNowStrict(parseISO(updatedAt))} ago`
-            : `${s.sampleAvailable}/${s.sampleTotal} sample slots`}
+            : "Live status not reported"}
         </span>
         <span className="font-medium text-foreground">{priceDisplay}</span>
       </div>
@@ -166,7 +166,7 @@ export function StationCard({
       <div className="mt-auto flex items-center justify-between gap-2 pt-4">
         {stop !== undefined ? (
           <span className="text-xs text-muted-foreground">
-            km {reversed ? 462 - s.km : s.km} · +{s.detourKm} km detour · demo
+            km {reversed ? 462 - s.km : s.km} · {s.detourKm} km from route
           </span>
         ) : (
           <span className="text-xs text-muted-foreground">{s.hours}</span>
