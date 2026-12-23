@@ -1,0 +1,7 @@
+chargemate:
+  ocpi:
+    scheduler-enabled: false
+    max-retries: 3
+    initial-backoff-ms: 50
+    credential-encryption-key: Y2hhcmdlbWF0ZS10ZXN0LTMyLWJ5dGUta2V5LTEyMzQ=
+    admin-api-key: test-admin-key

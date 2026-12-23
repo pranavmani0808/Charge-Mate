@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { Zap } from "lucide-react";
+import { LocationPermissionBanner } from "./LocationPermissionBanner";
 export function Wordmark() {
   return (
     <Link to="/" className="flex shrink-0 items-center gap-2 text-foreground">
@@ -14,11 +15,12 @@ const nav = [
   { to: "/", label: "Explore" },
   { to: "/stations", label: "Stations" },
   { to: "/planner", label: "Trip planner", search: { from: "Chennai", to: "Madurai" } },
-  { to: "/share", label: "Share a charger" },
+  { to: "/settings", label: "Settings" },
 ] as const;
 export function SiteHeader() {
   return (
     <header className="border-b border-border bg-card">
+      <LocationPermissionBanner />
       <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-8 px-5 pt-4 md:h-16 md:flex-nowrap md:px-8 md:pt-0">
         <Wordmark />
         <nav className="order-3 mt-3 flex w-full items-center justify-between gap-3 md:order-none md:mt-0 md:w-auto md:gap-7">

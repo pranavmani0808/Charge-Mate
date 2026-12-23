@@ -1,0 +1,6 @@
+chargemate:
+  ocpi:
+    scheduler-enabled: true
+    # Deterministic 32-byte dev-only fallback key (override with OCPI_CREDENTIAL_ENCRYPTION_KEY in prod)
+    credential-encryption-key: ${OCPI_CREDENTIAL_ENCRYPTION_KEY:Y2hhcmdlbWF0ZS1kZXYtMzItYnl0ZS1rZXktb25seSE=}
+    admin-api-key: ${CHARGEMATE_ADMIN_API_KEY:chargemate-dev-admin-key}

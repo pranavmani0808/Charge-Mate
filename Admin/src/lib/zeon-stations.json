@@ -1,0 +1,6554 @@
+[
+  {
+    "id": "zeon-001",
+    "name": "AEROHUB CHENNAI AIRPORT - Domestic Parking | Ground Floor - C 03 [ Parking fees Applicable ]",
+    "brand": "Zeon",
+    "town": "Chennai",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-aerohub-chennai-airport-domestic-parking-ground-floor-c-03-parking-fees-applicable-airport-road-600016",
+    "kw": 120,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-002",
+    "name": "AEROHUB CHENNAI AIRPORT - International Parking | Ground Floor - F8 [ Parking fees Applicable ]",
+    "brand": "Zeon",
+    "town": "Chennai",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-aerohub-chennai-airport-international-parking-ground-floor-f8-parking-fees-applicable-airport-road-600016",
+    "kw": 120,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-003",
+    "name": "Alampatti | Hotel Temple City",
+    "brand": "Zeon",
+    "town": "Madurai",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-katram-patti-alampatti-hotel-temple-city-qwqv-745-katram-patti-tamil-nadu-india-625704",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-004",
+    "name": "Alwarpet | The Raintree",
+    "brand": "Zeon",
+    "town": "Chennai",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-alwarpet-the-raintree-zeon-charging-station-the-raintree-120-st-marys-rd-austin-nagar-alwarpet-chennai-tamil-nadu-60",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-005",
+    "name": "Aminjikarai, Chennai | Ampa Skyone [ Parking fees Applicable ]",
+    "brand": "Zeon",
+    "town": "Chennai",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-chennai-aminjikarai-chennai-ampa-skyone-nelson-manickam-road-600030",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-006",
+    "name": "Anaikatti | SR Jungle Resort",
+    "brand": "Zeon",
+    "town": "Coimbatore",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-anaikatti-sr-jungle-resort-sr-jungle-resort-anaikatti-coimbatore-near-barath-gas-godown-anaikatti-tamil-nadu-india-6",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-007",
+    "name": "Aravakurichi, Karur | Zeon Charging",
+    "brand": "Zeon",
+    "town": "Karur",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-ponnusamygoundar-puram-aravakurichi-hotel-akshaya-nh-7-bye-pass-639201",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-008",
+    "name": "Arumbakkam | SAF Games village",
+    "brand": "Zeon",
+    "town": "Chennai",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-arumbakkam-saf-games-village-3685-q8v-chennai-tamil-nadu-india-600106",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-009",
+    "name": "Attur | A2B, KFC, Junior Kuppanna",
+    "brand": "Zeon",
+    "town": "Salem",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-attur-a2b-kfc-junior-kuppanna-hjrg-rv5-thulukkanur-tamil-nadu-india-637103",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-010",
+    "name": "Attur | Vazhapadi | Muthumalai Murugan Kovil",
+    "brand": "Zeon",
+    "town": "Salem",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-attur-vazhapadi-muthumalai-murugan-kovil-mf4p-g5-puthiragoundampalayam-tamil-nadu-636119-india-636119",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-011",
+    "name": "Avinashi | Annapoorna",
+    "brand": "Zeon",
+    "town": "Coimbatore",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-avinashi-annapoorna-57hm-47-avinashi-tamil-nadu-india-641654",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-012",
+    "name": "Avinashi | Junior Kuppanna",
+    "brand": "Zeon",
+    "town": "Coimbatore",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-avinashi-junior-kuppanna-zeon-charging-station-avinashi-coimbatore-road-opposite-thulasi-tiles-near-junior-kuppanna-",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-013",
+    "name": "Ayyankottai | Temple City Xpress",
+    "brand": "Zeon",
+    "town": "Madurai",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-ayyankottai-temple-city-xpress-22m7-r86-ayyankottai-tamil-nadu-india-625221",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-014",
+    "name": "Ayyappaa Weigh Bridge | Pollachi",
+    "brand": "Zeon",
+    "town": "Coimbatore",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-ayyappaa-weigh-bridge-pollachi-m243-9gq-pollachi-tamil-nadu-india-pollachi-tamil-nadu-india-642001-642001",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-015",
+    "name": "Bangaram, Kallakurichi | New Vasantha Bhavan",
+    "brand": "Zeon",
+    "town": "Chennai",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-kallakurichi-bangaram-kallakurichi-hotel-new-vasantham-salem-to-chennai-bypass-606201",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-016",
+    "name": "Batlagundu | Zeon Charging",
+    "brand": "Zeon",
+    "town": "Dindigul",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-kattamanpatti-vathalagundu-a2b-5p67-vc7-kattamanpatti-tamil-nadu-624202-india-624202",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-017",
+    "name": "Bilichi | ILAI The Taste of South",
+    "brand": "Zeon",
+    "town": "Coimbatore",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-bilichi-ilai-the-taste-of-south-5xr6-w6-bilichi-tamil-nadu-india-641019",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-018",
+    "name": "Chengapalli | Chola Caf\u00e9",
+    "brand": "Zeon",
+    "town": "Coimbatore",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-chengapalli-chola-caf-5cx5-gc9-muthanampalayam-tamil-nadu-india-641606",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-019",
+    "name": "Chennai | Arumbakkam | Prestige Polygon",
+    "brand": "Zeon",
+    "town": "Chennai",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-chennai-arumbakkam-prestige-polygon-23-astha-nagar-aminjikarai-chennai-tamil-nadu-600106-india-600106",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-020",
+    "name": "Chennai | Grand Square Mall",
+    "brand": "Zeon",
+    "town": "Chennai",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-chennai-grand-square-mall-2137-velachery-tambaram-main-rd-v-o-c-nagar-doctor-seetaram-nagar-600042",
+    "kw": 120,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-021",
+    "name": "Chennai | Max Showroom",
+    "brand": "Zeon",
+    "town": "Chennai",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-chennai-max-showroom-mount-poonamallee-road-602002",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-022",
+    "name": "Chennai | Mugalivakkam | Zeon X Raptee HV HQ",
+    "brand": "Zeon",
+    "town": "Chennai",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-chennai-mugalivakkam-zeon-x-raptee-hv-hq-259f-5jp-chennai-tamil-nadu-india-600125",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-023",
+    "name": "Chennai | Near Poonamalle Post Office",
+    "brand": "Zeon",
+    "town": "Chennai",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-chennai-near-poonamalle-post-office-3422-7mx-chennai-tamil-nadu-india-600056",
+    "kw": 120,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-024",
+    "name": "Chennai | Nungambakkam | Prestige Palladium Bayan",
+    "brand": "Zeon",
+    "town": "Chennai",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-chennai-nungambakkam-prestige-palladium-bayan-84-139-greams-ln-thousand-lights-west-thousand-lights-chennai-tamil-na",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-025",
+    "name": "Chennai | Olympia Cyberspace",
+    "brand": "Zeon",
+    "town": "Chennai",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-chennai-olympia-cyberspace-2688-p32-chennai-tamil-nadu-india-600032",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-026",
+    "name": "Chennai | Olympia Tech Park",
+    "brand": "Zeon",
+    "town": "Chennai",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-chennai-olympia-tech-park-sidco-industrial-estate-600032",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-027",
+    "name": "Chennai | Porur | RMZ one Paramount",
+    "brand": "Zeon",
+    "town": "Chennai",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-chennai-porur-rmz-one-paramount-111-168-600116",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-028",
+    "name": "Chennai | Thousand Lights | Prestige Zackria Metropolitan",
+    "brand": "Zeon",
+    "town": "Chennai",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-chennai-toraipakkam-prestige-zackria-metropolitan-63-pvs-nagar-subbarayan-nagar-thoraipakkam-chennai-tamil-nadu-6000",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-029",
+    "name": "Chithode | Texvalley Mall",
+    "brand": "Zeon",
+    "town": "Erode",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-chithode-texvalley-mall-9jcw-px8-kankapuram-tamil-nadu-india-638102",
+    "kw": 120,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-030",
+    "name": "Coimbatore  | Peelamedu | Fun Republic Mall",
+    "brand": "Zeon",
+    "town": "Coimbatore",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-coimbatore-peelamedu-fun-republic-mall-avinashi-road-641004",
+    "kw": 120,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-031",
+    "name": "Coimbatore | Brookefields Mall",
+    "brand": "Zeon",
+    "town": "Coimbatore",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-coimbatore-brookefields-mall-2x55-jq-coimbatore-tamil-nadu-india-641001",
+    "kw": 120,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-032",
+    "name": "Coimbatore | Dvara Siruvani",
+    "brand": "Zeon",
+    "town": "Coimbatore",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-coimbatore-dvara-siruvani-karunya-641114",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-033",
+    "name": "Coimbatore | ISHA YOGA CENTRE",
+    "brand": "Zeon",
+    "town": "Coimbatore",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-coimbatore-isha-yoga-centre-xp9q-4vq-muttathuvayal-tamil-nadu-india-641109",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-034",
+    "name": "Coimbatore | Mango Hills Resort",
+    "brand": "Zeon",
+    "town": "Coimbatore",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-coimbatore-mango-hills-resort-6-3a-641101",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-035",
+    "name": "Coimbatore | Mk Residency",
+    "brand": "Zeon",
+    "town": "Coimbatore",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-coimbatore-mk-residency-145-gokhale-street-641009",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-036",
+    "name": "Coimbatore | Radisson Blu Hotel",
+    "brand": "Zeon",
+    "town": "Coimbatore",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-coimbatore-radisson-blu-hotel-2xcr-qm6-coimbatore-tamil-nadu-india-641004",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-037",
+    "name": "Coimbatore | Royal Care Hospital",
+    "brand": "Zeon",
+    "town": "Coimbatore",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-coimbatore-royal-care-hospital-336r-h65-neelambur-tamil-nadu-india-641062",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-038",
+    "name": "Coimbatore | Saravanampatti | Local Chai Club",
+    "brand": "Zeon",
+    "town": "Coimbatore",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-coimbatore-saravanampatti-local-chai-club-ramani-s-sri-mayuri-layout-641049",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-039",
+    "name": "Coimbatore | Sport Hive | Coz Coffee",
+    "brand": "Zeon",
+    "town": "Coimbatore",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-coimbatore-coz-coffee-cjb-80-no-80-nava-india-road-641006",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-040",
+    "name": "Coimbatore | Sunny Side Apartment",
+    "brand": "Zeon",
+    "town": "Coimbatore",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-coimbatore-sunny-side-apartment-2287-pg5-coimbatore-tamil-nadu-india-641004",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-041",
+    "name": "Coimbatore | The Lakshmi Mills",
+    "brand": "Zeon",
+    "town": "Coimbatore",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-coimbatore-the-lakshmi-mills-686-avinashi-rd-641037",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-042",
+    "name": "Coimbatore | Town Hall | Metro Park Inn",
+    "brand": "Zeon",
+    "town": "Coimbatore",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-coimbatore-town-hall-metro-park-inn-xxv7-p98-coimbatore-tamil-nadu-india-641001",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-043",
+    "name": "Coimbatore | ZIBE by GRT Hotel",
+    "brand": "Zeon",
+    "town": "Coimbatore",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-coimbatore-zibe-by-grt-hotel-2xfw-4vg-coimbatore-tamil-nadu-india-641004",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-044",
+    "name": "Coonoor | Wellington Gymkhana Club ( Restricted Access - Guests only )",
+    "brand": "Zeon",
+    "town": "Ooty",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-coonoor-wellington-gymkhana-club-restricted-access-guests-only-9q7v-7qc-wellington-tamil-nadu-643231-india-643231",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-045",
+    "name": "Courtallam | Five Falls Resort",
+    "brand": "Zeon",
+    "town": "Tuticorin",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-courtallam-five-falls-resort-w6mr-m62-courtallam-slopes-r-f-tamil-nadu-india-627802",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-046",
+    "name": "Cuddalore | ARGUNT AGGREGATES PRIVATE LIMITED",
+    "brand": "Zeon",
+    "town": "Cuddalore",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-cuddalore-argunt-aggregates-private-limited-hgx3-hvg-neyveli-t-s-tamil-nadu-india-6077801",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-047",
+    "name": "Deevattipatti | Hotel Sarvesh",
+    "brand": "Zeon",
+    "town": "Salem",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-kadayampatti-deevattipatti-hotel-sarvesh-bangalore-salem-highway-636351",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-048",
+    "name": "Dharapuram | Hotel Apoorvaa Express",
+    "brand": "Zeon",
+    "town": "Tiruppur",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-dharapuram-hotel-apoorvaa-express-pg9w-fgh-raam-nagar-tamil-nadu-india-638673",
+    "kw": 120,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-049",
+    "name": "Dharapuram | Salem RR Briyani",
+    "brand": "Zeon",
+    "town": "Salem",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-dharapuram-salem-rr-briyani-pgfh-455-dharapuram-south-tamil-nadu-india-638656",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-050",
+    "name": "Dindigul | Hotel Apoorva",
+    "brand": "Zeon",
+    "town": "Dindigul",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-dindigul-hotel-apoorva-8wmm-q2-pillayarnattam-tamil-nadu-624002-india-624002",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-051",
+    "name": "Dindigul | Menu 99",
+    "brand": "Zeon",
+    "town": "Dindigul",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-dindigul-menu-99-8xp5-w2-adiyanuthu-tamil-nadu-india-624003",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-052",
+    "name": "Dindigul | TATA Motors Kaveri",
+    "brand": "Zeon",
+    "town": "Dindigul",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-dindigul-tata-motors-kaveri-9xjw-457-dindigul-tamil-nadu-india-624005",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-053",
+    "name": "Dindigul | Vel Saravana Bhavan",
+    "brand": "Zeon",
+    "town": "Dindigul",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-dindigul-vel-saravana-bhavan-9xp9-929-dindigul-tamil-nadu-india-624001",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-054",
+    "name": "Egmore | 125 Pantheon",
+    "brand": "Zeon",
+    "town": "Chennai",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-egmore-125-pantheon-3784-x2-chennai-tamil-nadu-india-600002",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-055",
+    "name": "Erode | Milky Mist Cafe - Sathy Highway",
+    "brand": "Zeon",
+    "town": "Erode",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-erode-milky-mist-cafe-sathy-highway-state-highway-15-638102",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-056",
+    "name": "Erode | Sri Mayon Sports Academy",
+    "brand": "Zeon",
+    "town": "Erode",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-erode-sri-mayon-sports-academy-8m9f-578-erode-tamil-nadu-india-638012",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-057",
+    "name": "Erode | Thamarakarai | Moonwalk Resort",
+    "brand": "Zeon",
+    "town": "Erode",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-erode-thamarakarai-moonwalk-resort-qh66-mr4-road-anthiyur-thamarakarai-tamil-nadu-638501-india-638501",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-058",
+    "name": "Erode | Victory Tata Showroom",
+    "brand": "Zeon",
+    "town": "Erode",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-erode-victory-tata-showroom-8m67-qxw-erode-tamil-nadu-india-638012",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-059",
+    "name": "Erode | Westside, Barbeque Nation",
+    "brand": "Zeon",
+    "town": "Erode",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-erode-westside-barbeque-nation-8pm4-c7q-erode-tamil-nadu-india-638011",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-060",
+    "name": "Fort Station Road, Trichy | Navaneetha Silks",
+    "brand": "Zeon",
+    "town": "Tiruchirappalli",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-tiruchirappalli-fort-station-road-trichy-navaneetha-silks-rmfr-chv-tiruchirappalli-620008",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-061",
+    "name": "Gedilam, Ulundurpet | Sri Balaji Ariyas",
+    "brand": "Zeon",
+    "town": "Chennai",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-viluppuram-ulundurpet-sri-balaji-bhavan-chennai-trichy-hwy-607204",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-062",
+    "name": "Gingee | Maurya Residency",
+    "brand": "Zeon",
+    "town": "Tindivanam",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-gingee-maurya-residency-6cxj-v79-ponpatti-tamil-nadu-india-604202",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-063",
+    "name": "Gobichettipalayam | Zeon Cinemas",
+    "brand": "Zeon",
+    "town": "Erode",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-gobichettipalayam-zeon-cinemas-fc3m-3w2-gobichettipalayam-tamil-nadu-india-638452",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-064",
+    "name": "GRT Hotels |  Yercaud",
+    "brand": "Zeon",
+    "town": "Salem",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-grt-hotels-yercaud-q5hx-9h-yercaud-tamil-nadu-india-636601",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-065",
+    "name": "Hopes College | Erode Amman Mess",
+    "brand": "Zeon",
+    "town": "Coimbatore",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-coimbatore-hopes-college-erode-amman-mess-22fc-rh-coimbatore-tamil-nadu-india-641004",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-066",
+    "name": "Hosur | The Chennai Silks | A2B",
+    "brand": "Zeon",
+    "town": "Chennai",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-hosur-the-chennai-silks-a2b-hosur-635126",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-067",
+    "name": "Hotel Saravana Bhavan | Kancheepuram",
+    "brand": "Zeon",
+    "town": "Kanchipuram",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-hotel-saravana-bhavan-kancheepuram-vpfm-9vp-karai-tamil-nadu-631552-india-631552",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-068",
+    "name": "Hotel Vahini Grand | Komarapalayam | Hotel Sri Saravana Bhavan Classic",
+    "brand": "Zeon",
+    "town": "Erode",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-hotel-vahini-grand-komarapalayam-hotel-sri-saravana-bhavan-classic-cpww-r3-komarapalayam-tamil-nadu-india-638183",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-069",
+    "name": "Injambakkam, Chennai | Redwoods Resort",
+    "brand": "Zeon",
+    "town": "Chennai",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-chennai-injambakkam-chennai-redwoods-resort-240-state-highway-49-600115",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-070",
+    "name": "Kallakurichi | District Collector Office",
+    "brand": "Zeon",
+    "town": "Villupuram",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-kallakurichi-district-collector-office-p2pv-q2h-villupuram-tamil-nadu-606206-india-606206",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-071",
+    "name": "Kanchipuram | Dindigul Thalappakatti Restaurant",
+    "brand": "Zeon",
+    "town": "Kanchipuram",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-kanchipuram-dindigul-thalappakatti-restaurant-129-631552",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-072",
+    "name": "Kanchipuram | Regency by GRT Hotels",
+    "brand": "Zeon",
+    "town": "Kanchipuram",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-kanchipuram-regency-by-grt-hotels-regency-kanchipuram-by-grt-hotels-gandhi-road-ennaikaran-kanchipuram-tamil-nadu-in",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-073",
+    "name": "Kannur | Kannapuram Service Co-operative Bank",
+    "brand": "Zeon",
+    "town": "Coimbatore",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-kannur-kannapuram-service-co-operative-bank-x8j8-6qv-kannapuram-kerala-india-670301",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-074",
+    "name": "Kannur | Koodali SCB | Chalode",
+    "brand": "Zeon",
+    "town": "Coimbatore",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-kannur-koodali-scb-chalode-wgg2-r58-chalode-kerala-india-670595",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-075",
+    "name": "Kannur | Town SC Bank Thana Branch",
+    "brand": "Zeon",
+    "town": "Coimbatore",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-kannur-town-sc-bank-thana-branch-v9gm-c9p-kakkad-rd-thana-kannur-elayavoor-kerala-670012-india-670012",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-076",
+    "name": "Karaikudi | Zeon J.J EV Charging Station",
+    "brand": "Zeon",
+    "town": "Thanjavur",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-karaikudi-zeon-j-j-ev-charging-station-4qj7-49f-t-soorakudi-tamil-nadu-india-630208",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-077",
+    "name": "Kariapatti,  Madurai | Mangalam Residency",
+    "brand": "Zeon",
+    "town": "Madurai",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-kariapatti-madurai-mangalam-residency-bypass-road-626106",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-078",
+    "name": "Karumarampalayam | Moorthi Complex",
+    "brand": "Zeon",
+    "town": "Tiruppur",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-karumarampalayam-moorthi-complex-4979-wc5-tiruppur-tamil-nadu-india-641601",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-079",
+    "name": "Karumathampatti | Hotel Saravana Bhavan",
+    "brand": "Zeon",
+    "town": "Coimbatore",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-karumathampatti-hotel-saravana-bhavan-454f-79c-karumathampatti-tamil-nadu-india-641659",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-080",
+    "name": "Karur | AKR Textile Karur | Kongu Mess Covai Road",
+    "brand": "Zeon",
+    "town": "Karur",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-karur-akr-textile-karur-kongu-mess-covai-road-x27x-g6v-karur-tamil-nadu-india-639008",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-081",
+    "name": "Karur | Hotel Le bond",
+    "brand": "Zeon",
+    "town": "Karur",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-karur-hotel-le-bond-x369-9cr-karur-tamil-nadu-india-639002",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-082",
+    "name": "Karur | Hotel Subbanna",
+    "brand": "Zeon",
+    "town": "Karur",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-karur-hotel-subbanna-anna-nagar-639001",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-083",
+    "name": "Kodaikanal | Country Club Valley Vista",
+    "brand": "Zeon",
+    "town": "Dindigul",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-adukkam-kodaikanal-country-club-valley-vista-121-624101",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-084",
+    "name": "Kodaikanal | Dvara",
+    "brand": "Zeon",
+    "town": "Dindigul",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-kodaikanal-dvara-7fcr-5v4-vilpatti-tamil-nadu-india-624101",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-085",
+    "name": "Kodaikanal | Great Trails by GRT Hotels",
+    "brand": "Zeon",
+    "town": "Dindigul",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-kodaikanal-great-trails-by-grt-hotels-great-trails-kodaikanal-by-grt-hotels-kodaikanal-tamil-nadu-india-624101",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-086",
+    "name": "Kodaikanal | Hotel Kodai International",
+    "brand": "Zeon",
+    "town": "Dindigul",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-kodaikanal-hotel-kodai-international-6fvx-49-kodaikanal-tamil-nadu-india-624101",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-087",
+    "name": "Kodaikanal | JC Residency",
+    "brand": "Zeon",
+    "town": "Dindigul",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-kodaikanal-jc-residency-naidupuram-624101",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-088",
+    "name": "Kodaikanal | Kodai Resort",
+    "brand": "Zeon",
+    "town": "Dindigul",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-kodaikanal-kodai-resort-6fmv-3p5-kodaikanal-tamil-nadu-india-624101",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-089",
+    "name": "Kodaikanal | Mango Hills Resort",
+    "brand": "Zeon",
+    "town": "Dindigul",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-kodaikanal-mango-hills-resort-chettiar-park-road-624101",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-090",
+    "name": "Kodaikkanal | Green Pastures Kodaikanal by Hill Country",
+    "brand": "Zeon",
+    "town": "Dindigul",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-kodaikkanal-green-pastures-kodaikanal-by-hill-country-7fcq-2g7-attuvampatti-tamil-nadu-india-624101",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-091",
+    "name": "Kolarpatti | Sungam | MDS Bakes",
+    "brand": "Zeon",
+    "town": "Tamil Nadu Transit Hub",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-kolarpatti-sungam-mds-bakes-j4m2-4c3-kolarpatti-tamil-nadu-india-642107",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-092",
+    "name": "Kolli Hills | Silverline Retreat Hotel",
+    "brand": "Zeon",
+    "town": "Namakkal",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-kolli-hills-silverline-retreat-hotel-79p5-8p-ariyurnadu-tamil-nadu-india-637411",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-093",
+    "name": "Kondotty | KFC",
+    "brand": "Zeon",
+    "town": "Vellore",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-kondotty-kerala-kfc-kondotty-kozhikode-nilambur-673638",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-094",
+    "name": "Kotagiri | Lakshmi Retreat",
+    "brand": "Zeon",
+    "town": "Ooty",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-kotagiri-lakshmi-retreat-cvh8-rr-kotagiri-tamil-nadu-india-643217",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-095",
+    "name": "Kotagiri | Triple 'E' Resorts",
+    "brand": "Zeon",
+    "town": "Ooty",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-ooty-kotagiri-triple-e-resorts-1-246-5-20-643217",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-096",
+    "name": "Kovilpatti | Sattur | Ganesh Bakery",
+    "brand": "Zeon",
+    "town": "Salem",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-kovilpatti-sattur-ganesh-bakery-6v8p-rg5-kanjampatti-tamil-nadu-india-628502",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-097",
+    "name": "Koyambedu | SAF Games Village Apartment",
+    "brand": "Zeon",
+    "town": "Chennai",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-koyambadu-saf-games-village-apartment-3685-rc-chennai-tamil-nadu-india-600107",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-098",
+    "name": "Krishnagiri | KFC, Burger King, Saravana Bhavan, McDonalds",
+    "brand": "Zeon",
+    "town": "Hosur",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-krishnagiri-kfc-burger-king-saravana-bhavan-mcdonalds-zeon-charging-station-bangalore-highway-polupalli-tamil-nadu-i",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-099",
+    "name": "Kulithalai | Nimalan Food Court",
+    "brand": "Zeon",
+    "town": "Tiruchirappalli",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-vadhiyam-kulithalai-nimalan-food-court-trichy-karur-main-road-639105",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-100",
+    "name": "Kuniyamuthur, Coimbatore | Krishna and Company",
+    "brand": "Zeon",
+    "town": "Coimbatore",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-kuniyamuthur-coimbatore-krishna-and-company-777-palakkad-coimbatore-road-641008",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-101",
+    "name": "Madurai  |  Poppys Hotel",
+    "brand": "Zeon",
+    "town": "Madurai",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-madurai-poppys-hotel-w5w8-c3q-madurai-tamil-nadu-india-625107",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-102",
+    "name": "Madurai - Parking 1 | Velammal Hospital and Medical College",
+    "brand": "Zeon",
+    "town": "Madurai",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-madurai-parking-1-velammal-hospital-and-medical-college-v5p2-f6h-chinthamani-tamil-nadu-india-625009",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-103",
+    "name": "Madurai - Parking 2 | Velammal Hospital and Medical College",
+    "brand": "Zeon",
+    "town": "Madurai",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-madurai-parking-2-velammal-hospital-and-medical-college-v5p2-gg3-chinthamani-tamil-nadu-india-625009",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-104",
+    "name": "Madurai | Grand Madurai by GRT  Hotels",
+    "brand": "Zeon",
+    "town": "Madurai",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-madurai-chinthamani-grand-madurai-by-grt-hotels-v4px-hg4-chinthamani-tamil-nadu-india-625009",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-105",
+    "name": "Madurai | JC Residency",
+    "brand": "Zeon",
+    "town": "Madurai",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-madurai-jc-residency-laday-doak-college-road-625002",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-106",
+    "name": "Madurai | Regency by GRT Hotels",
+    "brand": "Zeon",
+    "town": "Madurai",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-madurai-regency-by-grt-hotels-pasumpon-nagar-625003",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-107",
+    "name": "Madurai | Temple City Keeladi",
+    "brand": "Zeon",
+    "town": "Madurai",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-madurai-temple-city-keeladi-v5fj-2hp-silaiman-tamil-nadu-india-625201",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-108",
+    "name": "Maduranthakam | Only Coffee",
+    "brand": "Zeon",
+    "town": "Chengalpattu",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-maduranthakam-only-coffee-fvh5-wxg-ozhupakkam-tamil-nadu-india-603306",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-109",
+    "name": "Maduravoyal, Chennai | Omeha Paradise",
+    "brand": "Zeon",
+    "town": "Chennai",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-chennai-maduravoyal-chennai-omeha-paradise-service-road-600095",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-110",
+    "name": "Mak Controls Test | Coimbatore",
+    "brand": "Zeon",
+    "town": "Coimbatore",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-mak-controls-test-coimbatore-national-highway-544-641021",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-111",
+    "name": "Mamallapuram | Radisson Blu Resort Temple Bay",
+    "brand": "Zeon",
+    "town": "Chennai",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-mamallapuram-radisson-blu-resort-temple-bay-j5fw-g3-mahabalipuram-tamil-nadu-india-603104",
+    "kw": 120,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-112",
+    "name": "Mamandur | Ram Residency | Manoj Bhavan",
+    "brand": "Zeon",
+    "town": "Chengalpattu",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-maiyur-mamandur-ram-residency-manoj-bhavan-jwvq-3h2-maiyur-tamil-nadu-india-603111",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-113",
+    "name": "Marakkanam | Mango Hill Hotel Shallow Beach",
+    "brand": "Zeon",
+    "town": "Tindivanam",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-marakkanam-mango-hill-hotel-shallow-beach-4w67-q82-kilpettai-tamil-nadu-india-604303",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-114",
+    "name": "Mathampalayam | Kovai Bakes",
+    "brand": "Zeon",
+    "town": "Coimbatore",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-mathampalayam-kovai-bakes-5xv6-j92-bilichi-tamil-nadu-india-641019",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-115",
+    "name": "Meenkarai | Iyappa weigh bridge",
+    "brand": "Zeon",
+    "town": "Coimbatore",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-meenkarai-iyappa-weigh-bridge-mx2v-v4g-akilandapuram-tamil-nadu-india-642001",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-116",
+    "name": "Melur | Madurai | Zeon X A.N Energy Solutions",
+    "brand": "Zeon",
+    "town": "Madurai",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-melur-madurai-zeon-x-a-n-energy-solutions-28xx-jpx-navinipatti-tamil-nadu-india-625106",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-117",
+    "name": "Mettupalayam | Zeon Charging Station Opposite to KFC",
+    "brand": "Zeon",
+    "town": "Coimbatore",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-mettupalayam-zeon-charging-station-opposite-to-kfc-22-nagapattinam-coimbatore-gundlupet-hwy-mettupalayam-tamil-nadu-",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-118",
+    "name": "Mountain Retreat Kodai",
+    "brand": "Zeon",
+    "town": "Dindigul",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-mountain-retreat-kodai-6fpj-476-old-upper-lake-rd-kodaikanal-tamil-nadu-624101-india-624101",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-119",
+    "name": "Mundiyampakkam | Adyar Anandha Bhavan",
+    "brand": "Zeon",
+    "town": "Tamil Nadu Transit Hub",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-mundiyampakkam-adyar-anandha-bhavan-2g5g-7qw-mundiyampakkam-tamil-nadu-india-605601",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-120",
+    "name": "Nagercoil, Thovalai  | Carnival City",
+    "brand": "Zeon",
+    "town": "Tamil Nadu Transit Hub",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-nagercoil-thovalai-carnival-city-6gh5-7cp-thovalai-tamil-nadu-629302-india-629302",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-121",
+    "name": "Naidumangalam, Tiruvannamalai | Thenmozhi Grand Inn (Atithi Bhavan)",
+    "brand": "Zeon",
+    "town": "Tamil Nadu Transit Hub",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-vada-pulidiyur-naidumangalam-tiruvannamalai-thenmozhi-grand-inn-atithi-bhavan-93rx-738-vada-pulidiyur-606802",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-122",
+    "name": "Namakkal |  Jaya Palace",
+    "brand": "Zeon",
+    "town": "Namakkal",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-namakkal-jaya-palace-75g7-xhr-pappinayakkanpatti-tamil-nadu-india-637003",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-123",
+    "name": "Near Thoppur Toll Plaza | Arabian Garden Seafood Restaurant",
+    "brand": "Zeon",
+    "town": "Tamil Nadu Transit Hub",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-near-thoppur-toll-plaza-arabian-garden-seafood-restaurant-236m-254-dhombaragampatti-tamil-nadu-india-636807",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-124",
+    "name": "Oddanchatram | Hotel Apoorva",
+    "brand": "Zeon",
+    "town": "Tamil Nadu Transit Hub",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-oddanchatram-hotel-apoorva-gq36-cg2-naganampatty-tamil-nadu-india-624619",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-125",
+    "name": "Omalur | Aasai Aasai Anandha Bhavan",
+    "brand": "Zeon",
+    "town": "Salem",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-omalur-aasai-aasai-anandha-bhavan-national-highway-44-636455",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-126",
+    "name": "Omalur | Chola Cascade",
+    "brand": "Zeon",
+    "town": "Salem",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-omalur-chola-cascade-p3w2-j6r-omalur-tamil-nadu-india-636455",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-127",
+    "name": "Omalur | Sree Akshaya Bhavanam",
+    "brand": "Zeon",
+    "town": "Salem",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-omalur-sree-akshaya-bhavanam-kottamettupatti-636455",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-128",
+    "name": "Ongole | Zeon Charging Guntur - Chennai Hwy",
+    "brand": "Zeon",
+    "town": "Chennai",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-ongole-zeon-charging-guntur-chennai-hwy-ongole-523272",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-129",
+    "name": "Ooty | British Cliff Club Resort",
+    "brand": "Zeon",
+    "town": "Ooty",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging--ooty-british-cliff-club-resort-mount-pleasant-road-643001",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-130",
+    "name": "Ooty | Club Mahindra Resort | Danish Villa",
+    "brand": "Zeon",
+    "town": "Ooty",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-ooty-club-mahindra-resort-danish-villa-cp93-8cv-ooty-tamil-nadu-india-643001",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-131",
+    "name": "Ooty | Deccan Park Resort",
+    "brand": "Zeon",
+    "town": "Ooty",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-ooty-deccan-park-resort-cm28-8gm-ooty-tamil-nadu-india-643004",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-132",
+    "name": "Ooty | Delightz Inn Resorts",
+    "brand": "Zeon",
+    "town": "Ooty",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-ooty-delightz-inn-resorts-147-tiger-hill-road-643002",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-133",
+    "name": "Ooty | Derby Green | Club Mahindra Resort",
+    "brand": "Zeon",
+    "town": "Ooty",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-ooty-derby-green-club-mahindra-resort-cm2x-j25-ooty-tamil-nadu-india-643001",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-134",
+    "name": "Ooty | Hotel Gem Park",
+    "brand": "Zeon",
+    "town": "Ooty",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-ooty-hotel-gem-park-snowdon-road-643001",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-135",
+    "name": "Ooty | Hotel Glanton Manor",
+    "brand": "Zeon",
+    "town": "Ooty",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-ooty-hotel-glanton-manor-cp66-cfh-ooty-tamil-nadu-india-643001",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-136",
+    "name": "Ooty | Ootacamund Club",
+    "brand": "Zeon",
+    "town": "Ooty",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-ooty-ootacamund-club-tamilagam-road-643001",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-137",
+    "name": "Ooty | Welcome Heritage Ayatana",
+    "brand": "Zeon",
+    "town": "Ooty",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-ooty-welcome-heritage-ayatana-8pp6-mcj-muttinadu-tamil-nadu-india-641301",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-138",
+    "name": "Ooty | Yantra Leisures",
+    "brand": "Zeon",
+    "town": "Ooty",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-ooty-yantra-leisures-cpf3-cpx-ooty-tamil-nadu-india-643110",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-139",
+    "name": "Ottapalam | Zeon X Vibha EV charging | Manthara Garments & Ladies Tailoring",
+    "brand": "Zeon",
+    "town": "Coimbatore",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-ottapalam-zeon-x-vibha-ev-charging-manthara-garments-ladies-tailoring-389-ottapalam-road-mayannur-thrissur-679-105-k",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-140",
+    "name": "Palani |  Sri Rajalakshmi Hotel",
+    "brand": "Zeon",
+    "town": "Dindigul",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-palani-sri-rajalakshmi-hotel-private-limited-4-dindigul-road-624601",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-141",
+    "name": "Palani | Sakra Towers",
+    "brand": "Zeon",
+    "town": "Tiruchirappalli",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-palani-sakra-towers-trichy-dindugal-road-624601",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-142",
+    "name": "Palani Adivaram | Sree Anaanda Ganapathy Hotels",
+    "brand": "Zeon",
+    "town": "Tamil Nadu Transit Hub",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-palani-adivaram-sree-anaanda-ganapathy-hotels-cgv9-6w-palani-tamil-nadu-india-624601",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-143",
+    "name": "Palladam | SA Residency",
+    "brand": "Zeon",
+    "town": "Tiruchirappalli",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-palladam-sa-residency-trichy-road-641664",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-144",
+    "name": "Pallikonda | Hotel Aryaas Veg",
+    "brand": "Zeon",
+    "town": "Tamil Nadu Transit Hub",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-pallikonda-hotel-aryaas-veg-wx46-qqv-pallikonda-tamil-nadu-india-635809",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-145",
+    "name": "Pallikonda, Kalanipakkam | Hotel Sri Lakshmi",
+    "brand": "Zeon",
+    "town": "Chennai",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-kalanipakkam-pallikonda-kalanipakkam-hotel-sri-lakshmi-bengaluru-chennai-highway-635809",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-146",
+    "name": "Panjampatti, Dindigul | Sri Yogiram Grand Mahal",
+    "brand": "Zeon",
+    "town": "Dindigul",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-panjanpatti-n-sri-yogiram-grand-mahal-panjampatti-dindigul-3-139-vakkampatti-road-624303",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-147",
+    "name": "Paramakudi | Sri Meenakshi Bavan",
+    "brand": "Zeon",
+    "town": "Tamil Nadu Transit Hub",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-kamutnakudi-paramakudi-sri-meenakshi-bavan-hgcq-5f5-kamuthakudi-tamil-nadu-india-623701",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-148",
+    "name": "Perundurai | Katteeri's | Sri Kongu Bakes",
+    "brand": "Zeon",
+    "town": "Salem",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-perundurai-katteeri-s-sri-kongu-bakes-7hj5-64f-pallakkattur-tamil-nadu-india-638057",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-149",
+    "name": "Perundurai | MDS Bakes",
+    "brand": "Zeon",
+    "town": "Erode",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-erode-perundurai-mds-bakes-7g5x-6q9-perundurai-tamil-nadu-638052",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-150",
+    "name": "Pettavaithalai | SF Mahal",
+    "brand": "Zeon",
+    "town": "Tamil Nadu Transit Hub",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-pettavaithalai-sf-mahal-wf2p-ghm-pettavaithalai-tamil-nadu-india-639112",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-151",
+    "name": "Pollachi - Udumalai-Palani Highway  | MDS Bakes",
+    "brand": "Zeon",
+    "town": "Coimbatore",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-pollachi-udumalai-palani-highway-mds-bakes-j4gc-q3c-kolarpatti-tamil-nadu-india-642107",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-152",
+    "name": "Pollachi | Amutha Surabhi",
+    "brand": "Zeon",
+    "town": "Coimbatore",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-pollachi-amutha-surabhi-m25w-6fw-pollachi-tamil-nadu-india-642001",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-153",
+    "name": "Pollachi | Amutha Surabhi Express",
+    "brand": "Zeon",
+    "town": "Coimbatore",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-pollachi-amutha-surabhi-express-p2h9-r8g-santhegoundanpalayam-tamil-nadu-india-642110",
+    "kw": 120,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-154",
+    "name": "Pollachi | Arunachalam Mahal",
+    "brand": "Zeon",
+    "town": "Coimbatore",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-pollachi-arunachalam-mahal-h2f5-2gp-somandurai-tamil-nadu-india-642123",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-155",
+    "name": "Pollachi | Ibex River Resort",
+    "brand": "Zeon",
+    "town": "Coimbatore",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-pollachi-ibex-river-resort-jwp9-frw-marchinaickenpalayam-tamil-nadu-india-642001",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-156",
+    "name": "Pongalur | Hotel Apoorva",
+    "brand": "Zeon",
+    "town": "Coimbatore",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-pongalur-hotel-apoorva-nagapattinam-coimbatore-gundlupet-highway-641664",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-157",
+    "name": "Poonamallee Bypass, Chennai | Sri Sugam Travels",
+    "brand": "Zeon",
+    "town": "Chennai",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-chennai-poonamallee-bypass-chennai-sri-sugam-travels-3445-m3x-chennai-tamil-nadu-india-600056",
+    "kw": 120,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-158",
+    "name": "Raajavirundhu Family Restaurant | Omalur",
+    "brand": "Zeon",
+    "town": "Salem",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-raajavirundhu-family-restaurant-omalur-nh-44-omalur-tamil-nadu-636455-636455",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-159",
+    "name": "Rajapalayam | Ananda Garden",
+    "brand": "Zeon",
+    "town": "Tamil Nadu Transit Hub",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-rajapalayam-ananda-garden-cgqr-4qq-rajapalayam-tamil-nadu-india-626117",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-160",
+    "name": "Ramanathapuram  | Hotel Coral Residency",
+    "brand": "Zeon",
+    "town": "Tamil Nadu Transit Hub",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-ramanathapuram-hotel-coral-residency-9r5q-p6v-ramanathapuram-tamil-nadu-india-623501",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-161",
+    "name": "Ramanathapuram | Keerthi Residency",
+    "brand": "Zeon",
+    "town": "Tamil Nadu Transit Hub",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-ramanathapuram-keerthi-residency-9v2p-256-vani-tamil-nadu-india-623536",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-162",
+    "name": "Ramanathapuram | Viceroy Residency Manor",
+    "brand": "Zeon",
+    "town": "Tamil Nadu Transit Hub",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-ramanathapuram-viceroy-residency-manor-9r6x-mm6-ramanathapuram-tamil-nadu-india-623503",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-163",
+    "name": "Rameswaram | Hotel Star palace",
+    "brand": "Zeon",
+    "town": "Tamil Nadu Transit Hub",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-rameswaram-hotel-star-palace-77mw-v2-rameswaram-tamil-nadu-india-623526",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-164",
+    "name": "Rameswaram | Vinayaga by Poppys",
+    "brand": "Zeon",
+    "town": "Tamil Nadu Transit Hub",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-rameswaram-vinayaga-by-poppys-78m6-39q-rameswaram-tamil-nadu-india-623526",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-165",
+    "name": "Rasipuram | A2B",
+    "brand": "Zeon",
+    "town": "Madurai",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-rasipuram-a2b-zeon-charging-station-salem-madurai-rd-athanur-tamil-nadu-637401-india-637401",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-166",
+    "name": "Regency Palani by GRT Hotels",
+    "brand": "Zeon",
+    "town": "Tamil Nadu Transit Hub",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-regency-palani-by-grt-hotels-fg42-jp6-sivagiripatti-tamil-nadu-india-624601",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-167",
+    "name": "Salem  | Chennai Silks",
+    "brand": "Zeon",
+    "town": "Chennai",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-salem-chennai-silks-m4gj-c86-salem-tamil-nadu-india-636004",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-168",
+    "name": "Salem | Dharan Multispeciality Hospital",
+    "brand": "Zeon",
+    "town": "Salem",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-salem-dharan-multispeciality-hospital-j4fw-r2j-salem-tamil-nadu-india-636201",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-169",
+    "name": "Salem | Grand Estancia",
+    "brand": "Zeon",
+    "town": "Salem",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-salem-grand-estancia-73-bangalore-bye-pass-road-636004",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-170",
+    "name": "Salem | Omalur Toll Plaza | Salem VS Biriyani",
+    "brand": "Zeon",
+    "town": "Salem",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-kattagoundampatti-salem-omalur-toll-plaza-salem-vs-biriyani-315-service-road-636011",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-171",
+    "name": "Salem | Radisson Blu Hotel",
+    "brand": "Zeon",
+    "town": "Salem",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-salem-radisson-blu-hotel-m4r7-ww3-salem-tamil-nadu-india-636302",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-172",
+    "name": "Salem | Sri Aaharam's Veg Multi Cuisine Restaurant",
+    "brand": "Zeon",
+    "town": "Salem",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-aahram-hotel-rasipuram-salem-namakkal-rd-opposite-bus-stop-poinmankaradu-gajjalnaickenpatti-salem-tamil-nadu-636201-",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-173",
+    "name": "Salem | Zibe GRT Hotel",
+    "brand": "Zeon",
+    "town": "Salem",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-salem-zibe-grt-hotel-m48v-4w4-salem-tamil-nadu-india-636009",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-174",
+    "name": "Samayapuram | Gowri Parvathi Bhavan",
+    "brand": "Zeon",
+    "town": "Tiruchirappalli",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-samayapuram-gowri-parvathi-bhavan-wpfp-fcq-echampatti-tamil-nadu-india-621112",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-175",
+    "name": "Sankagiri | Sree Saravana Bhavan",
+    "brand": "Zeon",
+    "town": "Salem",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-sankagiri-sree-saravana-bhavan-zeon-charging-station-near-salem-toll-gate-vaikundam-sankagiri-tamil-nadu-india-63710",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-176",
+    "name": "Saravanampatti | Opposite South Indian Cafe",
+    "brand": "Zeon",
+    "town": "Coimbatore",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-coimbatore-saravanampatti-opposite-south-indian-cafe-3xjp-wq-coimbatore-tamil-nadu-india-641035",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-177",
+    "name": "Sathyamangalam | Jayasakthi Cinemas",
+    "brand": "Zeon",
+    "town": "Tamil Nadu Transit Hub",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-sathyamangalam-jayasakthi-cinemas-f6rv-2c9-sathyamangalam-tamil-nadu-india-638402",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-178",
+    "name": "Seelanaickenpatti, Salem | Dindigul Thalappakatti Restaurant",
+    "brand": "Zeon",
+    "town": "Salem",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-seelanaickenpatti-salem-dindigul-thalappakatti-restaurant-231-2-national-highway-road-636010",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-179",
+    "name": "Shambala Yercaud",
+    "brand": "Zeon",
+    "town": "Salem",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-shambala-yercaud-r629-vm-athiyur-tamil-nadu-india-636602",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-180",
+    "name": "Sholinganallur, Chennai | Fresh2day",
+    "brand": "Zeon",
+    "town": "Chennai",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-chennai-sholinganallur-chennai-fresh2day-kalaignar-karunanidhi-salai-600119",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-181",
+    "name": "Shoolagiri | D Square Mall",
+    "brand": "Zeon",
+    "town": "Tamil Nadu Transit Hub",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-shoolagiri-d-square-mall-zeon-charging-station-shoolagiri-tamil-nadu-635117-india-635117",
+    "kw": 120,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-182",
+    "name": "SteamA Station",
+    "brand": "Zeon",
+    "town": "Coimbatore",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-steama-station-187-b-main-road-near-car-stand-kalavai-thottam-saravanampatti-karamadai-coimbatore-tamil-nadu-641035-",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-183",
+    "name": "Suite_TestStation",
+    "brand": "Zeon",
+    "town": "Coimbatore",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-coimbatore-suite-teststation-5-1a-pioneer-mill-rd-peelamedu-coimbatore-tamil-nadu-641004-india-641004",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-184",
+    "name": "T - Nagar | Grand Chennai by GRT Hotels",
+    "brand": "Zeon",
+    "town": "Chennai",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-t-nagar-grand-chennai-by-grt-hotels-26rw-42-chennai-tamil-nadu-india-600017",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-185",
+    "name": "T - Nagar | Grand Chennai by GRT Hotels | Chennai",
+    "brand": "Zeon",
+    "town": "Chennai",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-chennai-t-nagar-grand-chennai-by-grt-hotels-chennai-21-13-sir-thyagaraya-rd-pondy-bazaar-anna-colony-t-nagar-chennai-tamil-nadu-600017-india-600017",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-186",
+    "name": "T.Nagar | Chennai | Mango Hill Central",
+    "brand": "Zeon",
+    "town": "Chennai",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-t-nagar-chennai-mango-hill-central-362r-p4v-chennai-tamil-nadu-india-600017",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-187",
+    "name": "Tanjore Road, Trichy | Navaneetha Silks",
+    "brand": "Zeon",
+    "town": "Tiruchirappalli",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-tiruchirappalli-tanjore-road-trichy-navaneetha-silks-qqw3-xx5-tiruchirappalli-620019",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-188",
+    "name": "Thachur,  Kallakurichi | Adyar Ananda Bhavan",
+    "brand": "Zeon",
+    "town": "Kallakurichi",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-thachur-kallakurichi-adyar-ananda-bhavan-pw6x-95-kallakurichi-tamil-nadu-india-606202",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-189",
+    "name": "Thalaivasal | Nellai Karupatti Coffee",
+    "brand": "Zeon",
+    "town": "Tamil Nadu Transit Hub",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-nathakkarai-thalaivasal-nellai-karupatti-coffee-hqrh-h4r-nathakkarai-tamil-nadu-india-636112",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-190",
+    "name": "Thanjavur | A2B | Hotel Grand Ashok",
+    "brand": "Zeon",
+    "town": "Thanjavur",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-pillaiyarpatti-tanjore-hotel-grand-ashok-harini-art-gallery-613403",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-191",
+    "name": "Thanjavur | GReaT Trails Riverview Resort",
+    "brand": "Zeon",
+    "town": "Thanjavur",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-thanjavur-great-trails-riverview-resort-r4c6-gp-thanjavur-tamil-nadu-india-613003",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-192",
+    "name": "Thanjavur | Hotel NN Palace",
+    "brand": "Zeon",
+    "town": "Thanjavur",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-thanjavur-hotel-nn-palace-p4vm-pgp-thanjavur-tamil-nadu-613006-india-613006",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-193",
+    "name": "Thanjavur | Jayaraj Karz - Vallam Pudur Sethi",
+    "brand": "Zeon",
+    "town": "Thanjavur",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-thanjavur-jayaraj-karz-vallam-pudur-sethi-p2gw-xp4-vallam-pudursethi-tamil-nadu-india-613403",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-194",
+    "name": "Thanjavur | The Emerald",
+    "brand": "Zeon",
+    "town": "Thanjavur",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-thanjavur-the-emerald-36-pudukkottai-road-613007",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-195",
+    "name": "Thathayangarpatty, Namakkal | Iniya Poorna Restaurant",
+    "brand": "Zeon",
+    "town": "Namakkal",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-puduchatram-thathayangarpatty-namakkal-iniya-poorna-restaurant-172-1a2b-national-highway-44-637014",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-196",
+    "name": "Theni | Hotel Theni International",
+    "brand": "Zeon",
+    "town": "Tamil Nadu Transit Hub",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-theni-hotel-theni-international-2f6h-77-theni-tamil-nadu-india-625531",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-197",
+    "name": "Theni | Hotel Western Gatz",
+    "brand": "Zeon",
+    "town": "Tamil Nadu Transit Hub",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-theni-hotel-western-gatz-2f8j-258-theni-tamil-nadu-india-625531",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-198",
+    "name": "Theni | Zeon X Ananji",
+    "brand": "Zeon",
+    "town": "Tamil Nadu Transit Hub",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-theni-zeon-x-ananji-periyakulam-main-road-625523",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-199",
+    "name": "Theni | Zeon X Sureka Madurapuri",
+    "brand": "Zeon",
+    "town": "Tamil Nadu Transit Hub",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-theni-zeon-x-sureka-madurapuri-near-jayaraj-anabakkiyam-college-625523",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-200",
+    "name": "Thennilai, Karur | A2B",
+    "brand": "Zeon",
+    "town": "Karur",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-thennilai-karur-a2b-aravakurichi-a2b-building-compound-639206",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-201",
+    "name": "Thirukadaiyur | Hotel Mookambigai Residency",
+    "brand": "Zeon",
+    "town": "Tamil Nadu Transit Hub",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-thirukadaiyur-hotel-mookambigai-residency-3rh2-g9f-thirukadaiyur-tamil-nadu-india-609311",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-202",
+    "name": "Thirunelveli | Edathuva Fuels",
+    "brand": "Zeon",
+    "town": "Tamil Nadu Transit Hub",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-v-m-chatram-thirunelveli-edathuva-fuels-mqh6-v3-v-m-chatram-tamil-nadu-india-627011",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-203",
+    "name": "Thiruvanmiyur | Holidays Inn",
+    "brand": "Zeon",
+    "town": "Chennai",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-thiruvanmiyur-holidays-inn-holiday-inn-chennai-omr-it-expressway-an-ihg-hotel-mahabalipuram-rd-ptk-nagar-thiruvanmiy",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-204",
+    "name": "Thiruvannamalai | Leaf Hotel",
+    "brand": "Zeon",
+    "town": "Tamil Nadu Transit Hub",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-thiruvannamalai-leaf-hotel-73hc-vm4-tiruvannamalai-tamil-nadu-india-606604",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-205",
+    "name": "Thudiyalur | Darza Resorts",
+    "brand": "Zeon",
+    "town": "Coimbatore",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-thudiyalur-darza-resorts-3wr2-mrr-coimbatore-tamil-nadu-india-641036",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-206",
+    "name": "Tindivanam | Amirtha Veg Restaurant & Tea Time",
+    "brand": "Zeon",
+    "town": "Tindivanam",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-tindivanam-amirtha-veg-restaurant-tea-time-7m6h-4jq-melpettai-tamil-nadu-india-604307",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-207",
+    "name": "Tindivanam | Hotel Saravana Bhavan",
+    "brand": "Zeon",
+    "town": "Tindivanam",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-tindivanam-hotel-saravana-bhavan-6mw9-47-tindivanam-tamil-nadu-india-604001",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-208",
+    "name": "Tindivanam | Thala Tea Time",
+    "brand": "Zeon",
+    "town": "Tindivanam",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-tindivanam-thala-tea-time-7m3f-fc-tindivanam-tamil-nadu-india-604307",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-209",
+    "name": "Tirumangalam | Hotel Temple City",
+    "brand": "Zeon",
+    "town": "Madurai",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-tirumangalam-hotel-temple-city-zeon-charging-station-highways-melanesaneri-madurai-tamil-nadu-625706-india-625706",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-210",
+    "name": "Tirunelveli | Regency by GRT Hotels",
+    "brand": "Zeon",
+    "town": "Tuticorin",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-tirunelveli-regency-by-grt-hotels-pphc-48-tirunelveli-tamil-nadu-india-627003",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-211",
+    "name": "Tiruppur | Hotel Sri Sakthi",
+    "brand": "Zeon",
+    "town": "Tiruppur",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-tiruppur-hotel-sri-sakthi-sheriff-colony-extension-641604",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-212",
+    "name": "Tiruppur | RK Residency",
+    "brand": "Zeon",
+    "town": "Tiruppur",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-tiruppur-rk-residency-velliyankadu-641603",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-213",
+    "name": "Tiruppur | Sri Sakthi Cinemas",
+    "brand": "Zeon",
+    "town": "Tiruppur",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-tiruppur-sri-sakthi-cinemas-union-mill-road-641608",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-214",
+    "name": "Tiruppur | The Mayberry Boutique, A Bergamont Hotel",
+    "brand": "Zeon",
+    "town": "Tiruppur",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-tiruppur-the-mayberry-boutique-a-bergamont-hotel-52-641601",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-215",
+    "name": "Tiruppur | Zeon Test",
+    "brand": "Zeon",
+    "town": "Tiruppur",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-tiruppur-zeon-test-kannipiran-colony-641601",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-216",
+    "name": "Tirupur | Pantaloons (Tirupur - Avinashi Rd)",
+    "brand": "Zeon",
+    "town": "Coimbatore",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-tirupur-pantaloons-tirupur-avinashi-rd-48hh-m64-tiruppur-tamil-nadu-india-641602",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-217",
+    "name": "Tiruvannamalai | Ashreya Suites",
+    "brand": "Zeon",
+    "town": "Tamil Nadu Transit Hub",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-tiruvannamalai-ashreya-suits-62gq-679-anapirandan-tamil-nadu-india-606603",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-218",
+    "name": "Tiruvannamalai | Chola Hotel Resorts",
+    "brand": "Zeon",
+    "town": "Tamil Nadu Transit Hub",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-tiruvannamalai-chola-hotel-resorts-62jh-v22-tiruvannamalai-606603",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-219",
+    "name": "Tiruvannamalai | Ramana Towers | Amrutham Andhra Restaurant",
+    "brand": "Zeon",
+    "town": "Tamil Nadu Transit Hub",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-tiruvannamalai-ramana-towers-amrutham-andhra-restaurant-6394-xr5-tiruvannamalai-tamil-nadu-india-606603",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-220",
+    "name": "Trichy | Ammikal Square | Kanchivaram Cafe",
+    "brand": "Zeon",
+    "town": "Tiruchirappalli",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-trichy-ammikal-square-kanchivaram-cafe-ppw7-gc8-tiruchirappalli-tamil-nadu-india-620007",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-221",
+    "name": "Trichy | Dindigul Main road | Kaveri Garage",
+    "brand": "Zeon",
+    "town": "Tiruchirappalli",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-trichy-dindigul-main-road-kaveri-garage-dheeran-nagar-620009",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-222",
+    "name": "Trichy | Hotel Balaji Ariyas",
+    "brand": "Zeon",
+    "town": "Tiruchirappalli",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-trichy-hotel-balaji-ariyas-pvmf-6c8-pudukudi-north-tamil-nadu-india-613402",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-223",
+    "name": "Trichy | TATA Motors Kaveri",
+    "brand": "Zeon",
+    "town": "Tiruchirappalli",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-trichy-tata-motors-kaveri-thiruvanaikoil-620005",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-224",
+    "name": "Trichy | Viralimalai | Hotel Arun Cafe",
+    "brand": "Zeon",
+    "town": "Tiruchirappalli",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-trichy-viralimalai-hotel-arun-cafe-jhf7-h7-viralimalai-tamil-nadu-india-621316",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-225",
+    "name": "Tuticorin | Regency by GRT Hotels",
+    "brand": "Zeon",
+    "town": "Tuticorin",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-tuticorin-regency-by-grt-hotels-palayamkottai-road-628101",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-226",
+    "name": "TVS Toll Gate Road, Trichy | The Chennai Silks",
+    "brand": "Zeon",
+    "town": "Chennai",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-tiruchirappalli-tvs-toll-gate-road-trichy-the-chennai-silks-qpr2-28m-tiruchirappalli-tamil-nadu-india-620020",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-227",
+    "name": "Udumalpet  | Thangammal Complex",
+    "brand": "Zeon",
+    "town": "Tamil Nadu Transit Hub",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-udumalpet-thangammal-complex-j774-p58-udumalpet-tamil-nadu-india-642126",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-228",
+    "name": "Ukkadam | Zeon x Silent Savari Auto and Company",
+    "brand": "Zeon",
+    "town": "Coimbatore",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-coimbatore-ukkadam-zeon-x-silent-savari-auto-and-company-xxq8-38-coimbatore-tamil-nadu-india-641023",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-229",
+    "name": "Ulundurpet | Cafe Udupi Ruchi, A2B",
+    "brand": "Zeon",
+    "town": "Kallakurichi",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-ulundurpet-cafe-udupi-ruchi-p89p-pm-ulundurpet-tamil-nadu-india-606115",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-230",
+    "name": "Ulundurpet | Hotel Sri Vasantha Bhavan",
+    "brand": "Zeon",
+    "town": "Kallakurichi",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-ulundurpet-hotel-sri-vasantha-bhavan-p829-8fv-ulundurpet-tamil-nadu-606107-india-606107",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-231",
+    "name": "Usilampatti | PVR TYRES",
+    "brand": "Zeon",
+    "town": "Tamil Nadu Transit Hub",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-usilampatti-pvr-tyres-xq9j-58p-usilampatti-tamil-nadu-india-625532",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-232",
+    "name": "Usilampatti, Theni Road | PVR Tyres",
+    "brand": "Zeon",
+    "town": "Tamil Nadu Transit Hub",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-nakkalapatti-usilampatti-pvr-tyres-xq9f-f88-nakkalapatti-tamil-nadu-india-625532",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-233",
+    "name": "Valparai | Ibex Stays & Trails",
+    "brand": "Zeon",
+    "town": "Tamil Nadu Transit Hub",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-valparai-ibex-stays-trails-9xvc-x2j-iyerpadi-tamil-nadu-india-642105",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-234",
+    "name": "Vaniyambadi | KFC",
+    "brand": "Zeon",
+    "town": "Vellore",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-chengilikuppam-vaniyambadi-kfc-pm97-v4v-chengilikuppam-tamil-nadu-india-635751",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-235",
+    "name": "Velankanni | Hotel golden sand",
+    "brand": "Zeon",
+    "town": "Tamil Nadu Transit Hub",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-velankanni-hotel-golden-sand-mrmw-2x-velankanni-tamil-nadu-india-611111",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-236",
+    "name": "Vellore | RB Business Centre",
+    "brand": "Zeon",
+    "town": "Vellore",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-vellore-rb-business-centre-arni-road-632011",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-237",
+    "name": "Vellore | Regency Samera by GRT Hotels",
+    "brand": "Zeon",
+    "town": "Vellore",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-vellore-regency-samera-by-grt-hotels-green-circle-632004",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-238",
+    "name": "Veppur | Hotel Lemon",
+    "brand": "Zeon",
+    "town": "Chennai",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-seppakkam-veppur-hotel-lemon-tiruchi-chennai-hwy-606304",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-239",
+    "name": "Veppur | Hotel Sri Anandhas",
+    "brand": "Zeon",
+    "town": "Tamil Nadu Transit Hub",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-veppur-hotel-sri-anandhas-h5p4-jqf-koothakudi-tamil-nadu-india-606305",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-240",
+    "name": "Vijayamangalam Toll | Pannaiyar Bakes",
+    "brand": "Zeon",
+    "town": "Tamil Nadu Transit Hub",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-vijayamangalam-toll-pannaiyar-bakes-6gv9-r65-senguttai-tamil-nadu-india-638056",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-241",
+    "name": "Vijayamangalam Toll Plaza |  Kongunadu Mess",
+    "brand": "Zeon",
+    "town": "Tamil Nadu Transit Hub",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-moongilpalayam-vijayamangalam-kongunadu-mess-6gv8-rm3-moongilpalayam-tamil-nadu-india-638056",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-242",
+    "name": "Vikravandi | Arutperun Jothi EV charging",
+    "brand": "Zeon",
+    "town": "Villupuram",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-vikravandi-arutperun-jothi-ev-charging-2gcp-4c4-kurinchipadi-tamil-nadu-india-605601",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-243",
+    "name": "Viluppuram | Arutperun Jothi EV charging",
+    "brand": "Zeon",
+    "town": "Tamil Nadu Transit Hub",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-viluppuram-arutperun-jothi-ev-charging-xgh5-w3m-ayyur-agaram-tamil-nadu-india-605601",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-244",
+    "name": "Virudhachalam | Hotel Shree Bhawan  Pure-Veg Restaurant",
+    "brand": "Zeon",
+    "town": "Tamil Nadu Transit Hub",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-virudhachalam-hotel-shree-bhawan-pure-veg-restaurant-f8wf-56x-alichikudi-tamil-nadu-india-606001",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-245",
+    "name": "Virudhunagar | Saravana Autos",
+    "brand": "Zeon",
+    "town": "Tamil Nadu Transit Hub",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-virudhunagar-saravana-autos-hwgv-9m-virudhunagar-tamil-nadu-india-626001",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-246",
+    "name": "Walayar | A2B",
+    "brand": "Zeon",
+    "town": "Coimbatore",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-walayar-a2b-vv47-52r-palakkad-coimbatore-rd-solakarai-r-f-mavuthampathi-tamil-nadu-641105-india-641105",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-247",
+    "name": "Walayar | A2B, KFC, Star Biriyani",
+    "brand": "Zeon",
+    "town": "Coimbatore",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-walayar-a2b-kfc-star-biriyani-palakkad-coimbatore-road-641105",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-248",
+    "name": "Yelagiri | AR Thanga kotai ( Entry Fees Applicable ]",
+    "brand": "Zeon",
+    "town": "Tamil Nadu Transit Hub",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-yelagiri-ar-thanga-kotai-entry-fees-applicable-hjch-3f6-nagalathu-extension-r-f-tamil-nadu-india-635853",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-249",
+    "name": "Yelagiri | Hotel Emerald Dove",
+    "brand": "Zeon",
+    "town": "Tamil Nadu Transit Hub",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-yelagiri-hotel-emerald-dove-hjwj-ghc-mangalam-r-f-tamil-nadu-india-635853",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-250",
+    "name": "Yelagiri | Hotel SNS Grand INN",
+    "brand": "Zeon",
+    "town": "Tamil Nadu Transit Hub",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-yelagiri-hotel-sns-grand-inn-hjqq-mfx-mangalam-r-f-tamil-nadu-india-635853",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-251",
+    "name": "Yelagiri | P A Resort",
+    "brand": "Zeon",
+    "town": "Tamil Nadu Transit Hub",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-yelagiri-p-a-resort-hjwj-cjw-mangalam-r-f-tamil-nadu-india-635853",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-252",
+    "name": "Yercaud | Mango Hills Resort",
+    "brand": "Zeon",
+    "town": "Salem",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-yercaud-mango-hills-resort-unnamed-road-yercaud-tamil-nadu-636602-india-636602",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-253",
+    "name": "Zeon x TATA.ev |  Thrissur | Chennai Ananda Bhavan",
+    "brand": "Zeon",
+    "town": "Chennai",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-zeon-x-tata-ev-thrissur-chennai-ananda-bhavan-g775-4g-thrissur-kerala-india-680751",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-254",
+    "name": "Zeon x TATA.ev | Alangulam | Sree Alagu Drive Inn",
+    "brand": "Zeon",
+    "town": "Tuticorin",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-zeon-x-tata-ev-alangulam-sree-alagu-drive-inn-vfg8-994-kaluneerkulam-tamil-nadu-india-627851",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-255",
+    "name": "Zeon x TATA.ev | Annur | Hotel Apoorvaa - Pure Veg Restaurant",
+    "brand": "Zeon",
+    "town": "Coimbatore",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-zeon-x-tata-ev-annur-hotel-apoorvaa-pure-veg-restaurant-jj-nagar-641697",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-256",
+    "name": "Zeon x TATA.ev | Aravakurichi | Kings Cafe",
+    "brand": "Zeon",
+    "town": "Karur",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-zeon-x-tata-ev-aravakurichi-kings-cafe-national-highway-44-639207",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-257",
+    "name": "Zeon x TATA.ev | Dharapuram | Apoorva Restaurant",
+    "brand": "Zeon",
+    "town": "Tiruppur",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-zeon-x-tata-ev-dharapuram-apoorva-restaurant-pgcj-g3-dharapuram-tamil-nadu-india-638656",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-258",
+    "name": "Zeon x TATA.ev | Kangeyam | Sree Annapoorna",
+    "brand": "Zeon",
+    "town": "Tiruppur",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-kangeyam-sree-annapoorna-xhwh-p2v-kangeyam-tamil-nadu-india-638701",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-259",
+    "name": "Zeon x TATA.ev | Karaikudi | Hotel Malar",
+    "brand": "Zeon",
+    "town": "Madurai",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-zeon-x-tata-ev-karaikudi-hotel-malar-zeon-charging-station-madurai-main-road-near-hotel-malarr-karaikudi-tamil-nadu-",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-260",
+    "name": "Zeon x Tata.ev | Konganapuram | Aurora Ice Cream",
+    "brand": "Zeon",
+    "town": "Salem",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-zeon-x-tata-ev-konganapuram-aurora-ice-cream-hwv5-9rg-moolapathai-tamil-nadu-india-637102",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-261",
+    "name": "Zeon x TATA.ev | Lakshmi Mills, Trichy Rd, Palladam | Pushpa Vilas",
+    "brand": "Zeon",
+    "town": "Tiruchirappalli",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-zeon-x-tata-ev-lakshmi-mills-trichy-rd-palladam-pushpa-vilas-x6xh-jxg-kuppusamynaidupuram-tamil-nadu-india-641662",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-262",
+    "name": "Zeon x TATA.ev | Marakanam | Ramakrishna veg Restaurant",
+    "brand": "Zeon",
+    "town": "Tamil Nadu Transit Hub",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-zeon-x-tata-ev-marakanam-ramakrishna-veg-restaurant-6x27-ppf-naravakkom-tamil-nadu-india-604303",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-263",
+    "name": "Zeon x TATA.ev | Mettupalayam | Aara Plaza",
+    "brand": "Zeon",
+    "town": "Ooty",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-zeon-x-tata-ev-mettupalayam-aara-plaza-8wf7-4m7-jaganari-slopes-r-f-tamil-nadu-india-641305",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-264",
+    "name": "Zeon x TATA.ev | Omalur | Aasai Aasai Anandha Bhavan Delight",
+    "brand": "Zeon",
+    "town": "Salem",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-zeon-x-tata-ev-omalur-aasai-aasai-anandha-bhavan-delight-q342-3c-omalur-tamil-nadu-india-636455",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-265",
+    "name": "Zeon x TATA.ev | Ooty | Kemp's Cave",
+    "brand": "Zeon",
+    "town": "Ooty",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-zeon-x-tata-ev-ooty-kemp-s-cave-cm6r-69v-ooty-tamil-nadu-india-643001",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-266",
+    "name": "Zeon x TATA.ev | Perambalur | Aswins Veg Restaurant",
+    "brand": "Zeon",
+    "town": "Perambalur",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-perambalur-aswins-veg-restaurant-kalpady-road-621113",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-267",
+    "name": "Zeon x TATA.ev | Sankagiri | Hotel Gowri Sankar, Hotel Mountain Delights",
+    "brand": "Zeon",
+    "town": "Salem",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-zeon-x-tata-ev-sankagiri-hotel-gowri-sankar-cafe-club-frjr-qc9-kaliyanur-tamil-nadu-india-637303",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-268",
+    "name": "Zeon x TATA.ev | Tindivanam | Aha Karuppatti Coffee",
+    "brand": "Zeon",
+    "town": "Tindivanam",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-zeon-x-tata-ev-tindivanam-aha-karuppatti-coffee-7m3f-6h4-salavadi-tamil-nadu-india-604307",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-269",
+    "name": "Zeon x TATA.ev | Tiruppur - Palladam rd | Zudio",
+    "brand": "Zeon",
+    "town": "Tiruppur",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-zeon-x-tata-ev-tiruppur-palladam-rd-zudio-38cq-vww-murugampalayam-tamil-nadu-india-641605",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-270",
+    "name": "Zeon x TATA.ev | Tuticorin | Authoor Mani Hotel",
+    "brand": "Zeon",
+    "town": "Tuticorin",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-zeon-x-tata-ev-tuticorin-authoor-mani-hotel-thoothukudi-tiruchendur-main-road-628151",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-271",
+    "name": "Zeon x TATA.ev | Ulundurpet | Annapurana Hotel (Omni Bus Associations)",
+    "brand": "Zeon",
+    "town": "Kallakurichi",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-zeon-x-tata-ev-ulundurpet-annapurana-hotel-omni-bus-associations-p9w9-824-vandipalayam-tamil-nadu-india-607204",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-272",
+    "name": "Zeon x TATA.ev | Vadippatti | Hotel Temple City",
+    "brand": "Zeon",
+    "town": "Madurai",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-vadippatti-hotel-temple-city-3xhh-x4-thathampatti-tamil-nadu-india-625218",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "zeon-273",
+    "name": "Zeon x TATA.ev | Vaniyambadi  | Arabian Garden Sea Food Restaurant",
+    "brand": "Zeon",
+    "town": "Vellore",
+    "state": "Tamil Nadu",
+    "url": "https://zeoncharging.com/ev-charging-zeon-x-tata-ev-vaniyambadi-arabian-garden-sea-food-restaurant-jhwm-p7v-kalendira-tamil-nadu-india-635751",
+    "kw": 60,
+    "priceLabel": "\u20b921\u201325 / kWh",
+    "hours": "24 hours",
+    "openNow": true,
+    "amenities": [
+      "Zeon Fast Charger",
+      "Restrooms",
+      "Parking"
+    ],
+    "connectors": [
+      {
+        "type": "CCS2",
+        "kw": 120,
+        "count": 2
+      }
+    ]
+  }
+]

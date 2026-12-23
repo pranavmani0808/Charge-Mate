@@ -8,11 +8,12 @@ import {
   Route as RouteIcon,
   House,
   ArrowUpRight,
+  LocateFixed,
 } from "lucide-react";
 import { SearchForm } from "@/components/SearchForm";
 import { StationCard } from "@/components/StationCard";
 import { Button } from "@/components/ui/button";
-import { STATIONS, BRANDS, CONNECTORS, POWER_TIERS } from "@/lib/demo-data";
+import { STATIONS, ALL_DIRECTORY_STATIONS, BRANDS, CONNECTORS, POWER_TIERS } from "@/lib/demo-data";
 import { CITIES, pageMeta } from "@/lib/discovery";
 import plaza from "@/assets/charging-plaza.jpg";
 export const Route = createFileRoute("/")({
@@ -47,9 +48,17 @@ function Explore() {
         <div>
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h2 className="text-xl font-semibold">Explore charging stations</h2>
-            <span className="text-xs text-muted-foreground">
-              {STATIONS.length} sample stations · {BRANDS.length} networks
-            </span>
+            <div className="flex items-center gap-3">
+              <Button asChild variant="outline" size="sm" className="h-7 gap-1.5 text-xs text-moss hover:border-moss">
+                <Link to="/stations" search={{ nearby: "true" }}>
+                  <LocateFixed className="size-3.5" />
+                  Nearby chargers
+                </Link>
+              </Button>
+              <span className="text-xs text-muted-foreground hidden sm:inline">
+                {ALL_DIRECTORY_STATIONS.length} stations across TN
+              </span>
+            </div>
           </div>
           <label className="relative mt-5 block">
             <Search className="absolute left-3 top-3.5 size-4 text-muted-foreground" />
@@ -95,7 +104,7 @@ function Explore() {
           </div>
           <div className="mt-1 grid grid-cols-2 gap-x-5 md:grid-cols-3">
             {cities.map((c) => {
-              const count = STATIONS.filter((s) => s.town === c).length;
+              const count = ALL_DIRECTORY_STATIONS.filter((s) => s.town.toLowerCase() === c.toLowerCase() || s.town.toLowerCase().includes(c.toLowerCase())).length;
               return (
                 <Link
                   key={c}

@@ -11,8 +11,11 @@ import {
 import { useEffect, type ReactNode } from "react";
 
 import { SiteHeader, SiteFooter } from "@/components/SiteHeader";
+import { StationStatusProvider } from "@/lib/StationStatusProvider";
+import { UserSettingsProvider } from "@/lib/UserSettingsProvider";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { Toaster } from "@/components/ui/sonner";
 
 function NotFoundComponent() {
   return (
@@ -90,6 +93,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
+      {
+        rel: "stylesheet",
+        href: "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css",
+        integrity: "sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=",
+        crossOrigin: "",
+      },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
@@ -123,13 +132,17 @@ function RootComponent() {
   const { queryClient } = Route.useRouteContext();
 
   return (
-    <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <div className="flex min-h-screen flex-col"><SiteHeader /><Outlet /><SiteFooter /></div> breaks all child routes. */}
-      <div className="flex min-h-screen flex-col">
-        <SiteHeader />
-        <Outlet />
-        <SiteFooter />
-      </div>
-    </QueryClientProvider>
+    <UserSettingsProvider>
+      <StationStatusProvider>
+        <QueryClientProvider client={queryClient}>
+          <Toaster position="top-right" />
+          <div className="flex min-h-screen flex-col">
+            <SiteHeader />
+            <Outlet />
+            <SiteFooter />
+          </div>
+        </QueryClientProvider>
+      </StationStatusProvider>
+    </UserSettingsProvider>
   );
 }
