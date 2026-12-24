@@ -13,16 +13,16 @@ import {
 import { SearchForm } from "@/components/SearchForm";
 import { StationCard } from "@/components/StationCard";
 import { Button } from "@/components/ui/button";
-import { ALL_DIRECTORY_STATIONS, BRANDS, CONNECTORS, POWER_TIERS } from "@/lib/demo-data";
+import { ALL_DIRECTORY_STATIONS, CONNECTORS, POWER_TIERS } from "@/lib/demo-data";
 import { stationsAlongRoute } from "@/lib/route-stations";
 import { HIGHWAY_LAT_LONS } from "@/components/OpenStreetMap";
-import { CITIES, pageMeta } from "@/lib/discovery";
+import { citiesIn, CITY_RADIUS_KM, pageMeta, STATE_COUNTS } from "@/lib/discovery";
 import plaza from "@/assets/charging-plaza.jpg";
 export const Route = createFileRoute("/")({
   head: () =>
     pageMeta(
-      "Find your next charge in Tamil Nadu",
-      "Explore multi-brand EV charging stations and plan a Chennai to Madurai trip with illustrative local demo data.",
+      "Find your next charge in India",
+      "Explore multi-brand EV charging stations across India and plan a Chennai to Madurai trip with illustrative local demo data.",
     ),
   component: Explore,
 });
@@ -30,13 +30,18 @@ function Explore() {
   const [city, setCity] = useState("");
   const [connector, setConnector] = useState("");
   const [power, setPower] = useState("");
-  const cities = CITIES.filter((c) => c.toLowerCase().includes(city.toLowerCase()));
+  const [state, setState] = useState("Tamil Nadu");
+  // A search looks through every state; browsing shows the main cities of one.
+  const query = city.trim().toLowerCase();
+  const cities = (
+    query ? citiesIn("").filter((c) => c.name.toLowerCase().includes(query)) : citiesIn(state)
+  ).slice(0, 24);
   return (
     <main className="mx-auto w-full max-w-7xl px-5 pb-12 md:px-8">
       <section className="border-b border-border pb-8 pt-9 md:pt-12">
         <div className="mb-3 flex items-center gap-2 text-xs font-medium text-moss">
           <MapPin className="size-3.5" />
-          Tamil Nadu, India
+          India
         </div>
         <h1 className="text-3xl font-semibold leading-tight md:text-4xl">Find your next charge.</h1>
         <p className="mt-3 text-sm text-muted-foreground md:text-base">
@@ -58,7 +63,7 @@ function Explore() {
                 </Link>
               </Button>
               <span className="text-xs text-muted-foreground hidden sm:inline">
-                {ALL_DIRECTORY_STATIONS.length} stations across TN
+                {ALL_DIRECTORY_STATIONS.length.toLocaleString("en-IN")} stations across India
               </span>
             </div>
           </div>
@@ -69,7 +74,7 @@ function Explore() {
               className="field-input pl-10"
               value={city}
               onChange={(e) => setCity(e.target.value)}
-              placeholder="Search a city or location in Tamil Nadu"
+              placeholder="Search a city in any state"
             />
           </label>
           <div className="mt-4 flex flex-wrap gap-2">
@@ -100,23 +105,34 @@ function Explore() {
           </div>
           <div className="mt-6 flex items-center justify-between border-b border-border pb-3">
             <span className="label-mono text-muted-foreground">Browse by state</span>
-            <span className="text-xs font-medium text-moss">
-              Tamil Nadu <span className="ml-2 text-muted-foreground">Open Charge Map + OpenStreetMap</span>
-            </span>
+            <select
+              aria-label="State"
+              className="h-8 rounded-sm border border-border bg-card px-2 text-xs"
+              value={state}
+              onChange={(e) => {
+                setState(e.target.value);
+                setCity("");
+              }}
+            >
+              {STATE_COUNTS.map(([name, count]) => (
+                <option key={name} value={name}>
+                  {name} ({count})
+                </option>
+              ))}
+            </select>
           </div>
           <div className="mt-1 grid grid-cols-2 gap-x-5 md:grid-cols-3">
-            {cities.map((c) => {
-              const count = ALL_DIRECTORY_STATIONS.filter((s) => s.town.toLowerCase() === c.toLowerCase() || s.town.toLowerCase().includes(c.toLowerCase())).length;
+            {cities.map(({ name, count }) => {
               return (
                 <Link
-                  key={c}
+                  key={name}
                   to="/stations"
-                  search={{ q: c, connector, power, state: "Tamil Nadu" }}
+                  search={{ q: "", city: name, connector, power, state: query ? "" : state }}
                   className="flex min-w-0 items-center justify-between gap-2 border-b border-border py-3 text-sm hover:text-moss"
                 >
-                  <span>{c}</span>
+                  <span>{name}</span>
                   <span className="flex items-center gap-2 text-xs text-muted-foreground">
-                    {count || "—"}
+                    {count}
                     <ArrowUpRight className="size-3.5" />
                   </span>
                 </Link>
@@ -125,11 +141,12 @@ function Explore() {
           </div>
           {!cities.length && (
             <p className="py-5 text-sm text-muted-foreground">
-              No matching city. Try Chennai or Madurai.
+              {query ? "No matching city. Try Chennai or Bengaluru." : "Stations here list no city yet."}
             </p>
           )}
           <p className="mt-3 text-xs text-muted-foreground">
-            Counts are Open Charge Map and OpenStreetMap listings, not total station coverage.
+            Counts are Open Charge Map and OpenStreetMap listings within {CITY_RADIUS_KM} km of each city, not
+            total station coverage.
           </p>
         </div>
         <div className="overflow-hidden rounded-md border border-border bg-card">
@@ -169,7 +186,7 @@ function Explore() {
             </p>
           </div>
           <Button asChild variant="ghost" size="sm">
-            <Link to="/stations" search={{ q: "", connector, power, state: "Tamil Nadu" }}>
+            <Link to="/stations" search={{ q: "", connector, power, state: "" }}>
               All stations <ArrowRight />
             </Link>
           </Button>

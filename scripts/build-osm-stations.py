@@ -1,18 +1,19 @@
 """Build src/lib/osm-stations.json from two Overpass API responses.
 
-Usage: python3 scripts/build-osm-stations.py <chargers.json> <places.json>
+Usage: python3 scripts/build-osm-stations.py <chargers.json> <places.json> <datameet maps>/States/Admin2.shp
+Run it after build-ocm-stations.py, because it leaves out stations already listed there.
 
-chargers.json:
-  [out:json]; area["ISO3166-2"="IN-TN"]["boundary"="administrative"]->.a;
-  nwr["amenity"="charging_station"](area.a); out center tags;
+chargers.json (a box around India; anything outside the state outlines is dropped):
+  [out:json][timeout:60]; nwr["amenity"="charging_station"](6.5,68,35.7,97.5); out center tags;
 places.json:
-  [out:json]; area["ISO3166-2"="IN-TN"]["boundary"="administrative"]->.a;
-  node["place"~"^(city|town)$"](area.a); out tags center;
+  [out:json][timeout:120]; node["place"~"^(city|town)$"](6.5,68,35.7,97.5); out tags;
 
 The output is an ODbL 1.0 database derived from OpenStreetMap, kept apart from ocm-stations.json.
 Nothing is invented: a missing name, operator, connector, power or price stays null or empty.
 """
-import collections, json, math, os, re, sys
+import collections, json, os, re, sys
+
+from india import States, distance_m, town_name
 
 LIB = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src", "lib")
 OUT = os.path.join(LIB, "osm-stations.json")
@@ -28,19 +29,13 @@ SOCKETS = {
 OPERATORS = [
     ("zeon", "Zeon Charging"), ("ather", "Ather Grid"), ("chargezone", "Chargezone (India)"),
     ("relux", "Relux Electric (India)"), ("jiobp", "JIO BP Pulse (India)"), ("tatapower", "Tata Power"),
-    ("statiq", "Statiq (IN)"), ("goec", "GO EC (IN)"), ("vida", "Vida"), ("eesl", "EESL"),
+    ("statiq", "Statiq (IN)"), ("goec", "GO EC (IN)"), ("vida", "Vida"), ("eesl", "EESL (IN)"),
+    ("chargemod", "ChargeMod (IN)"), ("shell", "Shell Recharge (IN)"), ("boltearth", "Bolt.Earth (IN)"),
     ("hyundai", "Hyundai"), ("procharge", "ProCharge"),
 ]
 SAME_OPERATOR_M = 250  # same network, pins placed on opposite sides of one site
 UNKNOWN_OPERATOR_M = 100  # one record names no operator
 SAME_SITE_M = 50  # two OSM records of the same network
-
-
-def distance_m(a, b):
-    r = math.pi / 180
-    h = (math.sin((b["lat"] - a["lat"]) * r / 2) ** 2
-         + math.cos(a["lat"] * r) * math.cos(b["lat"] * r) * math.sin((b["lng"] - a["lng"]) * r / 2) ** 2)
-    return 12742000 * math.asin(math.sqrt(h))
 
 
 def operator_name(raw):
@@ -53,7 +48,8 @@ def operator_name(raw):
 def duplicate_of(s, ocm, kept):
     """Different named networks at one site are separate stations, not duplicates."""
     for others, same_m in ((ocm, SAME_OPERATOR_M), (kept, SAME_SITE_M)):
-        for o in sorted(others, key=lambda o: distance_m(s, o)):
+        close = [o for o in others if abs(o["lat"] - s["lat"]) < 0.003 and abs(o["lng"] - s["lng"]) < 0.003]
+        for o in sorted(close, key=lambda o: distance_m(s, o)):
             a, b = s["operator"], operator_name(o["operator"])
             limit = same_m if a and a == b else 0 if a and b else UNKNOWN_OPERATOR_M
             if distance_m(s, o) <= limit:
@@ -80,11 +76,14 @@ def connectors(tags):
     return rows
 
 
-def record(x, places):
+def record(x, places, states):
     t = x["tags"]
     pos = x.get("center", x)
     s = {"lat": pos["lat"], "lng": pos["lon"]}
-    near = min(places, key=lambda p: distance_m(s, p))
+    state = states.at(**s)
+    if not state:
+        return None
+    near = min(places, key=lambda p: (p["lat"] - s["lat"]) ** 2 + (p["lng"] - s["lng"]) ** 2)
     price = re.search(r"(?:INR|₹|Rs\.?)\s*(\d+(?:\.\d+)?)\s*/\s*kwh|(\d+(?:\.\d+)?)\s*(?:INR|₹|Rs\.?)\s*/\s*kwh", t.get("charge", ""), re.I)
     city = t.get("addr:city")
     street = " ".join(p for p in [t.get("addr:housenumber"), t.get("addr:street")] if p)
@@ -94,7 +93,8 @@ def record(x, places):
         "id": f"osm-{x['type']}-{x['id']}",
         "name": t.get("name"),
         "operator": operator_name(t.get("brand") or t.get("operator") or t.get("network")),
-        "town": city.title() if city else f"Near {near['name']}",
+        "town": town_name(city) if city else f"Near {near['name']}",
+        "state": state,
         "address": t.get("addr:full") or t.get("address") or ", ".join(parts) or None,
         **s,
         "connectors": connectors(t),
@@ -112,14 +112,17 @@ def record(x, places):
     }
 
 
-def main(chargers_path, places_path):
+def main(chargers_path, places_path, states_path):
+    states = States(states_path)
     ocm = json.load(open(os.path.join(LIB, "ocm-stations.json"), encoding="utf-8"))
     chargers = json.load(open(chargers_path, encoding="utf-8"))["elements"]
-    places = [{"lat": p["lat"], "lng": p["lon"], "name": (p["tags"].get("name:en") or p["tags"]["name"]).replace("Udhagamandalam", "Ooty")}
+    places = [{"lat": p["lat"], "lng": p["lon"], "name": town_name(p["tags"].get("name:en") or p["tags"]["name"])}
               for p in json.load(open(places_path, encoding="utf-8"))["elements"] if p["tags"].get("name")]
     kept, skipped = [], collections.Counter()
     # Records that name an operator go first, so an anonymous pin is the one dropped.
-    todo = sorted(((record(x, places), x["tags"]) for x in chargers), key=lambda r: (r[0]["operator"] is None, r[0]["id"]))
+    records = [(record(x, places, states), x["tags"]) for x in chargers]
+    skipped["outside India"] = sum(s is None for s, _ in records)
+    todo = sorted((r for r in records if r[0]), key=lambda r: (r[0]["operator"] is None, r[0]["id"]))
     for s, t in todo:
         dup = duplicate_of(s, ocm, kept)
         if t.get("access") in ("private", "no"):
@@ -157,4 +160,4 @@ def self_check():
 
 if __name__ == "__main__":
     self_check()
-    main(sys.argv[1], sys.argv[2])
+    main(*sys.argv[1:4])

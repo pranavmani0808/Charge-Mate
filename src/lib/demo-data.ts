@@ -9,6 +9,7 @@ export interface Station {
   name: string;
   brand: string;
   town: string;
+  state: string; // "" when the source does not say
   address?: string;
   km: number; // km from Chennai along corridor
   x: number; // map coords (0-1000 x 0-640)
@@ -300,7 +301,7 @@ export const STATIONS: Station[] = [];
 export const maxKw = (s: Station) => Math.max(0, ...s.connectors.map((c) => c.kw ?? 0));
 export const powerLabel = (s: Station) => (maxKw(s) ? `${maxKw(s)} kW` : "Power unknown");
 export const connectorLabel = (s: Station) =>
-  s.connectors.map((c) => c.type).join(" / ") || "Connector unknown";
+  Array.from(new Set(s.connectors.map((c) => c.type))).join(" / ") || "Connector unknown";
 
 export const isDemoCorridor = (from: string, to: string) => {
   const f = from.trim().toLowerCase();
@@ -310,10 +311,10 @@ export const isDemoCorridor = (from: string, to: string) => {
   return okMadurai(f, t) || okMadurai(t, f) || okCbe(f, t) || okCbe(t, f);
 };
 
-// Real charge points from Open Charge Map (see scripts/build-ocm-stations.py).
+// Real charge points across India from Open Charge Map (see scripts/build-ocm-stations.py).
 // Availability is not in this dataset, so sampleAvailable/sampleTotal stay 0.
 interface OcmStation {
-  id: string; name: string; operator: string; town: string; address: string;
+  id: string; name: string; operator: string; town: string; state: string; address: string;
   lat: number; lng: number; maxKw: number; connectors: ConnectorStatus[];
   pricePerKwh: number | null; source: { licence: string; dataProvider: string | null; name: string; poi: number };
   lastVerified: string | null;
@@ -324,6 +325,7 @@ const OCM_STATIONS: Station[] = (ocmRawStations as OcmStation[]).map((o) => ({
   name: o.name,
   brand: o.operator,
   town: o.town,
+  state: o.state,
   address: o.address,
   km: 0,
   x: 500,
@@ -343,7 +345,7 @@ const OCM_STATIONS: Station[] = (ocmRawStations as OcmStation[]).map((o) => ({
 // Charge points from OpenStreetMap, ODbL 1.0 (see scripts/build-osm-stations.py).
 // Many records list no name, connector or power; those stay visibly unknown.
 interface OsmStation {
-  id: string; name: string | null; operator: string | null; town: string; address: string | null;
+  id: string; name: string | null; operator: string | null; town: string; state: string; address: string | null;
   lat: number; lng: number; connectors: ConnectorStatus[]; pricePerKwh: number | null; free: boolean;
   hours: string | null; access: string | null; source: { url: string };
 }
@@ -353,7 +355,8 @@ const OSM_STATIONS: Station[] = (osmRawStations as OsmStation[]).map((o) => ({
   name: o.name ?? "Unnamed charging station",
   brand: o.operator ?? "Operator not listed",
   town: o.town,
-  address: o.address ?? `${o.town}, Tamil Nadu`,
+  state: o.state,
+  address: o.address ?? `${o.town}, ${o.state}`,
   km: 0,
   x: 500,
   y: 300,

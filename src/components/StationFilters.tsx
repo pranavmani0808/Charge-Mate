@@ -1,6 +1,6 @@
 import { Search, SlidersHorizontal } from "lucide-react";
-import { BRANDS, CONNECTORS, POWER_TIERS } from "@/lib/demo-data";
-import { emptyFilters, CITIES, type StationFilters as Filters } from "@/lib/discovery";
+import { CONNECTORS, POWER_TIERS } from "@/lib/demo-data";
+import { emptyFilters, citiesIn, OPERATORS, STATE_COUNTS, type StationFilters as Filters } from "@/lib/discovery";
 import { useOcpiDirectory } from "@/lib/StationStatusProvider";
 import { Button } from "@/components/ui/button";
 
@@ -21,10 +21,10 @@ export function StationFilters({
 }) {
   const { providers } = useOcpiDirectory();
   const dynamicBrands = Array.from(
-    new Set([...BRANDS, ...providers.map((p) => p.providerName)]),
+    new Set([...OPERATORS, ...providers.map((p) => p.providerName)]),
   );
 
-  const set = (key: keyof Filters, val: string | boolean) => onChange({ ...value, [key]: val });
+  const set = (key: keyof Filters, val: string | boolean) => onChange({ ...value, [key]: val, ...(key === "state" ? { city: "" } : {}) });
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between">
@@ -52,7 +52,17 @@ export function StationFilters({
         {[
           { key: "brand", label: "Operator", options: dynamicBrands },
           ...(!compact
-            ? [{ key: "city", label: "City / Area", options: CITIES }]
+            ? [
+                { key: "state", label: "State", options: STATE_COUNTS.map(([name]) => name) },
+                {
+                  key: "city",
+                  label: "City / Area",
+                  // keep a city chosen by link selectable even when it is not a main city
+                  options: Array.from(
+                    new Set([...(value.city ? [value.city] : []), ...citiesIn(value.state).map((c) => c.name)]),
+                  ),
+                },
+              ]
             : []),
           { key: "connector", label: "Connector", options: CONNECTORS },
           { key: "power", label: "Charger power", options: POWER_TIERS.map((t) => t.id) },

@@ -21,10 +21,11 @@ export const Route = createFileRoute("/stations")({
   head: () =>
     pageMeta(
       "Station directory",
-      "Browse sample EV charging stations in Tamil Nadu by city, operator, connector and charger power.",
+      "Browse sample EV charging stations across India by state, city, operator, connector and charger power.",
     ),
   component: Directory,
 });
+const PAGE_SIZE = 60; // cards drawn at once; the list has well over a thousand
 function Directory() {
   const search = Route.useSearch();
   const { position, error: geoError, enabled, request: requestLocation, setSimulatedCity } = useGeolocation();
@@ -40,6 +41,7 @@ function Directory() {
   const [sort, setSort] = useState(search.nearby ? "nearest" : "city");
   const [list, setList] = useState(false);
   const [show, setShow] = useState(false);
+  const [limit, setLimit] = useState(PAGE_SIZE);
 
   // If nearby query param is set, trigger location request on mount
   useState(() => {
@@ -118,14 +120,14 @@ function Directory() {
       <div className="flex flex-wrap items-end justify-between gap-4 border-b border-border pb-7">
         <div>
           <p className="label-mono mb-2 text-moss">The charging directory</p>
-          <h1 className="text-3xl font-semibold">Stations in Tamil Nadu</h1>
+          <h1 className="text-3xl font-semibold">Stations in {filters.state || "India"}</h1>
           <p className="mt-2 text-sm text-muted-foreground">
             Compare networks, connectors and charging power in one place.
           </p>
         </div>
         <div className="text-right">
           <span className="text-xs text-muted-foreground">
-            {combinedCatalog.length} stations across Tamil Nadu · 3,800+ total in TN (MHI / BEE)
+            {combinedCatalog.length.toLocaleString("en-IN")} stations across India
           </span>
           {backendOnline && (
             <p className="mt-1 text-[11px] font-medium text-moss">
@@ -164,7 +166,7 @@ function Directory() {
             <div className="flex flex-wrap items-center gap-2">
               <p className="text-sm">
                 <span className="font-semibold">{results.length}</span>{" "}
-                <span className="text-muted-foreground">sample stations</span>
+                <span className="text-muted-foreground">stations</span>
               </p>
               <Button
                 variant={sort === "nearest" && userCoords ? "lime" : "outline"}
@@ -226,15 +228,24 @@ function Directory() {
           )}
           {results.length ? (
             <div className={`grid gap-4 ${list ? "grid-cols-1" : "md:grid-cols-2"}`}>
-              {results.map(({ station, distanceKm }) => (
+              {results.slice(0, limit).map(({ station, distanceKm }) => (
                 <StationCard station={station} distanceKm={distanceKm} key={station.id} />
               ))}
+              {results.length > limit && (
+                <Button
+                  variant="outline"
+                  className="col-span-full"
+                  onClick={() => setLimit(limit + PAGE_SIZE)}
+                >
+                  Show more ({results.length - limit} left)
+                </Button>
+              )}
             </div>
           ) : (
             <div className="border-y border-border py-16 text-center">
-              <h2 className="text-lg font-semibold">No sample stations found</h2>
+              <h2 className="text-lg font-semibold">No stations found</h2>
               <p className="mt-2 text-sm text-muted-foreground">
-                This preview has entries on the Chennai–Madurai corridor only.
+                No listed station matches these filters. Try a nearby city or fewer filters.
               </p>
               <Button
                 variant="outline"

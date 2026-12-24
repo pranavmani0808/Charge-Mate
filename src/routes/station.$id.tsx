@@ -122,7 +122,7 @@ function StationDetail() {
     <main className="mx-auto w-full max-w-7xl px-5 py-7 md:px-8">
       <Link
         to="/stations"
-        search={{ q: "", connector: "", power: "", state: "Tamil Nadu" }}
+        search={{ q: "", connector: "", power: "", state: s.state }}
         className="inline-flex items-center gap-2 text-xs text-muted-foreground hover:text-moss"
       >
         <ArrowLeft className="size-3.5" />
@@ -134,7 +134,7 @@ function StationDetail() {
           <h1 className="mt-2 text-3xl font-semibold">{s.name}</h1>
           <p className="mt-3 flex items-center gap-2 text-sm text-muted-foreground">
             <MapPin className="size-4 shrink-0 text-moss" />
-            {s.address ? s.address : `${s.town}, Tamil Nadu`}
+            {s.address ? s.address : [s.town, s.state].filter(Boolean).join(", ")}
           </p>
           {s.lat && s.lng && (
             <p className="mt-1 font-mono text-xs text-muted-foreground">
@@ -165,7 +165,7 @@ function StationDetail() {
               [Zap, "Max power", powerLabel(s)],
               [Shield, "Access", s.access ?? "Public listing"],
               [Clock, "Hours", s.hours],
-              [MapPin, "State", "Tamil Nadu"],
+              [MapPin, "State", s.state || "Not listed"],
             ].map(([Icon, label, val]) => {
               const I = Icon as typeof Zap;
               return (
@@ -448,7 +448,7 @@ function StationDetail() {
           <div className="border-b border-border py-5">
             <h2 className="font-semibold">Getting there</h2>
             <p className="mt-2 text-sm text-muted-foreground">
-              {s.town} · Tamil Nadu EV Network
+              {[s.town, s.state].filter(Boolean).join(" · ")}
             </p>
             <Button
               className="mt-5 w-full"
@@ -463,7 +463,7 @@ function StationDetail() {
               <div role="status" className="mt-4 border-l-2 border-moss bg-accent p-4 text-sm">
                 <p className="font-semibold">Directions & Location</p>
                 <p className="mt-2 text-xs leading-relaxed">
-                  {s.address ? s.address : `Located in ${s.town}, Tamil Nadu.`}
+                  {s.address ? s.address : `Located in ${[s.town, s.state].filter(Boolean).join(", ")}.`}
                   {s.lat && s.lng && (
                     <span className="block mt-1 font-mono text-[11px] text-muted-foreground">
                       Coordinates: {s.lat.toFixed(5)}, {s.lng.toFixed(5)}

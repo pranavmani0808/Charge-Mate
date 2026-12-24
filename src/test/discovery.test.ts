@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { ALL_DIRECTORY_STATIONS, connectorLabel, isDemoCorridor, maxKw, powerLabel } from "@/lib/demo-data";
-import { demoStops, emptyFilters, matchesStation } from "@/lib/discovery";
+import { citiesIn, demoStops, emptyFilters, matchesStation, STATE_COUNTS } from "@/lib/discovery";
 import { stationsAlongRoute } from "@/lib/route-stations";
 import { HIGHWAY_LAT_LONS } from "@/components/OpenStreetMap";
 
@@ -8,10 +8,12 @@ describe("Real station directory", () => {
   it("only lists stations with real coordinates, and a power rating on every Open Charge Map one", () => {
     expect(ALL_DIRECTORY_STATIONS.length).toBeGreaterThan(100);
     for (const s of ALL_DIRECTORY_STATIONS) {
-      expect(s.lat).toBeGreaterThanOrEqual(8);
-      expect(s.lat).toBeLessThanOrEqual(13.6);
-      expect(s.lng).toBeGreaterThanOrEqual(76.2);
-      expect(s.lng).toBeLessThanOrEqual(80.4);
+      expect(s.lat).toBeGreaterThanOrEqual(6.5);
+      expect(s.lat).toBeLessThanOrEqual(35.7);
+      expect(s.lng).toBeGreaterThanOrEqual(68);
+      expect(s.lng).toBeLessThanOrEqual(97.5);
+      expect(s.state).not.toBe("");
+      expect(s.town).not.toBe("");
       if (!s.osmUrl) expect(maxKw(s)).toBeGreaterThan(0);
     }
   });
@@ -41,8 +43,25 @@ describe("Real station directory", () => {
     expect(fast.every((s) => maxKw(s) >= 120 && maxKw(s) <= 179)).toBe(true);
   });
 
-  it("does not show stations for another state", () => {
-    expect(ALL_DIRECTORY_STATIONS.filter((s) => matchesStation(s, { ...emptyFilters, state: "Kerala" }))).toHaveLength(0);
+  it("covers many states and filters by state", () => {
+    expect(STATE_COUNTS.length).toBeGreaterThan(15);
+    const kerala = ALL_DIRECTORY_STATIONS.filter((s) => matchesStation(s, { ...emptyFilters, state: "Kerala" }));
+    expect(kerala.length).toBeGreaterThan(100);
+    expect(kerala.every((s) => s.state === "Kerala")).toBe(true);
+    expect(new Set(ALL_DIRECTORY_STATIONS.map((s) => s.id)).size).toBe(ALL_DIRECTORY_STATIONS.length);
+  });
+
+  it("shows the same number on a city link as on the page it opens, suburbs included", () => {
+    for (const state of ["Tamil Nadu", "Karnataka"]) {
+      for (const { name, count } of citiesIn(state).slice(0, 5)) {
+        expect(ALL_DIRECTORY_STATIONS.filter((s) => matchesStation(s, { ...emptyFilters, state, city: name }))).toHaveLength(count);
+      }
+    }
+    const names = citiesIn("Tamil Nadu").map((c) => c.name);
+    expect(names).toContain("Chennai");
+    expect(names).toContain("Coimbatore");
+    const chennai = ALL_DIRECTORY_STATIONS.filter((s) => matchesStation(s, { ...emptyFilters, city: "Chennai" }));
+    expect(chennai.some((s) => !s.town.includes("Chennai"))).toBe(true);
   });
 
   it("places real stations along the highway with km and off-route distance", () => {

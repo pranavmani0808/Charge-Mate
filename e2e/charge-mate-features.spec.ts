@@ -114,7 +114,7 @@ test.describe('ChargeMate Core 9 Features Test Suite', () => {
   // Feature 8: Station Directory with Filters (Power, Operator, City) & Geolocation Sort
   test('8. Station Directory filtering, search, and Nearest to me sort', async ({ page }) => {
     await page.goto('/stations');
-    await expect(page.getByRole('heading', { name: 'Stations in Tamil Nadu' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Stations in India' })).toBeVisible();
 
     // Verify sort dropdown has Nearest to me
     const sortSelect = page.getByLabel('Sort stations');
@@ -123,8 +123,12 @@ test.describe('ChargeMate Core 9 Features Test Suite', () => {
     
     // Search input
     const searchInput = page.getByLabel('Find a station');
-    await searchInput.fill('Coimbatore');
-    await expect(page.getByText(/Peelamedu|Brookefields/i).first()).toBeVisible();
+    // Typing before React hydration completes is lost, so retry until the list is filtered
+    await expect(async () => {
+      await searchInput.fill('');
+      await searchInput.fill('Coimbatore');
+      await expect(page.getByText(/Peelamedu|Brookefields/i).first()).toBeVisible({ timeout: 500 });
+    }).toPass({ timeout: 5000 });
 
     // Geolocation trigger button
     const nearBtn = page.getByRole('button', { name: /Sort by nearest|Near my location/i });

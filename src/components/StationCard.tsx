@@ -108,7 +108,7 @@ export function StationCard({
 
       <p className="mt-2 flex items-center gap-1.5 text-xs text-muted-foreground">
         <MapPin className="size-3.5 shrink-0" />
-        <span className="truncate">{s.address ? s.address : `${s.town}, Tamil Nadu · Public`}</span>
+        <span className="truncate">{s.address ? s.address : [s.town, s.state].filter(Boolean).join(", ")}</span>
       </p>
 
       <div className="my-4 flex flex-wrap items-center gap-x-4 gap-y-2 border-y border-border py-3 text-sm">
