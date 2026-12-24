@@ -13,6 +13,7 @@ export type StationFilters = {
   connector: string;
   power: string;
   maxPrice?: string;
+  amenity?: string;
   available: boolean;
   open: boolean;
 };
@@ -24,6 +25,7 @@ export const emptyFilters: StationFilters = {
   connector: "",
   power: "",
   maxPrice: "",
+  amenity: "",
   available: false,
   open: false,
 };
@@ -146,6 +148,7 @@ export const matchesStation = (s: Station, f: StationFilters) => {
     (!f.connector || s.connectors.some((c) => c.type === f.connector)) &&
     (!tier || (maxKw(s) >= tier.min && maxKw(s) <= tier.max)) &&
     (!maxAllowedPrice || (stationPrice !== null && stationPrice <= maxAllowedPrice)) &&
+    (!f.amenity || s.amenities.some((a) => a.category === f.amenity)) &&
     (!f.available || s.sampleAvailable > 0) &&
     (!f.open || s.openNow)
   );

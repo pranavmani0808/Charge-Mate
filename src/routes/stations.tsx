@@ -21,7 +21,7 @@ export const Route = createFileRoute("/stations")({
   head: () =>
     pageMeta(
       "Station directory",
-      "Browse sample EV charging stations across India by state, city, operator, connector and charger power.",
+      "Browse EV charging stations in Tamil Nadu with a verified location, by city, operator, connector and charger power.",
     ),
   component: Directory,
 });
@@ -115,14 +115,14 @@ function Directory() {
       <div className="flex flex-wrap items-end justify-between gap-4 border-b border-border pb-7">
         <div>
           <p className="label-mono mb-2 text-moss">The charging directory</p>
-          <h1 className="text-3xl font-semibold">Stations in {filters.state || "India"}</h1>
+          <h1 className="text-3xl font-semibold">Stations in {filters.state || "Tamil Nadu"}</h1>
           <p className="mt-2 text-sm text-muted-foreground">
             Compare networks, connectors and charging power in one place.
           </p>
         </div>
         <div className="text-right">
           <span className="text-xs text-muted-foreground">
-            {combinedCatalog.length.toLocaleString("en-IN")} stations across India
+            {combinedCatalog.length.toLocaleString("en-IN")} stations with a verified location
           </span>
           {backendOnline && providers.length > 0 && (
             <p className="mt-1 text-[11px] font-medium text-moss">

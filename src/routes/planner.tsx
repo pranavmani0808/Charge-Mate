@@ -23,6 +23,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { RouteMap, fitsSchematic } from "@/components/RouteMap";
 import { OpenStreetMap } from "@/components/OpenStreetMap";
+import { ChargeBefore } from "@/components/ChargeBefore";
 import { StationCard } from "@/components/StationCard";
 import { StationFilters } from "@/components/StationFilters";
 import { EV_PROFILES, maxKw, powerLabel } from "@/lib/demo-data";
@@ -38,7 +39,7 @@ import {
 import { useOcpiDirectory } from "@/lib/StationStatusProvider";
 import { useCheckinSummaries } from "@/lib/rider-checkins";
 import { cumulativeKm, projectOnLine, stationsAlongRoute } from "@/lib/route-stations";
-import { formatDuration, planStops, type TripVehicle } from "@/lib/trip-planner";
+import { formatDuration, planStops, stationsInReach, type TripVehicle } from "@/lib/trip-planner";
 
 export const Route = createFileRoute("/planner")({
   validateSearch: (s: Record<string, unknown>) => ({
@@ -48,7 +49,7 @@ export const Route = createFileRoute("/planner")({
   head: () =>
     pageMeta(
       "Trip planner",
-      "Plan an EV trip on real roads anywhere in India, with charging stops chosen from your car's range and battery.",
+      "Plan an EV trip on real roads in Tamil Nadu, with verified charging stops chosen from your car's range and battery.",
     ),
   component: Planner,
 });
@@ -208,20 +209,33 @@ function Trip({ initialFrom, initialTo }: { initialFrom: string; initialTo: stri
     [matching, riderReports],
   );
 
-  const plan = useMemo(() => {
-    if (!route) return null;
-    // A net climb costs energy, so the same battery covers less road
+  // A net climb costs energy, so the same battery covers less road
+  const fullRangeKm = useMemo(() => {
+    if (!route) return vehicle.rangeKm;
     const flatKwh = (route.distanceKm / vehicle.rangeKm) * vehicle.batteryKwh;
     const climbKwh = Math.max(0, climb?.energyKwh ?? 0);
+    return (vehicle.rangeKm * flatKwh) / (flatKwh + climbKwh);
+  }, [route, vehicle, climb]);
+
+  const plan = useMemo(() => {
+    if (!route) return null;
     return planStops({
       distanceKm: route.distanceKm,
-      vehicle: { ...vehicle, rangeKm: (vehicle.rangeKm * flatKwh) / (flatKwh + climbKwh) },
+      vehicle: { ...vehicle, rangeKm: fullRangeKm },
       startPct: applied.battery,
       reservePct: applied.reserve,
       targetPct: Math.max(settings.targetChargeAtStopsPercent, applied.reserve + 20),
       stations: avoided.length ? matching.filter((s) => !avoided.includes(s)) : matching,
     });
-  }, [route, vehicle, climb, applied, settings.targetChargeAtStopsPercent, matching, avoided]);
+  }, [
+    route,
+    vehicle,
+    fullRangeKm,
+    applied,
+    settings.targetChargeAtStopsPercent,
+    matching,
+    avoided,
+  ]);
 
   const stops = useMemo(() => (plan?.ok ? plan.stops : []), [plan]);
   const stopStations = useMemo(() => stops.map((s) => s.station), [stops]);
@@ -229,15 +243,60 @@ function Trip({ initialFrom, initialTo }: { initialFrom: string; initialTo: stri
   const schematicFits = useMemo(() => Boolean(route && fitsSchematic(route.line)), [route]);
   const detail = stations.find((s) => s.id === selected);
 
-  // Next stop ahead of the car, measured along the road
-  const nextStop = useMemo(() => {
+  // How far along the road the car is
+  const progress = useMemo(() => {
     if (!isNavigating || !vehiclePosition || !route) return null;
     const cum = cumulativeKm(route.line);
     const at = projectOnLine(route.line, cum, vehiclePosition.lat, vehiclePosition.lng);
-    if (!at) return null;
-    const doneKm = at.km * (route.distanceKm / cum.at(-1)!);
+    return at && { doneKm: at.km * (route.distanceKm / cum.at(-1)!), offKm: at.offKm };
+  }, [isNavigating, vehiclePosition, route]);
+
+  // Chargers in reach when the range left does not cover the rest of the trip
+  const chargeBefore = useMemo(() => {
+    if (!route || !places?.origin) return null;
+    const fromKm = progress?.doneKm ?? 0;
+    const leftKm = Math.max(0, (fullRangeKm * applied.battery) / 100 - fromKm);
+    const reserveKm = (fullRangeKm * applied.reserve) / 100;
+    const toGoKm = route.distanceKm - fromKm;
+    if (leftKm - reserveKm >= toGoKm) return null;
+    const skip = new Set(avoided.map((s) => s.id));
+    return {
+      leftKm,
+      toGoKm,
+      reachable: stationsInReach({
+        along: matching.filter((s) => !skip.has(s.id)),
+        around: catalog.filter((s) => matchesStation(s, filters) && !riderReports.get(s.id)?.avoid),
+        here: progress && vehiclePosition ? vehiclePosition : places.origin,
+        fromKm,
+        leftKm,
+        reserveKm,
+        vehicle,
+      }),
+    };
+  }, [
+    route,
+    places,
+    progress,
+    fullRangeKm,
+    applied,
+    matching,
+    avoided,
+    catalog,
+    filters,
+    riderReports,
+    vehiclePosition,
+    vehicle,
+  ]);
+  const outsideTamilNadu = [places?.origin, places?.dest].some(
+    (p) => p?.state && p.state !== "Tamil Nadu",
+  );
+
+  // Next stop ahead of the car, measured along the road
+  const nextStop = useMemo(() => {
+    if (!progress || !route) return null;
+    const { doneKm, offKm } = progress;
     const next = stops.find((s) => s.station.km > doneKm);
-    const toKm = (next?.station.km ?? route.distanceKm) - doneKm + at.offKm;
+    const toKm = (next?.station.km ?? route.distanceKm) - doneKm + offKm;
     return {
       name: next?.station.name ?? trip.to,
       town: next?.station.town ?? "Destination",
@@ -245,7 +304,7 @@ function Trip({ initialFrom, initialTo }: { initialFrom: string; initialTo: stri
       eta: formatDuration((toKm / route.distanceKm) * route.driveHours * 60),
       arrivePct: next ? next.arrivePct : plan?.ok ? plan.arrivePct : null,
     };
-  }, [isNavigating, vehiclePosition, route, stops, plan, trip.to]);
+  }, [progress, route, stops, plan, trip.to]);
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -362,11 +421,11 @@ function Trip({ initialFrom, initialTo }: { initialFrom: string; initialTo: stri
                 </select>
               </label>
               <label className="block text-xs font-medium">
-                Driving range (km)
+                Range on a full battery (km)
                 <input
                   aria-label="Driving range"
                   type="number"
-                  min="100"
+                  min="30"
                   max="700"
                   required
                   className="field-input mt-1.5"
@@ -379,13 +438,33 @@ function Trip({ initialFrom, initialTo }: { initialFrom: string; initialTo: stri
                   ? `Real-world highway estimate for ${activeProfile.name}. Adjust if AC / cargo load is high.`
                   : "Range is your own estimate, not a manufacturer specification."}
               </p>
+              <label className="block text-xs font-medium">
+                Range left now (km)
+                <input
+                  aria-label="Range left now"
+                  type="number"
+                  min="5"
+                  max="700"
+                  required
+                  className="field-input mt-1.5"
+                  value={Math.round((range * battery) / 100) || ""}
+                  onChange={(e) => {
+                    const left = Number(e.target.value);
+                    if (left > range) setRange(left);
+                    setBattery(left > range ? 100 : (left / (range || 1)) * 100);
+                  }}
+                />
+                <span className="mt-1.5 block text-[11px] font-normal text-muted-foreground">
+                  Copy the number your dashboard shows, or move the battery slider.
+                </span>
+              </label>
               <label className="block">
                 <span className="flex items-center justify-between text-xs font-medium">
                   <span className="flex items-center gap-2">
                     <Battery className="size-4 text-muted-foreground" />
                     Current battery
                   </span>
-                  <span className="font-mono text-sm">{battery}%</span>
+                  <span className="font-mono text-sm">{Math.round(battery)}%</span>
                 </span>
                 <input
                   aria-label="Current battery"
@@ -647,6 +726,15 @@ function Trip({ initialFrom, initialTo }: { initialFrom: string; initialTo: stri
 
       {route && plan && !problem && (
         <>
+          {chargeBefore && (
+            <ChargeBefore {...chargeBefore} destination={trip.to} onMap={showOnMap} />
+          )}
+          {outsideTamilNadu && (
+            <p className="my-4 text-sm text-muted-foreground">
+              ChargeMate only shows verified stations in Tamil Nadu for now, so the rest of this
+              trip has none listed.
+            </p>
+          )}
           <section className="grid gap-5 border-b border-border py-6 sm:grid-cols-2 lg:grid-cols-5">
             {[
               [
@@ -667,7 +755,7 @@ function Trip({ initialFrom, initialTo }: { initialFrom: string; initialTo: stri
               [
                 "Battery on arrival",
                 plan.ok ? `${Math.round(plan.arrivePct)}%` : "—",
-                `Starting at ${applied.battery}%, about ${Math.round((applied.range * applied.battery) / 100)} km`,
+                `Starting at ${Math.round(applied.battery)}%, about ${Math.round((applied.range * applied.battery) / 100)} km`,
               ],
               [
                 "Est. charging cost",
@@ -733,7 +821,7 @@ function Trip({ initialFrom, initialTo }: { initialFrom: string; initialTo: stri
                   <MapPin className="ml-1.5 size-4 shrink-0 text-moss" />
                   <span className="font-medium">{trip.from}</span>
                   <span className="text-xs text-muted-foreground">
-                    Leave with {applied.battery}%
+                    Leave with {Math.round(applied.battery)}%
                   </span>
                 </li>
                 {stops.map((s, i) => (

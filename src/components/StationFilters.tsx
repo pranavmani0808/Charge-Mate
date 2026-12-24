@@ -1,5 +1,5 @@
 import { Search, SlidersHorizontal } from "lucide-react";
-import { CONNECTORS, POWER_TIERS } from "@/lib/demo-data";
+import { BREAK_AMENITIES, CONNECTORS, POWER_TIERS } from "@/lib/demo-data";
 import { emptyFilters, citiesIn, OPERATORS, STATE_COUNTS, type StationFilters as Filters } from "@/lib/discovery";
 import { useOcpiDirectory } from "@/lib/StationStatusProvider";
 import { Button } from "@/components/ui/button";
@@ -53,7 +53,9 @@ export function StationFilters({
           { key: "brand", label: "Operator", options: dynamicBrands },
           ...(!compact
             ? [
-                { key: "state", label: "State", options: STATE_COUNTS.map(([name]) => name) },
+                ...(STATE_COUNTS.length > 1
+                  ? [{ key: "state", label: "State", options: STATE_COUNTS.map(([name]) => name) }]
+                  : []),
                 {
                   key: "city",
                   label: "City / Area",
@@ -66,6 +68,7 @@ export function StationFilters({
             : []),
           { key: "connector", label: "Connector", options: CONNECTORS },
           { key: "power", label: "Charger power", options: POWER_TIERS.map((t) => t.id) },
+          { key: "amenity", label: "Food and rest", options: BREAK_AMENITIES.map((a) => a.category) },
           { key: "maxPrice", label: "Max price", options: PRICE_TIERS.map((t) => t.id) },
         ].map(({ key, label, options }) => (
           <label key={key} className="block text-xs font-medium">
@@ -81,6 +84,8 @@ export function StationFilters({
                   ? "All cities / areas"
                   : key === "maxPrice"
                     ? "Any price"
+                    : key === "amenity"
+                      ? "Any, or unknown"
                     : `All ${label.toLowerCase()}s`}
               </option>
               {options.map((o) => (
@@ -89,6 +94,8 @@ export function StationFilters({
                     ? POWER_TIERS.find((t) => t.id === o)?.label
                     : key === "maxPrice"
                       ? PRICE_TIERS.find((t) => t.id === o)?.label
+                      : key === "amenity"
+                        ? `${BREAK_AMENITIES.find((a) => a.category === o)?.label} within 200 m`
                       : o}
                 </option>
               ))}

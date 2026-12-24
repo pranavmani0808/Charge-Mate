@@ -2,7 +2,8 @@
 
 Usage: python3 scripts/fetch-tn-map.py <map folder>     (needs: pip install pyarrow shapely)
 Villages and roads come from the latest monthly Overture Maps release, OpenStreetMap rows only (ODbL).
-Overture leaves fuel stations out, so those come from the public Overpass server in half-degree squares.
+Businesses (fuel stations, showrooms, hotels, places to eat) come from Overture Places, which has no OpenStreetMap rows.
+OpenStreetMap's own fuel stations, chargers and public toilets come from the public Overpass server, in squares of a degree.
 That server is often busy: run the script again to fetch only the squares still missing.
 """
 import json, math, os, pickle, re, sys, time, urllib.parse, urllib.request
@@ -53,19 +54,45 @@ def overture(s3, release, kind, columns):
         return [x for part in pool.map(read, keys) for x in part]
 
 
+def shops(s3, release):
+    """Every business on Overture Places in the area, with only the fields the check needs."""
+    keys = re.findall(r"<Key>([^<]+)</Key>", listing(f"prefix=release/{release}/theme=places/type=place/"))
+
+    def read(key):
+        f = pq.ParquetFile(s3.open_input_file(f"{BUCKET}/{key}"))
+        meta, rows = f.metadata, []
+        column = {meta.schema.column(i).path: i for i in range(meta.num_columns)}
+        for i in range(meta.num_row_groups):
+            stat = lambda name: meta.row_group(i).column(column[f"bbox.{name}"]).statistics
+            if stat("xmin").min > EAST or stat("xmax").max < WEST or stat("ymin").min > NORTH or stat("ymax").max < SOUTH:
+                continue
+            for x in f.read_row_group(i, columns=["bbox", "names", "taxonomy", "basic_category", "confidence", "operating_status", "brand"]).to_pylist():
+                b = x["bbox"]
+                name = (x["names"] or {}).get("primary")
+                if name and x["confidence"] is not None and WEST <= b["xmin"] <= EAST and SOUTH <= b["ymin"] <= NORTH:
+                    rows.append({
+                        "lat": b["ymin"], "lng": b["xmin"], "name": name, "confidence": x["confidence"],
+                        "kind": (x["taxonomy"] or {}).get("primary") or x["basic_category"] or "",
+                        "brand": ((x["brand"] or {}).get("names") or {}).get("primary"),
+                        "operating_status": x["operating_status"],
+                    })
+        return rows
+
+    with ThreadPoolExecutor(8) as pool:
+        return [x for part in pool.map(read, keys) for x in part]
+
+
 def stations():
     lib = os.path.join(HERE, "..", "src", "lib")
     rows = [s for n in ("bee", "ocm", "osm") for s in json.load(open(os.path.join(lib, f"{n}-stations.json"), encoding="utf-8"))]
     return [s for s in rows if s.get("state", "Tamil Nadu") == "Tamil Nadu"]
 
 
-def fuel_square(folder, corner):
-    path = os.path.join(folder, f"fuel_{corner[0]}_{corner[1]}.json")
+def overpass(path, box, what):
     if os.path.exists(path):
         return True
-    box = f"{corner[0]},{corner[1]},{corner[0] + 0.5},{corner[1] + 0.5}"
-    query = f"[out:json][timeout:90][bbox:{box}];nwr[amenity=fuel];out center tags;"
-    for _ in range(200):
+    query = f"[out:json][timeout:90][bbox:{box}];nwr[{what}];out center tags;"
+    for _ in range(40):
         try:
             body = urllib.parse.urlencode({"data": query}).encode()
             request = urllib.request.Request(OVERPASS, body, {"User-Agent": "station-location-check/1.0"})
@@ -76,8 +103,8 @@ def fuel_square(folder, corner):
                 return True
         except (OSError, ValueError):
             pass
-        time.sleep(6)
-    print("  still missing:", corner)
+        time.sleep(8)
+    print("  still missing:", os.path.basename(path))
     return False
 
 
@@ -101,9 +128,17 @@ def main(folder):
     pickle.dump(roads, open(os.path.join(folder, "roads.pkl"), "wb"))
     print(f"Overture {release}: {len(places)} places, {len(roads)} roads near stations")
 
-    corners = sorted({(math.floor(s["lat"] * 2) / 2, math.floor(s["lng"] * 2) / 2) for s in here})
+    found = shops(s3, release)
+    pickle.dump(found, open(os.path.join(folder, "shops.pkl"), "wb"))
+    print(f"{len(found)} businesses")
+
+    points = 'amenity~"^(toilets|food_court|charging_station)$"'
+    overpass(os.path.join(folder, "osm_points.json"), f"{SOUTH},{WEST},{NORTH},{EAST}", points)
+    corners = sorted({(math.floor(s["lat"]), math.floor(s["lng"] - 0.1) + 0.1) for s in here})
+    square = lambda c: overpass(
+        os.path.join(folder, f"fuel_{c[0]}_{c[1]}.json"), f"{c[0]},{c[1]},{c[0] + 1},{c[1] + 1}", "amenity=fuel")
     with ThreadPoolExecutor(2) as pool:
-        done = sum(pool.map(lambda c: fuel_square(folder, c), corners))
+        done = sum(pool.map(square, corners))
     print(f"fuel stations: {done} of {len(corners)} squares")
 
 

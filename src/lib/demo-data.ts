@@ -3,7 +3,8 @@ import beeRawStations from "./bee-stations.json";
 import osmRawStations from "./osm-stations.json";
 import wrongPins from "./wrong-pins.json";
 import tnLocations from "./tn-locations.json";
-import { type Amenity, type ConnectorStatus } from "./types";
+import tnAmenities from "./tn-amenities.json";
+import { type Amenity, type AmenityCategory, type ConnectorStatus } from "./types";
 
 export type Connector = "CCS2" | "Type 2" | "CHAdeMO" | "Bharat DC-001";
 
@@ -45,7 +46,7 @@ export interface PinLocation {
 const TN_LOCATIONS = tnLocations as Record<string, PinLocation>;
 
 export const LOCATION_CHECKS: Record<PinLocation["check"], string> = {
-  map: "Location cross-checked",
+  map: "Exact location verified",
   address: "Location matches the listed address",
   area: "Only the wider area is checked",
   unchecked: "Location not checked",
@@ -269,16 +270,47 @@ const BEE_STATIONS: Station[] = BEE_RECORDS.map((o) => ({
   beeRecord: o.source.record,
 }));
 
+// Places mapped within 200 m of a verified station, from Overture Maps and OpenStreetMap
+// (see scripts/build-tn-locations.py). Nothing listed means unknown, not that there is none.
+interface MappedAmenity { kind: string; name: string; m: number }
+const AMENITY_CATEGORY: Record<string, AmenityCategory> = {
+  "food court": "food", food: "food", cafe: "cafe", restroom: "restroom",
+};
+function mappedAmenities(id: string): Amenity[] {
+  return ((tnAmenities as Record<string, MappedAmenity[]>)[id] ?? []).map((a) => ({
+    category: AMENITY_CATEGORY[a.kind] ?? "other",
+    name: `${a.kind === "food court" && !/food court/i.test(a.name) ? "Food court: " : ""}${a.name}, ${a.m} m`,
+  }));
+}
+
+/** What a rider wants to know while charging. */
+export const BREAK_AMENITIES = [
+  { category: "food", label: "Food" },
+  { category: "cafe", label: "Tea or coffee" },
+  { category: "restroom", label: "Restroom" },
+] as const;
+export const unknownAmenities = (s: Station) =>
+  BREAK_AMENITIES.filter((b) => !s.amenities.some((a) => a.category === b.category)).map((b) => b.label);
+
 // OpenStreetMap pins without any charger details, where the BEE record of the same site has them.
 const REPLACED = new Set(BEE_RECORDS.map((o) => o.replaces));
 
-export const ALL_DIRECTORY_STATIONS: Station[] = [
+/** Every station we hold, in all states, whatever its pin is worth. Not for showing to riders. */
+export const STORED_STATIONS: Station[] = [
   ...OCM_STATIONS,
   ...OSM_STATIONS.filter((s) => !REPLACED.has(s.id)),
   ...BEE_STATIONS,
 ]
   .filter((s) => !(s.id in wrongPins)) // the listed address and the pin are in different towns
-  .map((s) => (TN_LOCATIONS[s.id] ? { ...s, location: TN_LOCATIONS[s.id] } : s));
+  .map((s) => {
+    const location = TN_LOCATIONS[s.id];
+    return location ? { ...s, location, amenities: mappedAmenities(s.id) } : s;
+  });
+
+/** The stations riders see: in Tamil Nadu, with a second source that puts the same site at the pin. */
+export const ALL_DIRECTORY_STATIONS: Station[] = STORED_STATIONS.filter(
+  (s) => s.state === "Tamil Nadu" && s.location?.check === "map",
+);
 
 // Stable numbering for map labels
 export const STATION_NUMBER: Record<string, number> = Object.fromEntries(

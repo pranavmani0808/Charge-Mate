@@ -26,7 +26,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { RouteMap } from "@/components/RouteMap";
 import { OpenStreetMap } from "@/components/OpenStreetMap";
-import { ALL_DIRECTORY_STATIONS, LOCATION_CHECKS, powerLabel } from "@/lib/demo-data";
+import { ALL_DIRECTORY_STATIONS, LOCATION_CHECKS, powerLabel, unknownAmenities } from "@/lib/demo-data";
 import { type Amenity, type AmenityCategory } from "@/lib/types";
 import { pageMeta } from "@/lib/discovery";
 import { getCpoAppForBrand } from "@/lib/cpo-deeplinks";
@@ -286,6 +286,17 @@ function StationDetail() {
                     </div>
                   );
                 })}
+              {unknownAmenities(s).length > 0 && (
+                <p className="text-sm text-muted-foreground">
+                  Not known: {unknownAmenities(s).join(", ").toLowerCase()}.
+                </p>
+              )}
+              {s.location && s.amenities.length > 0 && (
+                <p className="text-xs text-muted-foreground">
+                  Places mapped within 200 m of the charger, from Overture Maps and OpenStreetMap. They may
+                  not belong to the station, and opening hours are not known.
+                </p>
+              )}
             </div>
           </section>
 
