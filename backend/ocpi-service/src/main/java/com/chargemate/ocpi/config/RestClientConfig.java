@@ -15,7 +15,8 @@ public class RestClientConfig {
     public RestClient ocpiRestClient(OcpiProperties properties) {
         HttpClient httpClient = HttpClient.newBuilder()
                 .connectTimeout(Duration.ofMillis(properties.connectTimeoutMs()))
-                .followRedirects(HttpClient.Redirect.NORMAL)
+                // A redirect could carry a partner token to a host we never checked
+                .followRedirects(HttpClient.Redirect.NEVER)
                 .build();
 
         JdkClientHttpRequestFactory requestFactory = new JdkClientHttpRequestFactory(httpClient);

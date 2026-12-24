@@ -184,7 +184,8 @@ class OcpiEndToEndIntegrationTest {
                 .contains("SIM-TARIFF-DC-60");
         assertThat(restClient.get().uri("/api/providers").retrieve().body(String.class))
                 .contains("Simulated TN Sandbox CPO");
-        assertThat(restClient.get().uri("/api/providers/" + provider.getId() + "/sync-status").retrieve().body(String.class))
+        assertThat(restClient.get().uri("/api/providers/" + provider.getId() + "/sync-status")
+                .header("X-Admin-Key", "test-admin-key").retrieve().body(String.class))
                 .contains("LOCATIONS_FULL");
     }
 
@@ -194,12 +195,13 @@ class OcpiEndToEndIntegrationTest {
         credentialService.registerCredentials(provider, MockCpoController.SIMULATED_TOKEN_A);
 
         // Request mock CPO directly with limit=1 to verify multi-page traversal over Link header
+        var testProperties = new com.chargemate.ocpi.config.OcpiProperties(
+                "IN", "CHM", baseUrl, "ChargeMate", "https://chargemate.local",
+                2000, 5000, 2, 50, false, 60000, null, null, null, true, 0);
         OcpiHttpClient client = new OcpiHttpClient(
                 RestClient.create(),
                 new tools.jackson.databind.ObjectMapper(),
-                new com.chargemate.ocpi.config.OcpiProperties(
-                        "IN", "CHM", baseUrl, "ChargeMate", "https://chargemate.local",
-                        2000, 5000, 2, 50, false, 60000, null, null, null));
+                testProperties, new com.chargemate.ocpi.security.PartnerUrlPolicy(testProperties));
 
         var allLocations = client.getAllPaginated(
                 baseUrl + "/mock-cpo/ocpi/2.2.1/locations?offset=0&limit=1",

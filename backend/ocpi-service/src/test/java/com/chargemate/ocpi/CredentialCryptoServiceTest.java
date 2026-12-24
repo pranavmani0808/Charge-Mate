@@ -16,7 +16,7 @@ class CredentialCryptoServiceTest {
                 "IN", "CHM", "http://localhost:8090", "ChargeMate", "https://chargemate.local",
                 5000, 10000, 3, 100, false, 60000,
                 "Y2hhcmdlbWF0ZS10ZXN0LTMyLWJ5dGUta2V5LTEyMzQ=",
-                "test-admin-key", List.of("http://localhost:8080"));
+                "test-admin-key", List.of("http://localhost:8080"), false, 0);
         CredentialCryptoService crypto = new CredentialCryptoService(props);
 
         String secretToken = "cpo-live-secret-token-xyz-987654";

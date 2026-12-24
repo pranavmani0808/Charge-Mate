@@ -1,10 +1,13 @@
-import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { supabase } from "./supabase";
 import { type StationStatus } from "./types";
-import { type Station } from "./demo-data";
+import { ALL_DIRECTORY_STATIONS, type Station } from "./demo-data";
+import { findListing, mergeCatalog } from "./partner-stations";
 import {
-  fetchNearbyOcpiStations,
+  ageStatus,
+  fetchAllOcpiStations,
   fetchOcpiProviders,
+  getOcpiApiBaseUrl,
   ocpiSummaryToDirectoryStation,
   ocpiSummaryToStationStatus,
   type OcpiProviderDto,
@@ -16,6 +19,7 @@ type StatusMap = Record<string, StationStatus>;
 interface OcpiContextValue {
   statusMap: StatusMap;
   ocpiStations: Station[];
+  catalog: Station[]; // open-map listings with live partner stations in place of the ones they match
   ocpiSummaries: Record<string, OcpiStationSummaryDto>;
   providers: OcpiProviderDto[];
   backendOnline: boolean;
@@ -25,6 +29,7 @@ const StatusContext = createContext<StatusMap | null>(null);
 const OcpiContext = createContext<OcpiContextValue>({
   statusMap: {},
   ocpiStations: [],
+  catalog: ALL_DIRECTORY_STATIONS,
   ocpiSummaries: {},
   providers: [],
   backendOnline: false,
@@ -38,49 +43,77 @@ export const useStationStatus = () => {
 
 export const useOcpiDirectory = () => useContext(OcpiContext);
 
+const withoutStaleCounts = (s: Station, status: StationStatus | undefined): Station =>
+  !status || ageStatus(status, Date.now()).availabilityVerified
+    ? s
+    : { ...s, sampleAvailable: 0, connectors: s.connectors.map(({ available: _, ...c }) => c) };
+
+const POLL_MS = 60_000;
+
+interface PartnerData {
+  stations: Station[];
+  summaries: Record<string, OcpiStationSummaryDto>;
+  status: StatusMap;
+}
+const NO_PARTNERS: PartnerData = { stations: [], summaries: {}, status: {} };
+
+export function buildPartnerData(items: OcpiStationSummaryDto[]): PartnerData {
+  const data: PartnerData = { stations: [], summaries: {}, status: {} };
+  const taken = new Set<string>();
+  for (const dto of items) {
+    const own = ocpiSummaryToDirectoryStation(dto);
+    // Sandbox stations are invented, so they never stand in for a real listing
+    const listing = dto.availability.simulated ? undefined : findListing(own, ALL_DIRECTORY_STATIONS, taken);
+    const station = listing ? { ...own, id: listing.id } : own;
+    taken.add(station.id);
+    const status = { ...ocpiSummaryToStationStatus(dto), station_id: station.id };
+    data.stations.push(station);
+    for (const key of [station.id, dto.id]) {
+      data.summaries[key] = dto;
+      data.status[key] = status;
+    }
+  }
+  return data;
+}
+
 export const StationStatusProvider = ({ children }: { children: ReactNode }) => {
-  const [statusMap, setStatusMap] = useState<StatusMap>({});
-  const [ocpiStations, setOcpiStations] = useState<Station[]>([]);
-  const [ocpiSummaries, setOcpiSummaries] = useState<Record<string, OcpiStationSummaryDto>>({});
+  const [legacyStatus, setLegacyStatus] = useState<StatusMap>({});
+  const [partners, setPartners] = useState<PartnerData>(NO_PARTNERS);
   const [providers, setProviders] = useState<OcpiProviderDto[]>([]);
   const [backendOnline, setBackendOnline] = useState(false);
 
-  // 1. Load verified station availability via ChargeMate OCPI REST API (if configured)
+  // 1. Partner availability and prices from the ChargeMate OCPI service, refreshed while the page is visible
   useEffect(() => {
+    if (!getOcpiApiBaseUrl()) return;
     let active = true;
-    const loadOcpi = async () => {
-      const [stationsRes, providersRes] = await Promise.all([
-        fetchNearbyOcpiStations({ size: 100 }),
-        fetchOcpiProviders(),
-      ]);
+    let loading = false;
+    const load = async () => {
+      if (loading || document.visibilityState === "hidden") return;
+      loading = true;
+      const [items, providersRes] = await Promise.all([fetchAllOcpiStations(), fetchOcpiProviders()]);
+      loading = false;
       if (!active) return;
-
-      if (stationsRes) {
-        setBackendOnline(true);
-        const mappedStations: Station[] = [];
-        const summaryLookup: Record<string, OcpiStationSummaryDto> = {};
-        const nextStatus: StatusMap = {};
-
-        for (const dto of stationsRes.items) {
-          const station = ocpiSummaryToDirectoryStation(dto);
-          const status = ocpiSummaryToStationStatus(dto);
-          mappedStations.push(station);
-          summaryLookup[station.id] = dto;
-          summaryLookup[dto.id] = dto;
-          nextStatus[station.id] = status;
-          nextStatus[dto.id] = status;
-        }
-        setOcpiStations(mappedStations);
-        setOcpiSummaries(summaryLookup);
-        setStatusMap((prev) => ({ ...prev, ...nextStatus }));
+      setBackendOnline(items !== null);
+      if (items) {
+        setPartners(buildPartnerData(items));
+      } else {
+        setPartners((prev) => ({
+          ...prev,
+          stations: prev.stations.map((s) => withoutStaleCounts(s, prev.status[s.id])),
+          status: Object.fromEntries(
+            Object.entries(prev.status).map(([id, st]) => [id, ageStatus(st, Date.now())]),
+          ),
+        }));
       }
-      if (providersRes) {
-        setProviders(providersRes);
-      }
+      if (providersRes) setProviders(providersRes);
     };
-    loadOcpi();
+    void load();
+    const timer = setInterval(load, POLL_MS);
+    document.addEventListener("visibilitychange", load);
     return () => {
       active = false;
+      clearInterval(timer);
+      document.removeEventListener("visibilitychange", load);
     };
   }, []);
 
@@ -95,7 +128,7 @@ export const StationStatusProvider = ({ children }: { children: ReactNode }) => 
           (data as StationStatus[]).forEach((s) => {
             map[s.station_id] = { ...s, availabilityVerified: true };
           });
-          setStatusMap((prev) => ({ ...map, ...prev }));
+          setLegacyStatus((prev) => ({ ...map, ...prev }));
         }
       } catch {
         // Offline / prototype fallback
@@ -110,7 +143,7 @@ export const StationStatusProvider = ({ children }: { children: ReactNode }) => 
         { event: "UPDATE", schema: "public", table: "availability" },
         (payload) => {
           const newRow = payload.new as StationStatus;
-          setStatusMap((prev) => ({
+          setLegacyStatus((prev) => ({
             ...prev,
             [newRow.station_id]: { ...newRow, availabilityVerified: true },
           }));
@@ -123,9 +156,21 @@ export const StationStatusProvider = ({ children }: { children: ReactNode }) => 
     };
   }, []);
 
+  const value = useMemo<OcpiContextValue>(
+    () => ({
+      statusMap: { ...legacyStatus, ...partners.status },
+      ocpiStations: partners.stations,
+      ocpiSummaries: partners.summaries,
+      catalog: mergeCatalog(partners.stations, ALL_DIRECTORY_STATIONS),
+      providers,
+      backendOnline,
+    }),
+    [legacyStatus, partners, providers, backendOnline],
+  );
+
   return (
-    <OcpiContext.Provider value={{ statusMap, ocpiStations, ocpiSummaries, providers, backendOnline }}>
-      <StatusContext.Provider value={statusMap}>{children}</StatusContext.Provider>
+    <OcpiContext.Provider value={value}>
+      <StatusContext.Provider value={value.statusMap}>{children}</StatusContext.Provider>
     </OcpiContext.Provider>
   );
 };

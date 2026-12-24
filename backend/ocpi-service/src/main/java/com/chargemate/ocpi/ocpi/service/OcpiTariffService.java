@@ -4,6 +4,7 @@ import com.chargemate.ocpi.domain.entity.ChargingProviderEntity;
 import com.chargemate.ocpi.domain.entity.StationTariffEntity;
 import com.chargemate.ocpi.ocpi.dto.OcpiTariffDto.*;
 import com.chargemate.ocpi.repository.StationTariffRepository;
+import jakarta.persistence.EntityNotFoundException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import tools.jackson.databind.ObjectMapper;
@@ -12,6 +13,7 @@ import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.List;
 import java.util.Objects;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 /**
@@ -36,6 +38,8 @@ public class OcpiTariffService {
         int processed = 0;
         for (Tariff t : tariffs) {
             if (t.id() == null || t.id().isBlank()) continue;
+            // A price without a currency cannot be shown, and must not be assumed to be rupees
+            if (t.currency() == null || t.currency().length() != 3) continue;
 
             StationTariffEntity entity = tariffRepository
                     .findByProviderIdAndOcpiTariffId(provider.getId(), t.id())
@@ -46,7 +50,7 @@ public class OcpiTariffService {
                         return st;
                     });
 
-            entity.setCurrency(t.currency() != null && t.currency().length() == 3 ? t.currency() : "INR");
+            entity.setCurrency(t.currency().toUpperCase(java.util.Locale.ROOT));
             entity.setEnergyPricePerKwh(extractComponentPrice(t, "ENERGY"));
             entity.setFlatFee(extractComponentPrice(t, "FLAT"));
             entity.setParkingFeePerHour(extractComponentPrice(t, "PARKING_TIME"));
@@ -63,6 +67,23 @@ public class OcpiTariffService {
             processed++;
         }
         return processed;
+    }
+
+    /** Drops prices a complete tariff list no longer contains, so a withdrawn price is never shown. */
+    @Transactional
+    public void removeTariffsMissingFrom(ChargingProviderEntity provider, List<Tariff> completeList) {
+        Set<String> present = completeList.stream().map(Tariff::id).filter(Objects::nonNull).collect(Collectors.toSet());
+        tariffRepository.findByProviderId(provider.getId()).stream()
+                .filter(t -> !present.contains(t.getOcpiTariffId()))
+                .forEach(tariffRepository::delete);
+    }
+
+    @Transactional
+    public void deleteTariff(ChargingProviderEntity provider, String tariffId) {
+        tariffRepository.findByProviderIdAndOcpiTariffId(provider.getId(), tariffId)
+                .ifPresentOrElse(tariffRepository::delete, () -> {
+                    throw new EntityNotFoundException("Tariff not known: " + tariffId);
+                });
     }
 
     private BigDecimal extractComponentPrice(Tariff tariff, String componentType) {
@@ -86,9 +107,11 @@ public class OcpiTariffService {
                     if (r.startTime() != null && r.endTime() != null) {
                         sb.append(r.startTime()).append("-").append(r.endTime());
                     }
-                    if (r.dayOfWeek() != null && !r.dayOfWeek().isEmpty()) {
+                    if (r.dayOfWeek() != null && !r.dayOfWeek().isEmpty() && r.dayOfWeek().size() < 7) {
                         if (!sb.isEmpty()) sb.append(" ");
-                        sb.append(String.join(",", r.dayOfWeek()));
+                        sb.append(r.dayOfWeek().stream()
+                                .map(d -> d.charAt(0) + d.substring(1, 3).toLowerCase(java.util.Locale.ROOT))
+                                .collect(Collectors.joining(", ")));
                     }
                     return sb.toString();
                 })

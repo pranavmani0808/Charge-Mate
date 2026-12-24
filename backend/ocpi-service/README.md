@@ -59,36 +59,13 @@ cd ../..
 VITE_OCPI_API_URL=http://localhost:8090 npm run dev
 ```
 
-To connect against Supabase PostgreSQL instead of in-memory H2, export the variables shown in `.env.example` (`SUPABASE_DB_URL`, `SUPABASE_DB_USER`, `SUPABASE_DB_PASSWORD`, `OCPI_CREDENTIAL_ENCRYPTION_KEY`, `CHARGEMATE_ADMIN_API_KEY`) and apply `supabase/migrations/20261201000001_ocpi_schema.sql`.
+To connect against Supabase PostgreSQL instead of in-memory H2, export the variables shown in `.env.example` (`SUPABASE_DB_URL`, `SUPABASE_DB_USER`, `SUPABASE_DB_PASSWORD`, `OCPI_CREDENTIAL_ENCRYPTION_KEY`, `CHARGEMATE_ADMIN_API_KEY`) set `JPA_DDL_AUTO=validate`, and apply `supabase/migrations/20261201000001_ocpi_schema.sql` followed by `20261224000002_ocpi_live_partners.sql`.
 
 ---
 
-## 4. Registering a Real OCPI 2.2.1 Sandbox / Operator
+## 4. Connecting a Real Operator
 
-```bash
-# 1. Register operator metadata
-curl -X POST http://localhost:8090/api/providers \
-  -H "Content-Type: application/json" \
-  -H "X-Admin-Key: $CHARGEMATE_ADMIN_API_KEY" \
-  -d '{
-    "providerName": "Operator Sandbox",
-    "adapterType": "OCPI_2_2_1",
-    "countryCode": "IN",
-    "partyId": "OPR",
-    "baseUrl": "https://sandbox-cpo.operator.example/ocpi",
-    "syncIntervalSeconds": 300
-  }'
-
-# 2. Exchange TOKEN_A via OCPI /versions + /credentials (stored encrypted)
-curl -X POST http://localhost:8090/api/providers/<PROVIDER_UUID>/credentials \
-  -H "Content-Type: application/json" \
-  -H "X-Admin-Key: $CHARGEMATE_ADMIN_API_KEY" \
-  -d '{"tokenA": "<YOUR_ISSUED_TOKEN_A>"}'
-
-# 3. Trigger full synchronization
-curl -X POST "http://localhost:8090/api/providers/<PROVIDER_UUID>/sync?full=true" \
-  -H "X-Admin-Key: $CHARGEMATE_ADMIN_API_KEY"
-```
+See [PARTNER_ONBOARDING.md](PARTNER_ONBOARDING.md).
 
 ---
 

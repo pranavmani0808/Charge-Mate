@@ -19,6 +19,9 @@ public interface ChargingStationRepository extends JpaRepository<ChargingStation
         select s from ChargingStationEntity s
         join fetch s.provider p
         where s.publishAllowed = true
+          and p.integrationStatus in (com.chargemate.ocpi.domain.enums.IntegrationStatus.ACTIVE,
+              com.chargemate.ocpi.domain.enums.IntegrationStatus.DEGRADED,
+              com.chargemate.ocpi.domain.enums.IntegrationStatus.SIMULATED)
           and s.latitude between :minLat and :maxLat
           and s.longitude between :minLng and :maxLng
         """)
@@ -29,6 +32,13 @@ public interface ChargingStationRepository extends JpaRepository<ChargingStation
             @Param("maxLng") BigDecimal maxLng
     );
 
-    @Query("select s from ChargingStationEntity s join fetch s.provider p where s.publishAllowed = true")
+    @Query("""
+        select s from ChargingStationEntity s
+        join fetch s.provider p
+        where s.publishAllowed = true
+          and p.integrationStatus in (com.chargemate.ocpi.domain.enums.IntegrationStatus.ACTIVE,
+              com.chargemate.ocpi.domain.enums.IntegrationStatus.DEGRADED,
+              com.chargemate.ocpi.domain.enums.IntegrationStatus.SIMULATED)
+        """)
     List<ChargingStationEntity> findAllPublishedWithProvider();
 }

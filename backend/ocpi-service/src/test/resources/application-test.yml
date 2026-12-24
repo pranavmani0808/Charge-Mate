@@ -5,3 +5,4 @@ chargemate:
     initial-backoff-ms: 50
     credential-encryption-key: Y2hhcmdlbWF0ZS10ZXN0LTMyLWJ5dGUta2V5LTEyMzQ=
     admin-api-key: test-admin-key
+    allow-insecure-partner-urls: true

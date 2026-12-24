@@ -19,6 +19,8 @@ public final class OcpiTariffDto {
             String currency,
             String type,
             List<TariffElement> elements,
+            @JsonProperty("start_date_time") Instant startDateTime,
+            @JsonProperty("end_date_time") Instant endDateTime,
             @JsonProperty("last_updated") Instant lastUpdated
     ) {}
 
@@ -44,6 +46,13 @@ public final class OcpiTariffDto {
             @JsonProperty("end_date") String endDate,
             @JsonProperty("day_of_week") List<String> dayOfWeek,
             @JsonProperty("min_power") BigDecimal minPower,
-            @JsonProperty("max_power") BigDecimal maxPower
+            @JsonProperty("max_power") BigDecimal maxPower,
+            @JsonProperty("min_kwh") BigDecimal minKwh,
+            @JsonProperty("max_kwh") BigDecimal maxKwh,
+            @JsonProperty("min_current") BigDecimal minCurrent,
+            @JsonProperty("max_current") BigDecimal maxCurrent,
+            @JsonProperty("min_duration") Integer minDuration,
+            @JsonProperty("max_duration") Integer maxDuration,
+            String reservation
     ) {}
 }

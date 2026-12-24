@@ -5,6 +5,8 @@ import com.chargemate.ocpi.domain.entity.*;
 import com.chargemate.ocpi.domain.enums.EvseStatus;
 import com.chargemate.ocpi.domain.enums.FreshnessLevel;
 import com.chargemate.ocpi.repository.*;
+import com.chargemate.ocpi.api.service.TariffPricing.Component;
+import com.chargemate.ocpi.ocpi.dto.OcpiTariffDto.Tariff;
 import jakarta.persistence.EntityNotFoundException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -12,6 +14,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.time.Instant;
+import java.time.ZoneId;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -125,12 +128,13 @@ public class StationQueryService {
             if (minKw != null && (summary.maxPowerKw() == null || summary.maxPowerKw().compareTo(minKw) < 0)) {
                 continue;
             }
-            if (Boolean.TRUE.equals(availableOnly) && summary.availability().availableEvses() <= 0) {
+            if (Boolean.TRUE.equals(availableOnly)
+                    && (!summary.availability().availabilityVerified() || summary.availability().availableEvses() <= 0)) {
                 continue;
             }
             if (maxPricePerKwh != null) {
-                if (summary.primaryTariff() == null || summary.primaryTariff().energyPricePerKwh() == null
-                        || summary.primaryTariff().energyPricePerKwh().compareTo(maxPricePerKwh) > 0) {
+                if (summary.primaryTariff() == null || summary.primaryTariff().energyPriceInclVat() == null
+                        || summary.primaryTariff().energyPriceInclVat().compareTo(maxPricePerKwh) > 0) {
                     continue;
                 }
             }
@@ -164,17 +168,17 @@ public class StationQueryService {
         Map<UUID, List<ChargingConnectorEntity>> connsByEvse = connectors.stream()
                 .collect(Collectors.groupingBy(c -> c.getEvse().getId()));
         List<EvseDto> evseDtos = evses.stream()
+                .filter(StationQueryService::isInstalled)
                 .map(e -> toEvseDto(e, connsByEvse.getOrDefault(e.getId(), List.of()), now))
                 .toList();
 
-        Set<String> referencedTariffs = connectors.stream()
-                .map(ChargingConnectorEntity::getTariffId)
+        ZoneId zone = TariffPricing.zone(station.getTimeZone());
+        List<TariffSummaryDto> tariffDtos = connectors.stream()
+                .flatMap(c -> c.getAllTariffIds().stream())
+                .distinct()
+                .map(tariffs::get)
                 .filter(Objects::nonNull)
-                .collect(Collectors.toSet());
-
-        List<TariffSummaryDto> tariffDtos = tariffs.values().stream()
-                .filter(t -> referencedTariffs.isEmpty() || referencedTariffs.contains(t.getOcpiTariffId()))
-                .map(this::toTariffDto)
+                .map(t -> toTariffDto(t, zone, now, false))
                 .toList();
 
         return new StationDetailDto(summary, evseDtos, tariffDtos);
@@ -193,6 +197,7 @@ public class StationQueryService {
                 .stream().collect(Collectors.groupingBy(c -> c.getEvse().getId()));
         Instant now = Instant.now();
         return evses.stream()
+                .filter(StationQueryService::isInstalled)
                 .map(e -> toEvseDto(e, connsByEvse.getOrDefault(e.getId(), List.of()), now))
                 .toList();
     }
@@ -209,6 +214,15 @@ public class StationQueryService {
     }
 
     private ChargingStationEntity resolveStation(String idOrLegacyId) {
+        ChargingStationEntity station = findStation(idOrLegacyId);
+        // A station that is hidden, or whose partner is not live, does not exist as far as the public is concerned
+        if (!station.isPublishAllowed() || !station.getProvider().getIntegrationStatus().isLive()) {
+            throw new EntityNotFoundException("Station not found: " + idOrLegacyId);
+        }
+        return station;
+    }
+
+    private ChargingStationEntity findStation(String idOrLegacyId) {
         try {
             UUID uuid = UUID.fromString(idOrLegacyId);
             return stationRepository.findById(uuid)
@@ -229,8 +243,15 @@ public class StationQueryService {
         int unavailable = 0;
         int unknown = 0;
         Instant latestEvseUpdate = null;
+        Instant confirmedAt = null;
+        Instant lastSync = station.getProvider().getLastSyncAt();
 
         for (ChargingEvseEntity evse : evses) {
+            if (!isInstalled(evse)) continue;
+            // An idle bay's status can be hours old and still true, so what matters is when the partner last
+            // confirmed it: directly, or through a successful sync that reported no change. The oldest bay counts.
+            Instant confirmed = confirmedAt(evse, lastSync);
+            if (confirmedAt == null || confirmed.isBefore(confirmedAt)) confirmedAt = confirmed;
             EvseStatus st = evse.getEvseStatus();
             if (st.isAvailableSlot()) available++;
             else if (st.isOccupiedSlot()) occupied++;
@@ -243,12 +264,14 @@ public class StationQueryService {
         }
 
         Instant effectiveUpdated = latestEvseUpdate != null ? latestEvseUpdate : station.getLastUpdated();
-        boolean verified = !evses.isEmpty() && (available + occupied + unavailable > 0);
-        FreshnessLevel freshness = verified ? FreshnessLevel.evaluate(effectiveUpdated, now) : FreshnessLevel.UNKNOWN;
+        boolean reported = available + occupied + unavailable > 0;
+        FreshnessLevel freshness = reported ? FreshnessLevel.evaluate(confirmedAt, now) : FreshnessLevel.UNKNOWN;
+        // Stale counts are not live availability
+        boolean verified = reported && freshness != FreshnessLevel.STALE;
 
         return new AvailabilitySummaryDto(
                 station.getId(),
-                evses.size(),
+                available + occupied + unavailable + unknown,
                 available,
                 occupied,
                 unavailable,
@@ -258,8 +281,20 @@ public class StationQueryService {
                 effectiveUpdated,
                 station.getDataSource().name(),
                 station.getProvider().isSimulated(),
-                PredictionPlaceholderDto.notDeployed()
+                PredictionPlaceholderDto.notDeployed(),
+                confirmedAt
         );
+    }
+
+    /** OCPI keeps removed and planned EVSEs in the list. Neither is a bay a driver can use. */
+    private static boolean isInstalled(ChargingEvseEntity evse) {
+        String raw = evse.getOcpiRawStatus();
+        return !"REMOVED".equalsIgnoreCase(raw) && !"PLANNED".equalsIgnoreCase(raw);
+    }
+
+    private static Instant confirmedAt(ChargingEvseEntity evse, Instant lastSync) {
+        Instant seen = evse.getSyncedAt();
+        return lastSync != null && lastSync.isAfter(seen) ? lastSync : seen;
     }
 
     private StationSummaryDto toStationSummary(
@@ -270,6 +305,13 @@ public class StationQueryService {
             Map<String, StationTariffEntity> tariffs,
             Instant now
     ) {
+        Set<UUID> installed = evses.stream().filter(StationQueryService::isInstalled)
+                .map(ChargingEvseEntity::getId).collect(Collectors.toSet());
+        connectors = connectors.stream().filter(c -> installed.contains(c.getEvse().getId())).toList();
+        AvailabilitySummaryDto availability = computeAvailabilitySummary(station, evses, now);
+        ZoneId zone = TariffPricing.zone(station.getTimeZone());
+        StationHours hours = StationHours.of(station.getOpeningTimesJson(), zone, now);
+
         BigDecimal maxKw = connectors.stream()
                 .map(ChargingConnectorEntity::getMaxElectricPower)
                 .filter(Objects::nonNull)
@@ -283,16 +325,7 @@ public class StationQueryService {
                 .distinct()
                 .toList();
 
-        TariffSummaryDto primaryTariff = connectors.stream()
-                .map(ChargingConnectorEntity::getTariffId)
-                .filter(Objects::nonNull)
-                .map(tariffs::get)
-                .filter(Objects::nonNull)
-                .findFirst()
-                .or(() -> tariffs.values().stream().findFirst())
-                .map(this::toTariffDto)
-                .orElse(null);
-
+        TariffSummaryDto primaryTariff = primaryTariff(connectors, tariffs, zone, now);
         Double roundedDist = distanceKm != null ? Math.round(distanceKm * 100.0) / 100.0 : null;
         return new StationSummaryDto(
                 station.getId(),
@@ -310,9 +343,69 @@ public class StationQueryService {
                 roundedDist,
                 maxKw,
                 connectorTypes,
-                computeAvailabilitySummary(station, evses, now),
-                primaryTariff
+                availability,
+                primaryTariff,
+                connectorGroups(evses, connectors, availability.availabilityVerified()),
+                hours.openNow(),
+                hours.summary()
         );
+    }
+
+    private static List<ConnectorGroupDto> connectorGroups(
+            List<ChargingEvseEntity> evses, List<ChargingConnectorEntity> connectors, boolean verified) {
+        Set<UUID> free = evses.stream().filter(e -> e.getEvseStatus().isAvailableSlot())
+                .map(ChargingEvseEntity::getId).collect(Collectors.toSet());
+        Map<String, List<ChargingConnectorEntity>> byType = connectors.stream()
+                .collect(Collectors.groupingBy(ChargingConnectorEntity::getConnectorType, TreeMap::new, Collectors.toList()));
+        return byType.entrySet().stream().map(entry -> {
+            Set<UUID> bays = entry.getValue().stream().map(c -> c.getEvse().getId()).collect(Collectors.toSet());
+            Integer watts = entry.getValue().stream().map(ChargingConnectorEntity::getMaxElectricPower)
+                    .filter(Objects::nonNull).max(Integer::compareTo).orElse(null);
+            return new ConnectorGroupDto(entry.getKey(), toKw(watts), bays.size(),
+                    verified ? (int) bays.stream().filter(free::contains).count() : null);
+        }).toList();
+    }
+
+    /**
+     * The price a walk-up driver pays now. Only tariffs the partner attached to this station's connectors count:
+     * any other tariff would be a guess. When connectors cost different amounts, the lowest is marked as varying.
+     */
+    private static TariffSummaryDto primaryTariff(
+            List<ChargingConnectorEntity> connectors, Map<String, StationTariffEntity> tariffs, ZoneId zone, Instant now) {
+        List<TariffSummaryDto> offers = new ArrayList<>();
+        for (ChargingConnectorEntity connector : connectors) {
+            connector.getAllTariffIds().stream()
+                    .map(tariffs::get)
+                    .filter(Objects::nonNull)
+                    .filter(t -> walkUpRank(t, now) < Integer.MAX_VALUE)
+                    .min(Comparator.comparingInt(t -> walkUpRank(t, now)))
+                    .map(t -> toTariffDto(t, zone, now, false))
+                    .ifPresent(offers::add);
+        }
+        TariffSummaryDto best = offers.stream()
+                .filter(o -> o.energyPriceInclVat() != null)
+                .min(Comparator.comparing(TariffSummaryDto::energyPriceInclVat))
+                .orElseGet(() -> offers.isEmpty() ? null : offers.getFirst());
+        if (best == null) return null;
+        boolean differs = offers.stream().anyMatch(o -> o.energyPriceInclVat() == null
+                ? best.energyPriceInclVat() != null
+                : best.energyPriceInclVat() == null || o.energyPriceInclVat().compareTo(best.energyPriceInclVat()) != 0);
+        return differs ? toTariffDto(tariffs.get(best.ocpiTariffId()), zone, now, true) : best;
+    }
+
+    private static int walkUpRank(StationTariffEntity entity, Instant now) {
+        Tariff tariff = TariffPricing.parse(entity.getTariffJson());
+        if (tariff == null || !TariffPricing.isValidAt(tariff, now)) return Integer.MAX_VALUE;
+        if (tariff.type() == null) return 1;
+        return switch (tariff.type()) {
+            case "AD_HOC_PAYMENT" -> 0;
+            case "REGULAR" -> 2;
+            default -> Integer.MAX_VALUE; // profile tariffs need a charging preference the driver has not set
+        };
+    }
+
+    private static BigDecimal toKw(Integer watts) {
+        return watts == null ? null : BigDecimal.valueOf(watts).divide(BigDecimal.valueOf(1000), 1, RoundingMode.HALF_UP);
     }
 
     private EvseDto toEvseDto(ChargingEvseEntity evse, List<ChargingConnectorEntity> connectors, Instant now) {
@@ -325,7 +418,7 @@ public class StationQueryService {
                 evse.getPhysicalReference(),
                 evse.getFloorLevel(),
                 evse.getLastUpdated(),
-                FreshnessLevel.evaluate(evse.getLastUpdated(), now),
+                FreshnessLevel.evaluate(confirmedAt(evse, evse.getStation().getProvider().getLastSyncAt()), now),
                 connectors.stream().map(this::toConnectorDto).toList()
         );
     }
@@ -348,16 +441,26 @@ public class StationQueryService {
         );
     }
 
-    private TariffSummaryDto toTariffDto(StationTariffEntity t) {
+    private static TariffSummaryDto toTariffDto(StationTariffEntity t, ZoneId zone, Instant now, boolean differsByConnector) {
+        Tariff tariff = TariffPricing.parse(t.getTariffJson());
+        Component energy = TariffPricing.current(tariff, "ENERGY", now, zone);
+        Component time = TariffPricing.current(tariff, "TIME", now, zone);
+        Component flat = TariffPricing.current(tariff, "FLAT", now, zone);
+        Component parking = TariffPricing.current(tariff, "PARKING_TIME", now, zone);
         return new TariffSummaryDto(
                 t.getId(),
                 t.getOcpiTariffId(),
                 t.getCurrency(),
-                t.getEnergyPricePerKwh(),
-                t.getFlatFee(),
-                t.getParkingFeePerHour(),
+                energy != null ? energy.price() : null,
+                flat != null ? flat.priceInclVat() : null,
+                parking != null ? parking.priceInclVat() : null,
                 t.getTimeRestrictionsSummary(),
-                t.getLastUpdated()
+                t.getLastUpdated(),
+                energy != null ? energy.vatPercent() : null,
+                energy != null ? energy.priceInclVat() : null,
+                time != null ? time.price() : null,
+                time != null ? time.priceInclVat() : null,
+                differsByConnector || (energy != null && energy.varies()) || (energy == null && time != null && time.varies())
         );
     }
 }

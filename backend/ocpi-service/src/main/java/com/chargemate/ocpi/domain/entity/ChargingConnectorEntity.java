@@ -42,6 +42,10 @@ public class ChargingConnectorEntity {
     @Column(name = "tariff_id")
     private String tariffId;
 
+    /** Every tariff id the partner lists, comma-separated; tariff_id keeps the first. */
+    @Column(name = "tariff_ids", columnDefinition = "text")
+    private String tariffIds;
+
     @Column(name = "terms_and_conditions_url")
     private String termsAndConditionsUrl;
 
@@ -87,6 +91,15 @@ public class ChargingConnectorEntity {
 
     public String getTariffId() { return tariffId; }
     public void setTariffId(String tariffId) { this.tariffId = tariffId; }
+
+    public java.util.List<String> getAllTariffIds() {
+        if (tariffIds != null) return tariffIds.isBlank() ? java.util.List.of() : java.util.List.of(tariffIds.split(","));
+        return tariffId != null ? java.util.List.of(tariffId) : java.util.List.of();
+    }
+    public void setAllTariffIds(java.util.List<String> ids) {
+        this.tariffIds = ids == null ? "" : String.join(",", ids);
+        this.tariffId = ids == null || ids.isEmpty() ? null : ids.getFirst();
+    }
 
     public String getTermsAndConditionsUrl() { return termsAndConditionsUrl; }
     public void setTermsAndConditionsUrl(String termsAndConditionsUrl) { this.termsAndConditionsUrl = termsAndConditionsUrl; }

@@ -26,5 +26,9 @@ public interface ProviderAdapter {
 
     SyncSummary syncCdrs(ChargingProviderEntity provider, Instant incrementalSince);
 
-    record SyncSummary(int recordsProcessed, boolean incremental) {}
+    record SyncSummary(int recordsProcessed, boolean incremental, int rejected) {
+        public SyncSummary(int recordsProcessed, boolean incremental) {
+            this(recordsProcessed, incremental, 0);
+        }
+    }
 }

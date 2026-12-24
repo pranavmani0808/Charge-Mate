@@ -70,10 +70,10 @@ public class MockCpoController {
         String base = resolveBase(request);
         return ResponseEntity.ok(OcpiResponse.ok(new VersionDetails("2.2.1", List.of(
                 new EndpointInfo("credentials", "SENDER", base + "/mock-cpo/ocpi/2.2.1/credentials"),
-                new EndpointInfo("locations", "CPO", base + "/mock-cpo/ocpi/2.2.1/locations"),
-                new EndpointInfo("tariffs", "CPO", base + "/mock-cpo/ocpi/2.2.1/tariffs"),
-                new EndpointInfo("sessions", "CPO", base + "/mock-cpo/ocpi/2.2.1/sessions"),
-                new EndpointInfo("cdrs", "CPO", base + "/mock-cpo/ocpi/2.2.1/cdrs")
+                new EndpointInfo("locations", "SENDER", base + "/mock-cpo/ocpi/2.2.1/locations"),
+                new EndpointInfo("tariffs", "SENDER", base + "/mock-cpo/ocpi/2.2.1/tariffs"),
+                new EndpointInfo("sessions", "SENDER", base + "/mock-cpo/ocpi/2.2.1/sessions"),
+                new EndpointInfo("cdrs", "SENDER", base + "/mock-cpo/ocpi/2.2.1/cdrs")
         ))));
     }
 
@@ -159,8 +159,9 @@ public class MockCpoController {
                                 new PriceComponent("ENERGY", new BigDecimal("21.50"), new BigDecimal("18.0"), 1),
                                 new PriceComponent("FLAT", new BigDecimal("10.00"), new BigDecimal("18.0"), 1)
                         ),
-                        new TariffRestrictions("06:00", "23:00", null, null, List.of("MONDAY", "TUESDAY", "WEDNESDAY", "THURSDAY", "FRIDAY", "SATURDAY", "SUNDAY"), null, null)
+                        new TariffRestrictions("06:00", "23:00", null, null, List.of("MONDAY", "TUESDAY", "WEDNESDAY", "THURSDAY", "FRIDAY", "SATURDAY", "SUNDAY"), null, null, null, null, null, null, null, null, null)
                 )),
+                null, null,
                 Instant.now().minus(2, ChronoUnit.MINUTES)
         );
         return ResponseEntity.ok(OcpiResponse.ok(List.of(dcTariff)));
@@ -238,6 +239,7 @@ public class MockCpoController {
                                         "0", "BAY-A3", now.minus(2, ChronoUnit.MINUTES))
                         ),
                         new OperatorBusinessDetails("Simulated TN CPO Sandbox", null),
+                        "Asia/Kolkata",
                         new Hours(true, List.of()),
                         now.minus(1, ChronoUnit.MINUTES)
                 ),
@@ -259,6 +261,7 @@ public class MockCpoController {
                                         "0", "BAY-B2", now.minus(45, ChronoUnit.MINUTES))
                         ),
                         new OperatorBusinessDetails("Simulated TN CPO Sandbox", null),
+                        "Asia/Kolkata",
                         new Hours(true, List.of()),
                         now.minus(45, ChronoUnit.MINUTES)
                 ),
@@ -275,6 +278,7 @@ public class MockCpoController {
                                         "0", "BAY-C1", now.minus(12, ChronoUnit.MINUTES))
                         ),
                         new OperatorBusinessDetails("Simulated TN CPO Sandbox", null),
+                        "Asia/Kolkata",
                         new Hours(true, List.of()),
                         now.minus(12, ChronoUnit.MINUTES)
                 )

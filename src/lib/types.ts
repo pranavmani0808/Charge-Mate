@@ -29,6 +29,11 @@ export interface OcpiTariffSummary {
   parkingFeePerHour: number | null;
   timeRestrictionsSummary: string | null;
   lastUpdated: string;
+  // energyPricePerKwh excludes tax; energyPriceInclVat is what a driver pays
+  energyVatPercent?: number | null;
+  energyPriceInclVat?: number | null;
+  timePriceInclVat?: number | null;
+  priceVaries?: boolean;
 }
 
 export interface OcpiConnectorSummary {
@@ -72,6 +77,7 @@ export interface StationStatus {
   dataSource?: string;
   simulated?: boolean;
   tariff?: OcpiTariffSummary | null;
+  confirmedAt?: string | null; // when the partner last confirmed this status
   mlPrediction?: MlPredictionPlaceholder | null;
 }
 

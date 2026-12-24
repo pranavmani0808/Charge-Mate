@@ -13,7 +13,6 @@ import com.chargemate.ocpi.repository.ProviderCredentialRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 import tools.jackson.databind.ObjectMapper;
 
 import java.util.*;
@@ -49,7 +48,6 @@ public class OcpiVersionService {
         this.objectMapper = objectMapper;
     }
 
-    @Transactional
     public SupportedModuleCheck discoverAndValidate(ChargingProviderEntity provider, String activeToken) {
         var logEntry = syncAuditLogger.start(provider, SyncType.VERSION_DISCOVERY);
         try {
@@ -79,21 +77,21 @@ public class OcpiVersionService {
             for (EndpointInfo ep : details.endpoints()) {
                 if (ep.identifier() == null || ep.url() == null) continue;
                 String id = ep.identifier().toLowerCase(Locale.ROOT);
-                String role = ep.role() != null ? ep.role().toUpperCase(Locale.ROOT) : "CPO";
+                String role = normalizeRole(ep.role());
                 endpointMap.put(id + ":" + role, ep.url());
 
                 if ("credentials".equals(id)) hasCredentials = true;
-                if ("locations".equals(id) && "CPO".equals(role)) hasLocations = true;
-                if ("tariffs".equals(id) && "CPO".equals(role)) hasTariffs = true;
-                if ("sessions".equals(id) && "CPO".equals(role)) hasSessions = true;
-                if ("cdrs".equals(id) && "CPO".equals(role)) hasCdrs = true;
+                if ("locations".equals(id) && "SENDER".equals(role)) hasLocations = true;
+                if ("tariffs".equals(id) && "SENDER".equals(role)) hasTariffs = true;
+                if ("sessions".equals(id) && "SENDER".equals(role)) hasSessions = true;
+                if ("cdrs".equals(id) && "SENDER".equals(role)) hasCdrs = true;
             }
 
             boolean valid = hasCredentials && hasLocations;
             if (!valid) {
                 throw new OcpiClientException(
-                        "OCPI 2.2.1 endpoint validation failed: missing required credentials or CPO locations module",
-                        502, 3000);
+                        "OCPI 2.2.1 endpoint validation failed: missing required credentials or locations SENDER module",
+                        502, 3003);
             }
 
             provider.setOcpiVersion(details.version() != null ? details.version() : TARGET_VERSION);
@@ -141,15 +139,28 @@ public class OcpiVersionService {
 
     public Optional<String> resolveEndpoint(ProviderCredentialEntity credential, String identifier, String role) {
         Map<String, String> map = readEndpointMap(credential);
-        String key = identifier.toLowerCase(Locale.ROOT) + ":" + role.toUpperCase(Locale.ROOT);
+        String key = identifier.toLowerCase(Locale.ROOT) + ":" + normalizeRole(role);
         if (map.containsKey(key)) {
             return Optional.of(map.get(key));
         }
-        // Fallback match ignoring role if provider omitted role casing
+        // The spec says to disregard the role of the credentials module, and only of that one
+        if (!"credentials".equalsIgnoreCase(identifier)) {
+            return Optional.empty();
+        }
         return map.entrySet().stream()
                 .filter(e -> e.getKey().startsWith(identifier.toLowerCase(Locale.ROOT) + ":"))
                 .map(Map.Entry::getValue)
                 .findFirst();
+    }
+
+    /** OCPI 2.2.1 uses SENDER/RECEIVER. Some platforms send the party role instead, or nothing. */
+    static String normalizeRole(String role) {
+        if (role == null || role.isBlank()) return "SENDER";
+        return switch (role.trim().toUpperCase(Locale.ROOT)) {
+            case "CPO" -> "SENDER";
+            case "EMSP" -> "RECEIVER";
+            default -> role.trim().toUpperCase(Locale.ROOT);
+        };
     }
 
     private static String normalizeBase(String baseUrl) {

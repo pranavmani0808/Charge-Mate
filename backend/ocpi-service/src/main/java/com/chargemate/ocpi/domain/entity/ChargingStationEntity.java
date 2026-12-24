@@ -52,6 +52,9 @@ public class ChargingStationEntity {
     @Column(name = "opening_times_json", columnDefinition = "text")
     private String openingTimesJson;
 
+    @Column(name = "time_zone")
+    private String timeZone;
+
     @Column(name = "publish_allowed", nullable = false)
     private boolean publishAllowed = true;
 
@@ -120,6 +123,9 @@ public class ChargingStationEntity {
 
     public DataSourceType getDataSource() { return dataSource; }
     public void setDataSource(DataSourceType dataSource) { this.dataSource = dataSource; }
+
+    public String getTimeZone() { return timeZone; }
+    public void setTimeZone(String timeZone) { this.timeZone = timeZone; }
 
     public Instant getLastUpdated() { return lastUpdated; }
     public void setLastUpdated(Instant lastUpdated) { this.lastUpdated = lastUpdated; }

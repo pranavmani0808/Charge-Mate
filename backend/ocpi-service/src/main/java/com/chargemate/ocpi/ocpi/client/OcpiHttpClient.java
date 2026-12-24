@@ -2,6 +2,7 @@ package com.chargemate.ocpi.ocpi.client;
 
 import com.chargemate.ocpi.config.OcpiProperties;
 import com.chargemate.ocpi.ocpi.dto.OcpiResponse;
+import com.chargemate.ocpi.security.PartnerUrlPolicy;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpHeaders;
@@ -14,6 +15,7 @@ import org.springframework.web.client.HttpServerErrorException;
 import org.springframework.web.client.ResourceAccessException;
 import org.springframework.web.client.RestClient;
 import tools.jackson.databind.JavaType;
+import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.ObjectMapper;
 
 import java.nio.charset.StandardCharsets;
@@ -40,11 +42,17 @@ public class OcpiHttpClient {
     private final RestClient restClient;
     private final ObjectMapper objectMapper;
     private final OcpiProperties properties;
+    private final PartnerUrlPolicy urlPolicy;
 
-    public OcpiHttpClient(RestClient restClient, ObjectMapper objectMapper, OcpiProperties properties) {
+    /** Every readable item across all pages, plus how many items the partner sent that could not be read. */
+    public record FetchResult<T>(List<T> items, int rejected) {}
+
+    public OcpiHttpClient(RestClient restClient, ObjectMapper objectMapper, OcpiProperties properties,
+                          PartnerUrlPolicy urlPolicy) {
         this.restClient = restClient;
         this.objectMapper = objectMapper;
         this.properties = properties;
+        this.urlPolicy = urlPolicy;
     }
 
     public <T> T get(String url, String token, Class<T> dataClass) {
@@ -54,28 +62,34 @@ public class OcpiHttpClient {
 
     public <T> List<T> getList(String url, String token, Class<T> elementClass) {
         ResponseEntity<String> entity = executeWithRetry(HttpMethod.GET, url, token, null);
-        return parseList(entity.getBody(), elementClass);
+        return parseList(entity.getBody(), elementClass).items();
     }
 
     public <T> List<T> getAllPaginated(String initialUrl, String token, Class<T> elementClass) {
+        return fetchAll(initialUrl, token, elementClass).items();
+    }
+
+    public <T> FetchResult<T> fetchAll(String initialUrl, String token, Class<T> elementClass) {
         List<T> aggregated = new ArrayList<>();
         String nextUrl = initialUrl;
         int pageGuard = 0;
+        int rejected = 0;
 
         while (nextUrl != null && !nextUrl.isBlank()) {
             if (++pageGuard > 200) {
                 throw new OcpiClientException("Pagination exceeded 200 pages guard at URL: " + nextUrl, 500, 3000);
             }
             ResponseEntity<String> entity = executeWithRetry(HttpMethod.GET, nextUrl, token, null);
-            List<T> pageItems = parseList(entity.getBody(), elementClass);
-            aggregated.addAll(pageItems);
+            FetchResult<T> page = parseList(entity.getBody(), elementClass);
+            aggregated.addAll(page.items());
+            rejected += page.rejected();
 
             nextUrl = extractNextLink(entity.getHeaders());
-            if (pageItems.isEmpty()) {
+            if (page.items().isEmpty() && page.rejected() == 0) {
                 break;
             }
         }
-        return aggregated;
+        return new FetchResult<>(aggregated, rejected);
     }
 
     public <B, T> T post(String url, String token, B body, Class<T> responseDataClass) {
@@ -89,6 +103,9 @@ public class OcpiHttpClient {
     }
 
     protected ResponseEntity<String> executeWithRetry(HttpMethod method, String url, String token, Object body) {
+        urlPolicy.problemWith(url).ifPresent(problem -> {
+            throw new OcpiClientException("Refusing to call partner URL " + url + ": " + problem, 502, 3001);
+        });
         int maxAttempts = Math.max(1, properties.maxRetries());
         long backoffMs = properties.initialBackoffMs();
 
@@ -177,19 +194,31 @@ public class OcpiHttpClient {
         }
     }
 
-    private <T> List<T> parseList(String json, Class<T> elementClass) {
+    private <T> FetchResult<T> parseList(String json, Class<T> elementClass) {
         try {
             JavaType listType = objectMapper.getTypeFactory()
-                    .constructCollectionType(List.class, elementClass);
+                    .constructCollectionType(List.class, JsonNode.class);
             JavaType responseType = objectMapper.getTypeFactory()
                     .constructParametricType(OcpiResponse.class, listType);
-            OcpiResponse<List<T>> envelope = objectMapper.readValue(json, responseType);
+            OcpiResponse<List<JsonNode>> envelope = objectMapper.readValue(json, responseType);
             if (envelope == null || !envelope.isSuccess()) {
                 int code = envelope != null ? envelope.statusCode() : 3000;
                 String msg = envelope != null ? envelope.statusMessage() : "Empty OCPI list response";
                 throw new OcpiClientException("OCPI status error " + code + ": " + msg, 502, code);
             }
-            return envelope.data() != null ? envelope.data() : List.of();
+            List<T> items = new ArrayList<>();
+            int rejected = 0;
+            for (JsonNode node : envelope.data() != null ? envelope.data() : List.<JsonNode>of()) {
+                try {
+                    items.add(objectMapper.treeToValue(node, elementClass));
+                } catch (RuntimeException ex) {
+                    // One malformed object must not cost us the partner's whole feed
+                    rejected++;
+                    log.warn("Skipping unreadable {} id={}: {}", elementClass.getSimpleName(),
+                            node.path("id").asString("?"), ex.getMessage());
+                }
+            }
+            return new FetchResult<>(items, rejected);
         } catch (OcpiClientException e) {
             throw e;
         } catch (Exception e) {

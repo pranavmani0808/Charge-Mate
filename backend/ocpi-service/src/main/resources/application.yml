@@ -8,7 +8,7 @@ spring:
     url: ${SUPABASE_DB_URL:jdbc:h2:mem:chargemate_ocpi;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH}
     username: ${SUPABASE_DB_USER:sa}
     password: ${SUPABASE_DB_PASSWORD:}
-    driver-class-name: ${SUPABASE_DB_DRIVER:org.h2.Driver}
+    driver-class-name: ${SUPABASE_DB_DRIVER:} # worked out from the URL when empty
   jpa:
     open-in-view: false
     hibernate:
@@ -40,10 +40,9 @@ chargemate:
     scheduler-fixed-delay-ms: 60000
     credential-encryption-key: ${OCPI_CREDENTIAL_ENCRYPTION_KEY:}
     admin-api-key: ${CHARGEMATE_ADMIN_API_KEY:}
-    allowed-origins:
-      - "http://localhost:8080"
-      - "http://localhost:8085"
-      - "http://127.0.0.1:8080"
-      - "http://127.0.0.1:8085"
-      - "http://localhost:3000"
-      - "http://localhost:5173"
+    # Comma-separated sites allowed to call this API from a browser
+    allowed-origins: ${CHARGEMATE_ALLOWED_ORIGINS:http://localhost:8080,http://localhost:8085,http://127.0.0.1:8080,http://127.0.0.1:8085,http://localhost:3000,http://localhost:5173}
+    # Local sandboxes only: lets partner URLs be http or private addresses
+    allow-insecure-partner-urls: false
+    # How often to re-read every location, which is how removed stations are noticed
+    full-sync-interval-seconds: 86400

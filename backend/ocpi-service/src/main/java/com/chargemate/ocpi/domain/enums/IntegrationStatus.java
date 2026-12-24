@@ -7,5 +7,10 @@ public enum IntegrationStatus {
     ACTIVE,
     DEGRADED,
     DISABLED,
-    SIMULATED
+    SIMULATED;
+
+    /** Only these may be shown to drivers. A REGISTERED partner is connected and syncing but still hidden. */
+    public boolean isLive() {
+        return this == ACTIVE || this == DEGRADED || this == SIMULATED;
+    }
 }

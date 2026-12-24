@@ -1,4 +1,4 @@
-import type { Station, Connector } from "./demo-data";
+import type { Station } from "./demo-data";
 import type {
   AvailabilityStatus,
   FreshnessLevel,
@@ -21,6 +21,14 @@ export interface OcpiAvailabilitySummaryDto {
   dataSource: string;
   simulated: boolean;
   mlPrediction: MlPredictionPlaceholder;
+  confirmedAt?: string | null;
+}
+
+export interface OcpiConnectorGroupDto {
+  type: string;
+  maxPowerKw?: number | null;
+  evseCount: number;
+  availableEvses?: number | null; // absent when availability is not verified
 }
 
 export interface OcpiStationSummaryDto {
@@ -40,7 +48,10 @@ export interface OcpiStationSummaryDto {
   maxPowerKw: number | null;
   connectorTypes: string[];
   availability: OcpiAvailabilitySummaryDto;
-  primaryTariff: OcpiTariffSummary | null;
+  primaryTariff?: OcpiTariffSummary | null;
+  connectorGroups?: OcpiConnectorGroupDto[];
+  openNow?: boolean | null;
+  openingHours?: string | null;
 }
 
 export interface OcpiStationDetailDto {
@@ -90,7 +101,8 @@ export function ocpiSummaryToStationStatus(dto: OcpiStationSummaryDto): StationS
   return {
     station_id: dto.legacyStationId || dto.id,
     status: mapOcpiAvailabilityToStatus(av),
-    updated_at: av.lastUpdated,
+    updated_at: av.confirmedAt ?? av.lastUpdated,
+    confirmedAt: av.confirmedAt ?? null,
     totalEvses: av.totalEvses,
     availableEvses: av.availableEvses,
     occupiedEvses: av.occupiedEvses,
@@ -100,26 +112,40 @@ export function ocpiSummaryToStationStatus(dto: OcpiStationSummaryDto): StationS
     freshness: av.freshness,
     dataSource: av.dataSource,
     simulated: av.simulated,
-    tariff: dto.primaryTariff,
+    tariff: dto.primaryTariff ?? null,
     mlPrediction: av.mlPrediction,
   };
 }
 
-export function formatOcpiTariffLabel(tariff: OcpiTariffSummary | null | undefined): string {
-  if (!tariff || tariff.energyPricePerKwh === null || tariff.energyPricePerKwh === undefined) {
-    return "Tariff unavailable";
-  }
-  const symbol = tariff.currency === "INR" ? "₹" : `${tariff.currency} `;
-  return `${symbol}${Number(tariff.energyPricePerKwh).toFixed(2)} / kWh`;
+/** The backend was unreachable: a status nobody has confirmed for half an hour is no longer live. */
+export function ageStatus(status: StationStatus, now: number): StationStatus {
+  if (!status.confirmedAt) return status;
+  const minutes = (now - Date.parse(status.confirmedAt)) / 60_000;
+  if (minutes <= 5) return status;
+  if (minutes <= 30) return { ...status, freshness: "DELAYED" };
+  return { ...status, freshness: "STALE", availabilityVerified: false, status: "unknown" };
 }
 
-export function ocpiSummaryToDirectoryStation(dto: OcpiStationSummaryDto): Station {
-  const maxKw = dto.maxPowerKw ?? 22;
-  const connTypes = dto.connectorTypes?.length ? dto.connectorTypes : ["CCS2"];
-  const priceLabel = formatOcpiTariffLabel(dto.primaryTariff);
+/** What a driver pays, tax included. Never guesses: no price from the partner means no price here. */
+export function formatOcpiTariffLabel(tariff: OcpiTariffSummary | null | undefined): string {
+  const perKwh = tariff?.energyPriceInclVat ?? tariff?.energyPricePerKwh;
+  const perHour = tariff?.timePriceInclVat;
+  const amount = perKwh ?? perHour;
+  if (!tariff || amount === null || amount === undefined) return "Tariff unavailable";
+  const symbol = tariff.currency === "INR" ? "₹" : `${tariff.currency} `;
+  const unit = perKwh !== null && perKwh !== undefined ? "kWh" : "hour";
+  const taxed = unit === "kWh" && Number(tariff.energyVatPercent ?? 0) > 0;
+  return `${tariff.priceVaries ? "From " : ""}${symbol}${Number(amount).toFixed(2)} / ${unit}${taxed ? " incl. tax" : ""}`;
+}
+
+export function ocpiSummaryToDirectoryStation(dto: OcpiStationSummaryDto, listingId?: string): Station {
+  const av = dto.availability;
+  const groups: OcpiConnectorGroupDto[] =
+    dto.connectorGroups ??
+    dto.connectorTypes.map((type) => ({ type, maxPowerKw: null, evseCount: 0 }));
 
   return {
-    id: dto.legacyStationId || dto.id,
+    id: listingId ?? dto.legacyStationId ?? dto.id,
     name: dto.name,
     brand: dto.providerName,
     town: dto.city || "Town not listed",
@@ -130,18 +156,18 @@ export function ocpiSummaryToDirectoryStation(dto: OcpiStationSummaryDto): Stati
     y: 300,
     lat: Number(dto.latitude),
     lng: Number(dto.longitude),
-    detourKm: 0.2,
-    connectors: connTypes.map((c) => ({
-      type: c as Connector,
-      kw: maxKw,
-      count: Math.max(1, dto.availability.totalEvses),
-      available: dto.availability.availableEvses,
+    detourKm: 0,
+    connectors: groups.map((g) => ({
+      type: g.type,
+      kw: g.maxPowerKw ?? null,
+      count: g.evseCount || null,
+      ...(typeof g.availableEvses === "number" ? { available: g.availableEvses } : {}),
     })),
-    priceLabel,
-    sampleAvailable: dto.availability.availableEvses,
-    sampleTotal: dto.availability.totalEvses,
-    openNow: true,
-    hours: "24 hours",
+    priceLabel: formatOcpiTariffLabel(dto.primaryTariff),
+    sampleAvailable: av.availabilityVerified ? av.availableEvses : 0,
+    sampleTotal: av.totalEvses,
+    openNow: dto.openNow === true,
+    hours: dto.openingHours ?? "Hours not listed",
     amenities: [],
   };
 }
@@ -188,6 +214,17 @@ export async function fetchNearbyOcpiStations(params: {
   sp.set("size", String(params.size ?? 100));
 
   return fetchJsonWithTimeout<OcpiPagedStationsResponse>(`${base}/api/stations/nearby?${sp.toString()}`);
+}
+
+/** Every partner station, or null when any page fails, so a half list never hides stations. */
+export async function fetchAllOcpiStations(): Promise<OcpiStationSummaryDto[] | null> {
+  const items: OcpiStationSummaryDto[] = [];
+  for (let page = 0; ; page++) {
+    const res = await fetchNearbyOcpiStations({ page, size: 100 });
+    if (!res) return null;
+    items.push(...res.items);
+    if (!res.items.length || items.length >= res.total) return items;
+  }
 }
 
 export async function fetchOcpiStationDetail(id: string): Promise<OcpiStationDetailDto | null> {

@@ -16,6 +16,7 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.util.UriComponentsBuilder;
 
 import java.time.Instant;
+import java.time.temporal.ChronoUnit;
 import java.util.List;
 
 /**
@@ -75,14 +76,22 @@ public class Ocpi221ProviderAdapter implements ProviderAdapter {
     public SyncSummary syncLocations(ChargingProviderEntity provider, Instant incrementalSince) {
         String token = credentialService.getDecryptedAccessToken(provider);
         ProviderCredentialEntity cred = credentialService.getCredentialRecord(provider);
-        String baseEndpoint = versionService.resolveEndpoint(cred, "locations", "CPO")
+        String baseEndpoint = versionService.resolveEndpoint(cred, "locations", "SENDER")
                 .orElseThrow(() -> new OcpiClientException("CPO locations endpoint not configured", 502, 3000));
 
         String url = buildPaginatedQueryUrl(baseEndpoint, incrementalSince);
-        List<Location> locations = httpClient.getAllPaginated(url, token, Location.class);
+        var fetched = httpClient.fetchAll(url, token, Location.class);
+        if (incrementalSince == null && fetched.items().isEmpty()) {
+            // Treating an empty feed as "all stations closed" would wipe the partner off the map
+            throw new OcpiClientException("Partner returned no readable locations for a full sync", 502, 3000);
+        }
         DataSourceType dataSource = provider.isSimulated() ? DataSourceType.SIMULATED : DataSourceType.OCPI_CPO;
-        int processed = locationService.persistLocations(provider, locations, dataSource);
-        return new SyncSummary(processed, incrementalSince != null);
+        var saved = locationService.persistLocations(provider, fetched.items(), dataSource);
+        int rejected = fetched.rejected() + saved.rejected();
+        if (incrementalSince == null && rejected == 0) {
+            locationService.hideStationsMissingFrom(provider, fetched.items());
+        }
+        return new SyncSummary(saved.processed(), incrementalSince != null, rejected);
     }
 
     @Override
@@ -92,14 +101,17 @@ public class Ocpi221ProviderAdapter implements ProviderAdapter {
         }
         String token = credentialService.getDecryptedAccessToken(provider);
         ProviderCredentialEntity cred = credentialService.getCredentialRecord(provider);
-        var endpointOpt = versionService.resolveEndpoint(cred, "tariffs", "CPO");
+        var endpointOpt = versionService.resolveEndpoint(cred, "tariffs", "SENDER");
         if (endpointOpt.isEmpty()) {
             return new SyncSummary(0, false);
         }
         String url = buildPaginatedQueryUrl(endpointOpt.get(), null);
-        List<Tariff> tariffs = httpClient.getAllPaginated(url, token, Tariff.class);
-        int processed = tariffService.persistTariffs(provider, tariffs);
-        return new SyncSummary(processed, false);
+        var fetched = httpClient.fetchAll(url, token, Tariff.class);
+        int processed = tariffService.persistTariffs(provider, fetched.items());
+        if (fetched.rejected() == 0) {
+            tariffService.removeTariffsMissingFrom(provider, fetched.items());
+        }
+        return new SyncSummary(processed, false, fetched.rejected());
     }
 
     @Override
@@ -109,7 +121,7 @@ public class Ocpi221ProviderAdapter implements ProviderAdapter {
         }
         String token = credentialService.getDecryptedAccessToken(provider);
         ProviderCredentialEntity cred = credentialService.getCredentialRecord(provider);
-        var endpointOpt = versionService.resolveEndpoint(cred, "sessions", "CPO");
+        var endpointOpt = versionService.resolveEndpoint(cred, "sessions", "SENDER");
         if (endpointOpt.isEmpty()) {
             return new SyncSummary(0, false);
         }
@@ -129,7 +141,7 @@ public class Ocpi221ProviderAdapter implements ProviderAdapter {
         }
         String token = credentialService.getDecryptedAccessToken(provider);
         ProviderCredentialEntity cred = credentialService.getCredentialRecord(provider);
-        var endpointOpt = versionService.resolveEndpoint(cred, "cdrs", "CPO");
+        var endpointOpt = versionService.resolveEndpoint(cred, "cdrs", "SENDER");
         if (endpointOpt.isEmpty()) {
             return new SyncSummary(0, false);
         }
@@ -144,7 +156,7 @@ public class Ocpi221ProviderAdapter implements ProviderAdapter {
                 .queryParam("limit", DEFAULT_PAGE_LIMIT)
                 .queryParam("offset", 0);
         if (dateFrom != null) {
-            builder.queryParam("date_from", dateFrom.toString());
+            builder.queryParam("date_from", dateFrom.truncatedTo(ChronoUnit.SECONDS).toString());
         }
         return builder.build(true).toUriString();
     }

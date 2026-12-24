@@ -27,7 +27,8 @@ public final class ChargeMateApiDtos {
             Instant lastUpdated,
             String dataSource,
             boolean simulated,
-            PredictionPlaceholderDto mlPrediction
+            PredictionPlaceholderDto mlPrediction,
+            Instant confirmedAt
     ) {}
 
     /**
@@ -81,7 +82,20 @@ public final class ChargeMateApiDtos {
             BigDecimal flatFee,
             BigDecimal parkingFeePerHour,
             String timeRestrictionsSummary,
-            Instant lastUpdated
+            Instant lastUpdated,
+            BigDecimal energyVatPercent,
+            BigDecimal energyPriceInclVat,
+            BigDecimal timePricePerHour,
+            BigDecimal timePriceInclVat,
+            boolean priceVaries
+    ) {}
+
+    /** Bays that offer one connector type. availableEvses is null when availability is not verified. */
+    public record ConnectorGroupDto(
+            String type,
+            BigDecimal maxPowerKw,
+            int evseCount,
+            Integer availableEvses
     ) {}
 
     public record StationSummaryDto(
@@ -101,7 +115,10 @@ public final class ChargeMateApiDtos {
             BigDecimal maxPowerKw,
             List<String> connectorTypes,
             AvailabilitySummaryDto availability,
-            TariffSummaryDto primaryTariff
+            TariffSummaryDto primaryTariff,
+            List<ConnectorGroupDto> connectorGroups,
+            Boolean openNow,
+            String openingHours
     ) {}
 
     public record StationDetailDto(
@@ -135,6 +152,47 @@ public final class ChargeMateApiDtos {
             Instant lastSyncAt
     ) {}
 
+    /** What anyone may see about a partner. */
+    public record PublicProviderDto(
+            UUID id,
+            String providerName,
+            ProviderAdapterType adapterType,
+            String countryCode,
+            String partyId,
+            String ocpiVersion,
+            IntegrationStatus integrationStatus,
+            int syncIntervalSeconds,
+            boolean simulated,
+            boolean supportsTariffs,
+            boolean supportsSessions,
+            boolean supportsCdrs,
+            Instant lastSyncAt
+    ) {}
+
+    /** Shown once. ChargeMate keeps only an encrypted copy. */
+    public record RegistrationTokenResponse(
+            String token,
+            String versionsUrl,
+            String partyId,
+            String countryCode
+    ) {}
+
+    public record ReadinessResponse(
+            UUID providerId,
+            IntegrationStatus status,
+            boolean readyToActivate,
+            List<String> blockers,
+            List<String> warnings,
+            int stations,
+            int publishedStations,
+            int evses,
+            int evsesWithKnownStatus,
+            int connectors,
+            int connectorsWithPrice,
+            Instant lastSyncAt,
+            Instant lastPushAt
+    ) {}
+
     public record SyncLogDto(
             Long id,
             String syncType,
@@ -156,7 +214,7 @@ public final class ChargeMateApiDtos {
             @NotNull ProviderAdapterType adapterType,
             @NotBlank @Size(min = 2, max = 2) String countryCode,
             @NotBlank @Size(min = 1, max = 3) String partyId,
-            @NotBlank @Size(max = 500) String baseUrl,
+            @Size(max = 500) String baseUrl,
             @Size(max = 500) String versionsUrl,
             @Min(30) @Max(86400) Integer syncIntervalSeconds,
             @Min(1) @Max(6000) Integer rateLimitRpm,

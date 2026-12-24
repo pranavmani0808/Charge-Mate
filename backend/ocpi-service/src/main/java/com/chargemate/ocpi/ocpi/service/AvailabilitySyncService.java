@@ -10,12 +10,15 @@ import com.chargemate.ocpi.ocpi.adapter.ProviderRegistry;
 import com.chargemate.ocpi.ocpi.client.OcpiClientException;
 import com.chargemate.ocpi.ocpi.client.OcpiRateLimitException;
 import com.chargemate.ocpi.repository.ChargingProviderRepository;
+import com.chargemate.ocpi.repository.ProviderSyncLogRepository;
+import jakarta.persistence.EntityNotFoundException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 
 import java.time.Instant;
+import java.time.temporal.ChronoUnit;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
@@ -30,23 +33,27 @@ import java.util.concurrent.ConcurrentHashMap;
 public class AvailabilitySyncService {
 
     private static final Logger log = LoggerFactory.getLogger(AvailabilitySyncService.class);
+    private static final long CLOCK_OVERLAP_SECONDS = 30;
 
     private final ChargingProviderRepository providerRepository;
     private final ProviderRegistry providerRegistry;
     private final SyncAuditLogger syncAuditLogger;
     private final OcpiProperties properties;
+    private final ProviderSyncLogRepository syncLogRepository;
     private final Map<UUID, Boolean> inFlightSyncs = new ConcurrentHashMap<>();
 
     public AvailabilitySyncService(
             ChargingProviderRepository providerRepository,
             ProviderRegistry providerRegistry,
             SyncAuditLogger syncAuditLogger,
-            OcpiProperties properties
+            OcpiProperties properties,
+            ProviderSyncLogRepository syncLogRepository
     ) {
         this.providerRepository = providerRepository;
         this.providerRegistry = providerRegistry;
         this.syncAuditLogger = syncAuditLogger;
         this.properties = properties;
+        this.syncLogRepository = syncLogRepository;
     }
 
     @Scheduled(fixedDelayString = "${chargemate.ocpi.scheduler-fixed-delay-ms:60000}")
@@ -55,7 +62,8 @@ public class AvailabilitySyncService {
             return;
         }
         List<ChargingProviderEntity> activeProviders = providerRepository.findByIntegrationStatusIn(
-                List.of(IntegrationStatus.ACTIVE, IntegrationStatus.DEGRADED, IntegrationStatus.SIMULATED));
+                List.of(IntegrationStatus.REGISTERED, IntegrationStatus.ACTIVE, IntegrationStatus.DEGRADED,
+                        IntegrationStatus.SIMULATED));
 
         Instant now = Instant.now();
         for (ChargingProviderEntity provider : activeProviders) {
@@ -83,17 +91,32 @@ public class AvailabilitySyncService {
             return 0;
         }
 
-        ChargingProviderEntity provider = providerRepository.findById(providerId)
-                .orElseThrow(() -> new IllegalArgumentException("Unknown provider: " + providerId));
+        try {
+            return runSync(providerId, forceFull);
+        } finally {
+            inFlightSyncs.remove(providerId);
+        }
+    }
 
-        Instant incrementalSince = (!forceFull && provider.getLastSyncAt() != null) ? provider.getLastSyncAt() : null;
+    private int runSync(UUID providerId, boolean forceFull) {
+        ChargingProviderEntity provider = providerRepository.findById(providerId)
+                .orElseThrow(() -> new EntityNotFoundException("Provider not found: " + providerId));
+
+        // Taken before the first request, so a change made while we are reading is picked up next time
+        Instant startedAt = Instant.now();
+        boolean full = forceFull || provider.getLastSyncAt() == null || provider.getLastFullSyncAt() == null
+                || provider.getLastFullSyncAt().isBefore(startedAt.minusSeconds(properties.fullSyncIntervalSeconds()));
+        // The overlap covers a partner whose clock runs slightly behind ours
+        Instant incrementalSince = full ? null : provider.getLastSyncAt().minusSeconds(CLOCK_OVERLAP_SECONDS);
         SyncType locSyncType = incrementalSince == null ? SyncType.LOCATIONS_FULL : SyncType.LOCATIONS_INCREMENTAL;
         var locLog = syncAuditLogger.start(provider, locSyncType);
 
         try {
             ProviderAdapter adapter = providerRegistry.resolve(provider.getAdapterType());
             ProviderAdapter.SyncSummary locResult = adapter.syncLocations(provider, incrementalSince);
-            syncAuditLogger.complete(locLog, SyncStatus.SUCCESS, locResult.recordsProcessed(), 200, null);
+            syncAuditLogger.complete(locLog, locResult.rejected() == 0 ? SyncStatus.SUCCESS : SyncStatus.PARTIAL,
+                    locResult.recordsProcessed(), 200,
+                    locResult.rejected() == 0 ? null : locResult.rejected() + " locations could not be read, see the log");
 
             if (provider.isSupportsTariffs()) {
                 var tLog = syncAuditLogger.start(provider, SyncType.TARIFFS);
@@ -125,23 +148,42 @@ public class AvailabilitySyncService {
                 }
             }
 
-            provider.setLastSyncAt(Instant.now());
-            provider.setIntegrationStatus(provider.isSimulated() ? IntegrationStatus.SIMULATED : IntegrationStatus.ACTIVE);
-            providerRepository.save(provider);
+            finish(providerId, startedAt, full, true);
             return locResult.recordsProcessed();
         } catch (OcpiRateLimitException ex) {
             syncAuditLogger.complete(locLog, SyncStatus.RATE_LIMITED, 0, 429, ex.getMessage());
-            provider.setIntegrationStatus(IntegrationStatus.DEGRADED);
-            providerRepository.save(provider);
+            finish(providerId, startedAt, full, false);
             throw ex;
         } catch (Exception ex) {
             syncAuditLogger.complete(locLog, SyncStatus.FAILED, 0, extractStatus(ex), ex.getMessage());
-            provider.setIntegrationStatus(IntegrationStatus.DEGRADED);
-            providerRepository.save(provider);
+            finish(providerId, startedAt, full, false);
             throw ex;
-        } finally {
-            inFlightSyncs.remove(providerId);
         }
+    }
+
+    /**
+     * Re-reads the partner first, because an admin may have disabled it during the sync. A sync only moves a
+     * partner between ACTIVE and DEGRADED; it never makes a hidden one visible.
+     */
+    private void finish(UUID providerId, Instant startedAt, boolean full, boolean succeeded) {
+        ChargingProviderEntity current = providerRepository.findById(providerId).orElseThrow();
+        if (succeeded) {
+            current.setLastSyncAt(startedAt);
+            if (full) current.setLastFullSyncAt(startedAt);
+        }
+        IntegrationStatus status = current.getIntegrationStatus();
+        if (current.isSimulated() && status.isLive()) {
+            current.setIntegrationStatus(succeeded ? IntegrationStatus.SIMULATED : IntegrationStatus.DEGRADED);
+        } else if (status.isLive()) {
+            current.setIntegrationStatus(succeeded ? IntegrationStatus.ACTIVE : IntegrationStatus.DEGRADED);
+        }
+        providerRepository.save(current);
+    }
+
+    /** Every push and poll writes a log row, so old ones have to go. */
+    @Scheduled(cron = "0 30 3 * * *")
+    public void pruneSyncLogs() {
+        syncLogRepository.deleteByStartedAtBefore(Instant.now().minus(30, ChronoUnit.DAYS));
     }
 
     private int extractStatus(Exception ex) {

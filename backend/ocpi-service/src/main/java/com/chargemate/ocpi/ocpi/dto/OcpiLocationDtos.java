@@ -25,7 +25,8 @@ public final class OcpiLocationDtos {
             GeoLocation coordinates,
             List<Evse> evses,
             OperatorBusinessDetails operator,
-            Hours openingTimes,
+            @JsonProperty("time_zone") String timeZone,
+            @JsonProperty("opening_times") Hours openingTimes,
             @JsonProperty("last_updated") Instant lastUpdated
     ) {}
 

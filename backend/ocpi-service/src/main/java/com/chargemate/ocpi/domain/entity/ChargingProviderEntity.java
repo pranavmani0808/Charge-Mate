@@ -43,7 +43,7 @@ public class ChargingProviderEntity {
     private IntegrationStatus integrationStatus = IntegrationStatus.PENDING;
 
     @Column(name = "sync_interval_seconds", nullable = false)
-    private int syncIntervalSeconds = 300;
+    private int syncIntervalSeconds = 240;
 
     @Column(name = "rate_limit_rpm", nullable = false)
     private int rateLimitRpm = 60;
@@ -62,6 +62,9 @@ public class ChargingProviderEntity {
 
     @Column(name = "last_sync_at")
     private Instant lastSyncAt;
+
+    @Column(name = "last_full_sync_at")
+    private Instant lastFullSyncAt;
 
     @Column(name = "created_at", nullable = false, updatable = false)
     private Instant createdAt;
@@ -125,6 +128,9 @@ public class ChargingProviderEntity {
 
     public boolean isSupportsCdrs() { return supportsCdrs; }
     public void setSupportsCdrs(boolean supportsCdrs) { this.supportsCdrs = supportsCdrs; }
+
+    public Instant getLastFullSyncAt() { return lastFullSyncAt; }
+    public void setLastFullSyncAt(Instant lastFullSyncAt) { this.lastFullSyncAt = lastFullSyncAt; }
 
     public Instant getLastSyncAt() { return lastSyncAt; }
     public void setLastSyncAt(Instant lastSyncAt) { this.lastSyncAt = lastSyncAt; }

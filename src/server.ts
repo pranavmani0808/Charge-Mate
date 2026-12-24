@@ -89,6 +89,15 @@ function checkHttpsRedirect(request: Request): Response | null {
   return null;
 }
 
+// Without this the browser blocks calls to a hosted OCPI service
+const OCPI_ORIGIN = (() => {
+  try {
+    return ` ${new URL(import.meta.env.VITE_OCPI_API_URL).origin}`;
+  } catch {
+    return "";
+  }
+})();
+
 const BASE_CSP_HEADERS = {
   "X-Content-Type-Options": "nosniff",
   "X-Frame-Options": "DENY",
@@ -136,7 +145,7 @@ export default {
             styleSrc,
             "img-src 'self' data: https: https://unpkg.com",
             "font-src 'self' data: https://fonts.gstatic.com https://fonts.googleapis.com",
-            "connect-src 'self' ws: wss: https://*.supabase.co http://localhost:8090 http://127.0.0.1:8090",
+            "connect-src 'self' ws: wss: https://*.supabase.co http://localhost:8090 http://127.0.0.1:8090" + OCPI_ORIGIN,
             "frame-ancestors 'none'",
             "base-uri 'self'",
             "form-action 'self'",

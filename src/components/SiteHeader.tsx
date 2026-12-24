@@ -55,7 +55,7 @@ export function SiteFooter() {
           <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" className="underline">
             © OpenStreetMap contributors
           </a>
-          , ODbL. Live availability is not reported.
+          , ODbL. Live availability comes only from connected networks.
         </span>
       </div>
     </footer>

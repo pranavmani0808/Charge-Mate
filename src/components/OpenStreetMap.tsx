@@ -162,14 +162,14 @@ export function OpenStreetMap({
   const isSingleStation = stations.length <= 1;
   const activeStation = !isSingleStation ? stations.find((s) => s.id === selectedId) : null;
   const activeStatus = activeStation
-    ? ((statusMap[activeStation.id]?.status ?? "available") as AvailabilityStatus)
-    : "available";
+    ? ((statusMap[activeStation.id]?.status ?? "unknown") as AvailabilityStatus)
+    : "unknown";
 
   const statusDotColor: Record<AvailabilityStatus, string> = {
     available: "bg-moss",
     occupied: "bg-amber-500",
-    offline: "bg-muted-foreground",
-    unknown: "bg-destructive",
+    offline: "bg-destructive",
+    unknown: "bg-muted-foreground",
   };
 
   useEffect(() => {

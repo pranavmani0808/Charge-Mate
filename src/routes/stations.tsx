@@ -4,7 +4,7 @@ import { Search, LayoutGrid, List, SlidersHorizontal, LocateFixed, Loader2 } fro
 import { StationCard } from "@/components/StationCard";
 import { StationFilters } from "@/components/StationFilters";
 import { Button } from "@/components/ui/button";
-import { ALL_DIRECTORY_STATIONS, maxKw } from "@/lib/demo-data";
+import { maxKw } from "@/lib/demo-data";
 import { emptyFilters, matchesStation, pageMeta } from "@/lib/discovery";
 import { useGeolocation, haversineDistance } from "@/hooks/useGeolocation";
 import { lookupTownGeo } from "@/lib/dynamic-routing";
@@ -29,7 +29,7 @@ const PAGE_SIZE = 60; // cards drawn at once; the list has well over a thousand
 function Directory() {
   const search = Route.useSearch();
   const { position, error: geoError, enabled, request: requestLocation, setSimulatedCity } = useGeolocation();
-  const { ocpiStations, statusMap, providers, backendOnline } = useOcpiDirectory();
+  const { catalog: combinedCatalog, statusMap, providers, backendOnline } = useOcpiDirectory();
   const [filters, setFilters] = useState({
     ...emptyFilters,
     query: search.q,
@@ -71,11 +71,6 @@ function Directory() {
     lng: position.coords.longitude,
   } : null;
 
-  const combinedCatalog = useMemo(() => {
-    const seenIds = new Set(ocpiStations.map((s) => s.id));
-    return [...ocpiStations, ...ALL_DIRECTORY_STATIONS.filter((s) => !seenIds.has(s.id))];
-  }, [ocpiStations]);
-
   // Calculate distance for all stations if user location is available
   const stationsWithDistance = useMemo(() => {
     return combinedCatalog.map((s) => {
@@ -92,7 +87,7 @@ function Directory() {
       .filter(({ station }) => {
         if (filters.available) {
           const live = statusMap[station.id];
-          if (live?.availabilityVerified && (live.availableEvses ?? 0) <= 0) {
+          if (!live?.availabilityVerified || (live.availableEvses ?? 0) <= 0) {
             return false;
           }
         }
@@ -129,9 +124,9 @@ function Directory() {
           <span className="text-xs text-muted-foreground">
             {combinedCatalog.length.toLocaleString("en-IN")} stations across India
           </span>
-          {backendOnline && (
+          {backendOnline && providers.length > 0 && (
             <p className="mt-1 text-[11px] font-medium text-moss">
-              OCPI Sync Connected · {providers.length} operator{providers.length === 1 ? "" : "s"}
+              Live data from {providers.length} network{providers.length === 1 ? "" : "s"}
               {providers.some((p) => p.simulated) ? " (Includes SIMULATED sandbox)" : ""}
             </p>
           )}

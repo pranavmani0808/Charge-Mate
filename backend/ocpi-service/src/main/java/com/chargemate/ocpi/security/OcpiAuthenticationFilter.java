@@ -22,17 +22,22 @@ import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.util.Base64;
 import java.util.List;
+import java.util.Set;
 import java.util.UUID;
 
 /**
  * Authenticates:
  * 1. Inbound OCPI 2.2.1 CPO push/callback requests on /ocpi/emsp/** via Authorization: Token <token>
- * 2. Provider administration mutation endpoints (/api/providers POST/PUT/DELETE) via X-Admin-Key
+ * 2. Provider administration (everything under /api/providers except the public list) via X-Admin-Key
  */
 @Component
 public class OcpiAuthenticationFilter extends OncePerRequestFilter {
 
     public static final String ATTR_PROVIDER_ID = "chargemate.ocpi.providerId";
+
+    /** All a partner may reach before registration is complete. */
+    private static final Set<String> HANDSHAKE_PATHS =
+            Set.of("/ocpi/emsp/versions", "/ocpi/emsp/2.2.1", "/ocpi/emsp/2.2.1/credentials");
 
     private final ProviderCredentialRepository credentialRepository;
     private final CredentialCryptoService cryptoService;
@@ -54,11 +59,12 @@ public class OcpiAuthenticationFilter extends OncePerRequestFilter {
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain)
             throws ServletException, IOException {
-        String path = request.getRequestURI();
+        // The decoded path, so an encoded letter cannot slip past these checks
+        String path = request.getServletPath();
         String method = request.getMethod();
 
         if (path.startsWith("/ocpi/emsp/")) {
-            UUID providerId = authenticateOcpiInbound(request);
+            UUID providerId = authenticateOcpiInbound(request, path);
             if (providerId == null) {
                 writeOcpiUnauthorized(response, "Missing or invalid OCPI Authorization Token");
                 return;
@@ -67,7 +73,8 @@ public class OcpiAuthenticationFilter extends OncePerRequestFilter {
             UsernamePasswordAuthenticationToken auth = new UsernamePasswordAuthenticationToken(
                     "ocpi-cpo:" + providerId, null, List.of(new SimpleGrantedAuthority("ROLE_OCPI_CPO")));
             SecurityContextHolder.getContext().setAuthentication(auth);
-        } else if (path.startsWith("/api/providers") && !"GET".equalsIgnoreCase(method) && !"OPTIONS".equalsIgnoreCase(method)) {
+        } else if (path.startsWith("/api/providers") && !"OPTIONS".equalsIgnoreCase(method)
+                && !("GET".equalsIgnoreCase(method) && path.equals("/api/providers"))) {
             if (!authenticateAdmin(request)) {
                 response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
                 response.setContentType(MediaType.APPLICATION_JSON_VALUE);
@@ -82,7 +89,7 @@ public class OcpiAuthenticationFilter extends OncePerRequestFilter {
         filterChain.doFilter(request, response);
     }
 
-    private UUID authenticateOcpiInbound(HttpServletRequest request) {
+    private UUID authenticateOcpiInbound(HttpServletRequest request, String path) {
         String authHeader = request.getHeader(HttpHeaders.AUTHORIZATION);
         if (authHeader == null || !authHeader.regionMatches(true, 0, "Token ", 0, 6)) {
             return null;
@@ -98,8 +105,16 @@ public class OcpiAuthenticationFilter extends OncePerRequestFilter {
         List<ProviderCredentialEntity> credentials = credentialRepository.findAll();
         for (ProviderCredentialEntity cred : credentials) {
             if (cred.getEncryptedTokenB() == null) continue;
-            String expectedTokenB = cryptoService.decrypt(cred.getEncryptedTokenB());
-            if (expectedTokenB == null) continue;
+            boolean registered = "ACTIVE".equals(cred.getCredentialStatus());
+            boolean registering = "HANDSHAKE_PENDING".equals(cred.getCredentialStatus()) && HANDSHAKE_PATHS.contains(path);
+            if (!registered && !registering) continue;
+            String expectedTokenB;
+            try {
+                expectedTokenB = cryptoService.decrypt(cred.getEncryptedTokenB());
+            } catch (IllegalStateException ex) {
+                logger.warn("Stored token for credential " + cred.getId() + " cannot be decrypted. Was the encryption key changed?");
+                continue;
+            }
 
             if (constantTimeEquals(expectedTokenB, rawCredential)
                     || (decodedCandidate != null && constantTimeEquals(expectedTokenB, decodedCandidate))) {

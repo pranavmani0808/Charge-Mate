@@ -67,31 +67,39 @@ export const Route = createFileRoute("/station/$id")({
   head: ({ params }) =>
     pageMeta(
       ALL_DIRECTORY_STATIONS.find((s) => s.id === params.id)?.name ?? "Station not found",
-      "Station details, connectors and power from open map listings. Live availability is not reported.",
+      "Station details, connectors and power from open map listings, with live availability where the network shares it.",
     ),
   component: StationDetail,
 });
 
+const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
+
 function StationDetail() {
   const { id } = Route.useParams();
   const statusMap = useStationStatus();
-  const { ocpiStations } = useOcpiDirectory();
+  const { catalog, ocpiSummaries } = useOcpiDirectory();
+  const summary = ocpiSummaries[id];
   const [directions, setDirections] = useState(false);
   const [ocpiDetail, setOcpiDetail] = useState<OcpiStationDetailDto | null>(null);
 
   useEffect(() => {
+    // Listing ids mean nothing to the OCPI service; it is asked again whenever a poll brings news
+    const ocpiId = summary?.id ?? (UUID.test(id) ? id : null);
+    if (!ocpiId) {
+      setOcpiDetail(null);
+      return;
+    }
     let active = true;
-    fetchOcpiStationDetail(id).then((detail) => {
+    fetchOcpiStationDetail(ocpiId).then((detail) => {
       if (active && detail) setOcpiDetail(detail);
     });
     return () => {
       active = false;
     };
-  }, [id]);
+  }, [id, summary]);
 
   const s =
-    ALL_DIRECTORY_STATIONS.find((st) => st.id === id) ??
-    ocpiStations.find((st) => st.id === id) ??
+    catalog.find((st) => st.id === id) ??
     (ocpiDetail ? ocpiSummaryToDirectoryStation(ocpiDetail.station) : undefined);
 
   if (!s)
@@ -106,7 +114,9 @@ function StationDetail() {
       </main>
     );
   const statusInfo = statusMap[s.id];
-  const sourceName = s.osmUrl ? "OpenStreetMap" : "Open Charge Map";
+  const tariff = ocpiDetail?.station.primaryTariff;
+  const isPartner = Boolean(ocpiDetail ?? summary);
+  const sourceName = isPartner ? s.brand : s.osmUrl ? "OpenStreetMap" : "Open Charge Map";
 
   // Group amenities by category
   const amenitiesByCategory = s.amenities.reduce<Record<string, Amenity[]>>((acc, amenity) => {
@@ -227,7 +237,9 @@ function StationDetail() {
               </tbody>
             </table>
             <p className="mt-3 text-xs text-muted-foreground">
-              Connector types and power from {sourceName}. Live status not reported.
+              {isPartner
+                ? `Reported by ${sourceName}. A bay with two connector types is counted under both.`
+                : `Connector types and power from ${sourceName}. Live status not reported.`}
             </p>
           </section>
 
@@ -274,15 +286,18 @@ function StationDetail() {
                       ? formatOcpiTariffLabel(statusInfo.tariff)
                       : s.priceLabel}
                 </p>
-                {ocpiDetail?.tariffs?.length ? (
+                {tariff ? (
                   <p className="mt-1 text-xs text-muted-foreground">
-                    OCPI Tariff ID: {ocpiDetail.tariffs[0].ocpiTariffId} · Currency: {ocpiDetail.tariffs[0].currency}
-                    {ocpiDetail.tariffs[0].flatFee ? ` · Session fee: ${ocpiDetail.tariffs[0].flatFee}` : ""}
-                    {ocpiDetail.tariffs[0].timeRestrictionsSummary ? ` · Window: ${ocpiDetail.tariffs[0].timeRestrictionsSummary}` : ""}
+                    Price from {sourceName}
+                    {tariff?.flatFee ? ` · Session fee: ${tariff.currency} ${tariff.flatFee}` : ""}
+                    {tariff?.parkingFeePerHour ? ` · Parking: ${tariff.currency} ${tariff.parkingFeePerHour} / hour` : ""}
+                    {tariff?.timeRestrictionsSummary ? ` · Hours: ${tariff.timeRestrictionsSummary}` : ""}
                   </p>
                 ) : (
                   <p className="mt-1 text-xs text-muted-foreground">
-                    Price from the {sourceName} listing, not an operator quote
+                    {isPartner
+                      ? `${sourceName} has not given a price for this station`
+                      : `Price from the ${sourceName} listing, not an operator quote`}
                   </p>
                 )}
               </div>
@@ -488,7 +503,9 @@ function StationDetail() {
             )}
           </div>
           <p className="mt-4 text-xs leading-relaxed text-muted-foreground">
-            {s.osmUrl ? (
+            {isPartner ? (
+              `Station data from ${sourceName}.`
+            ) : s.osmUrl ? (
               <>
                 <a href={s.osmUrl} target="_blank" rel="noopener noreferrer" className="underline">
                   Listing data

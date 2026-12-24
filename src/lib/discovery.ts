@@ -130,7 +130,8 @@ export const citiesIn = (state: string) => {
 };
 
 export const parsePriceLowerBound = (priceLabel?: string): number | null => {
-  if (!priceLabel) return null;
+  // The price filter is per kWh, so a charge by the hour cannot be compared with it
+  if (!priceLabel || priceLabel.endsWith("/ hour")) return null;
   const match = priceLabel.match(/(\d+(?:\.\d+)?)/);
   return match ? Number(match[1]) : null;
 };

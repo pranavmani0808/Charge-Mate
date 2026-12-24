@@ -2,6 +2,7 @@ package com.chargemate.ocpi.config;
 
 import com.chargemate.ocpi.security.OcpiAuthenticationFilter;
 import org.springframework.context.annotation.Bean;
+import org.springframework.http.HttpMethod;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
@@ -33,8 +34,11 @@ public class SecurityConfig {
                         .requestMatchers("/actuator/health", "/actuator/info").permitAll()
                         .requestMatchers("/api/stations/**").permitAll()
                         .requestMatchers("/mock-cpo/**").permitAll()
-                        .requestMatchers("/api/providers/**").permitAll() // Admin mutations enforced in OcpiAuthenticationFilter
-                        .requestMatchers("/ocpi/emsp/**").permitAll()    // OCPI token auth enforced in OcpiAuthenticationFilter
+                        .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/providers").permitAll()
+                        .requestMatchers("/api/providers/**").hasRole("ADMIN")   // role set by OcpiAuthenticationFilter
+                        .requestMatchers("/ocpi/emsp/**").hasRole("OCPI_CPO")    // role set by OcpiAuthenticationFilter
+                        .requestMatchers("/error").permitAll()
                         .anyRequest().authenticated()
                 )
                 .addFilterBefore(ocpiAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
