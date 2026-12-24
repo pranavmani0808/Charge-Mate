@@ -2,6 +2,7 @@ import ocmRawStations from "./ocm-stations.json";
 import beeRawStations from "./bee-stations.json";
 import osmRawStations from "./osm-stations.json";
 import wrongPins from "./wrong-pins.json";
+import tnLocations from "./tn-locations.json";
 import { type Amenity, type ConnectorStatus } from "./types";
 
 export type Connector = "CCS2" | "Type 2" | "CHAdeMO" | "Bharat DC-001";
@@ -29,7 +30,26 @@ export interface Station {
   access?: string;
   osmUrl?: string; // set only for OpenStreetMap records (ODbL)
   beeRecord?: string; // set only for records from the government (BEE) list
+  location?: PinLocation; // set only in Tamil Nadu
 }
+
+// Where a Tamil Nadu pin stands and how far it could be checked against OpenStreetMap, ODbL 1.0
+// (see scripts/build-tn-locations.py). No pin was moved, and nobody has visited the sites.
+export interface PinLocation {
+  place?: string; // nearest village or area, within 3 km
+  road?: string; // road the pin stands on
+  check: "map" | "address" | "area" | "unchecked";
+  why: string;
+  osm?: string; // the OpenStreetMap fuel station that matches
+}
+const TN_LOCATIONS = tnLocations as Record<string, PinLocation>;
+
+export const LOCATION_CHECKS: Record<PinLocation["check"], string> = {
+  map: "Location cross-checked",
+  address: "Location matches the listed address",
+  area: "Only the wider area is checked",
+  unchecked: "Location not checked",
+};
 
 export const BRANDS = [
   "Tata Power EZ",
@@ -219,8 +239,10 @@ interface BeeStation {
 }
 
 // Says the name is missing, and tells stations apart by the operator and town the list does give.
-const unnamed = (o: BeeStation) =>
-  `Unnamed ${(o.operator ?? "charging").replace(/ \(.*\)$/, "")} station, ${o.town.replace(/^Near /, "near ")}`;
+const unnamed = (o: BeeStation) => {
+  const place = TN_LOCATIONS[o.id]?.place;
+  return `Unnamed ${(o.operator ?? "charging").replace(/ \(.*\)$/, "")} station, ${place ? `near ${place}` : o.town.replace(/^Near /, "near ")}`;
+};
 
 const BEE_RECORDS = beeRawStations as BeeStation[];
 const BEE_STATIONS: Station[] = BEE_RECORDS.map((o) => ({
@@ -254,7 +276,9 @@ export const ALL_DIRECTORY_STATIONS: Station[] = [
   ...OCM_STATIONS,
   ...OSM_STATIONS.filter((s) => !REPLACED.has(s.id)),
   ...BEE_STATIONS,
-].filter((s) => !(s.id in wrongPins)); // the listed address and the pin are in different towns
+]
+  .filter((s) => !(s.id in wrongPins)) // the listed address and the pin are in different towns
+  .map((s) => (TN_LOCATIONS[s.id] ? { ...s, location: TN_LOCATIONS[s.id] } : s));
 
 // Stable numbering for map labels
 export const STATION_NUMBER: Record<string, number> = Object.fromEntries(

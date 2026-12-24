@@ -1,11 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { ALL_DIRECTORY_STATIONS, connectorLabel, maxKw, powerLabel } from "@/lib/demo-data";
+import { ALL_DIRECTORY_STATIONS, LOCATION_CHECKS, connectorLabel, maxKw, powerLabel } from "@/lib/demo-data";
 import { citiesIn, emptyFilters, matchesStation, STATE_COUNTS } from "@/lib/discovery";
 import { stationsAlongRoute } from "@/lib/route-stations";
 import { usableKw } from "@/lib/trip-planner";
 import beeFlagged from "@/lib/bee-flagged.json";
 import beeStations from "@/lib/bee-stations.json";
 import wrongPins from "@/lib/wrong-pins.json";
+import tnLocations from "@/lib/tn-locations.json";
 import { HIGHWAY_LAT_LONS } from "@/components/OpenStreetMap";
 
 describe("Real station directory", () => {
@@ -45,6 +46,19 @@ describe("Real station directory", () => {
     const other = bee.filter((s) => s.connectors.every((c) => /2W|Bharat/.test(c.type)));
     expect(other.length).toBeGreaterThan(100);
     expect(other.every((s) => usableKw(s, car) === 0)).toBe(true);
+  });
+
+  it("says where every Tamil Nadu pin stands and how far it was checked, without moving it", () => {
+    const tn = ALL_DIRECTORY_STATIONS.filter((s) => s.state === "Tamil Nadu");
+    expect(tn.every((s) => s.location && s.location.why && s.location.check in LOCATION_CHECKS)).toBe(true);
+    expect(Object.keys(tnLocations).every((id) => id in wrongPins || tn.some((s) => s.id === id))).toBe(true);
+    expect(tn.filter((s) => s.location!.place || s.location!.road).length / tn.length).toBeGreaterThan(0.95);
+    for (const b of beeStations) {
+      const shown = tn.find((s) => s.id === b.id);
+      if (shown) expect([shown.lat, shown.lng]).toEqual([b.lat, b.lng]);
+    }
+    const placed = tn.find((s) => s.beeRecord && s.location!.place)!;
+    expect(matchesStation(placed, { ...emptyFilters, query: placed.location!.place! })).toBe(true);
   });
 
   it("never reports live availability", () => {

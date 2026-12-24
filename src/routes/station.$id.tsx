@@ -26,7 +26,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { RouteMap } from "@/components/RouteMap";
 import { OpenStreetMap } from "@/components/OpenStreetMap";
-import { ALL_DIRECTORY_STATIONS, powerLabel } from "@/lib/demo-data";
+import { ALL_DIRECTORY_STATIONS, LOCATION_CHECKS, powerLabel } from "@/lib/demo-data";
 import { type Amenity, type AmenityCategory } from "@/lib/types";
 import { pageMeta } from "@/lib/discovery";
 import { getCpoAppForBrand } from "@/lib/cpo-deeplinks";
@@ -150,6 +150,20 @@ function StationDetail() {
             <p className="mt-1 font-mono text-xs text-muted-foreground">
               GPS: {s.lat.toFixed(5)}° N, {s.lng.toFixed(5)}° E
             </p>
+          )}
+          {s.location && (
+            <div className="mt-3 text-sm text-muted-foreground" data-testid="pin-location">
+              {(s.location.place || s.location.road) && (
+                <p>
+                  On the map:{" "}
+                  {[s.location.road, s.location.place && `near ${s.location.place}`].filter(Boolean).join(", ")}
+                </p>
+              )}
+              <p className="mt-1 text-xs">
+                <span className="font-medium text-foreground">{LOCATION_CHECKS[s.location.check]}.</span>{" "}
+                {s.location.why}.
+              </p>
+            </div>
           )}
         </div>
         <div className="flex flex-wrap items-center gap-2">

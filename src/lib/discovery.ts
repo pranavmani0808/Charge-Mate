@@ -139,7 +139,7 @@ export const matchesStation = (s: Station, f: StationFilters) => {
   const maxAllowedPrice = f.maxPrice ? Number(f.maxPrice) : null;
   const stationPrice = parsePriceLowerBound(s.priceLabel);
   return (
-    `${s.name} ${s.town} ${s.state} ${s.brand} ${s.beeRecord ? s.address : ""}`.toLowerCase().includes(f.query.trim().toLowerCase()) &&
+    `${s.name} ${s.town} ${s.state} ${s.brand} ${s.beeRecord ? s.address : ""} ${s.location?.place ?? ""} ${s.location?.road ?? ""}`.toLowerCase().includes(f.query.trim().toLowerCase()) &&
     (!f.brand || s.brand === f.brand) &&
     (!f.city || inCity(s, f.city)) &&
     (!f.state || s.state === f.state) &&
