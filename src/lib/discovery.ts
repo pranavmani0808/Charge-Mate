@@ -13,6 +13,7 @@ export type StationFilters = {
   connector: string;
   power: string;
   maxPrice?: string;
+  amenity?: string;
   available: boolean;
   open: boolean;
 };
@@ -24,6 +25,7 @@ export const emptyFilters: StationFilters = {
   connector: "",
   power: "",
   maxPrice: "",
+  amenity: "",
   available: false,
   open: false,
 };
@@ -139,13 +141,14 @@ export const matchesStation = (s: Station, f: StationFilters) => {
   const maxAllowedPrice = f.maxPrice ? Number(f.maxPrice) : null;
   const stationPrice = parsePriceLowerBound(s.priceLabel);
   return (
-    `${s.name} ${s.town} ${s.state} ${s.brand} ${s.beeRecord ? s.address : ""}`.toLowerCase().includes(f.query.trim().toLowerCase()) &&
+    `${s.name} ${s.town} ${s.state} ${s.brand} ${s.beeRecord ? s.address : ""} ${s.location?.place ?? ""} ${s.location?.road ?? ""}`.toLowerCase().includes(f.query.trim().toLowerCase()) &&
     (!f.brand || s.brand === f.brand) &&
     (!f.city || inCity(s, f.city)) &&
     (!f.state || s.state === f.state) &&
     (!f.connector || s.connectors.some((c) => c.type === f.connector)) &&
     (!tier || (maxKw(s) >= tier.min && maxKw(s) <= tier.max)) &&
     (!maxAllowedPrice || (stationPrice !== null && stationPrice <= maxAllowedPrice)) &&
+    (!f.amenity || s.amenities.some((a) => a.category === f.amenity)) &&
     (!f.available || s.sampleAvailable > 0) &&
     (!f.open || s.openNow)
   );

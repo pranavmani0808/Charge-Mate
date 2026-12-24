@@ -9,7 +9,13 @@ import {
   suggestPlaces,
 } from "@/lib/road-network";
 import { cumulativeKm, projectOnLine, stationsAlongRoute } from "@/lib/route-stations";
-import { formatDuration, planStops, usableKw, type TripVehicle } from "@/lib/trip-planner";
+import {
+  formatDuration,
+  planStops,
+  stationsInReach,
+  usableKw,
+  type TripVehicle,
+} from "@/lib/trip-planner";
 
 const file = readFileSync("public/roads/india-roads.bin");
 const network = parseRoadNetwork(Uint8Array.from(file).buffer);
@@ -179,6 +185,55 @@ describe("Charging stops", () => {
       ok: false,
       reason: "low-battery",
     });
+  });
+
+  const reach = (a: string, b: string, leftKm: number, fromKm = 0) => {
+    const r = routeBetween(a, b);
+    return stationsInReach({
+      along: stationsAlongRoute(r.line, ALL_DIRECTORY_STATIONS, 5, r.distanceKm),
+      around: ALL_DIRECTORY_STATIONS,
+      here: findPlace(places, a)!,
+      fromKm,
+      leftKm,
+      reserveKm: car.rangeKm / 10,
+      vehicle: car,
+    });
+  };
+
+  it.each([
+    ["Madurai", "Kanyakumari", 50],
+    ["Madurai", "Chennai", 50],
+    ["Kanyakumari", "Madurai", 50],
+    ["Chennai", "Madurai", 250],
+    ["Chennai", "Madurai", 150],
+  ])("offers at least 4 verified chargers from %s towards %s with %i km left", (a, b, leftKm) => {
+    const found = reach(a, b, leftKm);
+    expect(found.length).toBeGreaterThanOrEqual(4);
+    expect(found.map((r) => r.driveKm)).toEqual(found.map((r) => r.driveKm).sort((x, y) => x - y));
+    for (const r of found) {
+      expect(r.station.location?.check).toBe("map");
+      expect(r.driveKm).toBeLessThanOrEqual(leftKm);
+      expect(usableKw(r.station, car)).toBeGreaterThan(0);
+    }
+  });
+
+  it("counts from where the car is, marks a tight reach, and says when nothing is in reach", () => {
+    const later = reach("Chennai", "Madurai", 150, 100);
+    expect(later.length).toBeGreaterThan(3);
+    expect(later.every((r) => !r.onRoute || r.station.km >= 100)).toBe(true);
+    const base = {
+      around: [],
+      here: { lat: 10, lng: 78 },
+      leftKm: 100,
+      reserveKm: 20,
+      vehicle: car,
+    };
+    const along = [charger("a", 50), charger("b", 90), charger("c", 120)];
+    expect(stationsInReach({ ...base, along }).map((r) => [r.station.id, r.tight])).toEqual([
+      ["a", false],
+      ["b", true],
+    ]);
+    expect(stationsInReach({ ...base, along: [charger("c", 120)] })).toEqual([]);
   });
 
   it("formats durations", () => {

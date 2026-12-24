@@ -111,7 +111,7 @@ test.describe('ChargeMate Core 9 Features Test Suite', () => {
   // Feature 8: Station Directory with Filters (Power, Operator, City) & Geolocation Sort
   test('8. Station Directory filtering, search, and Nearest to me sort', async ({ page }) => {
     await page.goto('/stations');
-    await expect(page.getByRole('heading', { name: 'Stations in India' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Stations in Tamil Nadu' })).toBeVisible();
 
     // Verify sort dropdown has Nearest to me
     const sortSelect = page.getByLabel('Sort stations');
@@ -134,10 +134,10 @@ test.describe('ChargeMate Core 9 Features Test Suite', () => {
 
   // Feature 9: Station Detail Page with Google Maps Directions & Availability Status
   test('9. Station Detail page with specs and Google Maps directions button', async ({ page }) => {
-    await page.goto('/station/ocm-311598');
+    await page.goto('/station/ocm-311542');
     await page.waitForLoadState('load');
     
-    await expect(page.locator('h1')).toContainText('Corporation Parking Lot');
+    await expect(page.locator('h1')).toContainText('JC Residency Madurai');
     await expect(page.getByRole('definition').filter({ hasText: 'kW' })).toBeVisible();
     
     // Click Directions button once React hydration completes
@@ -205,6 +205,7 @@ test.describe('ChargeMate Core 9 Features Test Suite', () => {
   test('12. Trips outside Tamil Nadu, unknown places and a flat battery', async ({ page }) => {
     await page.goto('/planner?from=Mumbai&to=Pune');
     await expect(page.getByText(/^1[3-6]\d km$/)).toBeVisible();
+    await expect(page.getByText(/only shows verified stations in Tamil Nadu for now/)).toBeVisible();
     await page.goto('/planner?from=Chennai&to=Zzzzz');
     await expect(page.getByText('We could not find “Zzzzz”')).toBeVisible();
   });
@@ -230,4 +231,31 @@ test.describe('ChargeMate Core 9 Features Test Suite', () => {
     ).toHaveCount(0);
   });
 
+  // Feature 14: Where to charge when the range left does not cover the trip
+  for (const [from, to, left] of [
+    ['Madurai', 'Kanyakumari', 50],
+    ['Kanyakumari', 'Madurai', 50],
+    ['Chennai', 'Madurai', 250],
+    ['Chennai', 'Madurai', 150],
+  ] as const) {
+    test(`14. ${from} to ${to} with ${left} km left lists stations to charge at`, async ({ page }) => {
+      await page.goto(`/planner?from=${from}&to=${to}`);
+      await expect(page.getByText('Trip distance')).toBeVisible();
+      await page.getByLabel('Driving range').fill('300');
+      await page.getByLabel('Range left now').fill(String(left));
+      await page.getByRole('button', { name: /Find charging stops/ }).click();
+      const alert = page.getByRole('region', { name: 'Charge before' });
+      await expect(alert).toContainText(new RegExp(`about (${left}|${left - 1}|${left - 2}|${left - 3}) km left`));
+      expect(await alert.getByTestId('reachable').count()).toBeGreaterThanOrEqual(4);
+    });
+  }
+
+  test('14. No alert when the battery covers the trip', async ({ page }) => {
+    await page.goto('/planner?from=Chennai&to=Madurai');
+    await expect(page.getByText('Trip distance')).toBeVisible();
+    await page.getByLabel('Driving range').fill('700');
+    await page.getByLabel('Range left now').fill('700');
+    await page.getByRole('button', { name: /Find charging stops/ }).click();
+    await expect(page.getByRole('region', { name: 'Charge before' })).toHaveCount(0);
+  });
 });

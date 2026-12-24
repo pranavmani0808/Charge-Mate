@@ -166,15 +166,14 @@ export function StationCard({
         </p>
       )}
 
-      {s.amenities.length > 0 && (
-        <p className="mt-3 text-xs text-muted-foreground">
-          {s.amenities
-            .slice(0, 3)
-            .map((a) => (typeof a === "string" ? a : a?.name || ""))
-            .filter(Boolean)
-            .join(" · ")}
-        </p>
-      )}
+      <p className="mt-3 text-xs text-muted-foreground">
+        {s.amenities.length > 0
+          ? `Nearby: ${s.amenities
+              .slice(0, 3)
+              .map((a) => a.name)
+              .join(" · ")}`
+          : "Food, tea and restroom: not known"}
+      </p>
 
       <div className="mt-auto flex items-center justify-between gap-2 pt-4">
         {onRoute ? (

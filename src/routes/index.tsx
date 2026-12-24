@@ -21,8 +21,8 @@ import plaza from "@/assets/charging-plaza.jpg";
 export const Route = createFileRoute("/")({
   head: () =>
     pageMeta(
-      "Find your next charge in India",
-      "Explore multi-brand EV charging stations across India and plan a Chennai to Madurai trip with illustrative local demo data.",
+      "Find your next charge in Tamil Nadu",
+      "EV charging stations in Tamil Nadu with a verified location, and a trip planner that finds your charging stops.",
     ),
   component: Explore,
 });
@@ -41,7 +41,7 @@ function Explore() {
       <section className="border-b border-border pb-8 pt-9 md:pt-12">
         <div className="mb-3 flex items-center gap-2 text-xs font-medium text-moss">
           <MapPin className="size-3.5" />
-          India
+          Tamil Nadu
         </div>
         <h1 className="text-3xl font-semibold leading-tight md:text-4xl">Find your next charge.</h1>
         <p className="mt-3 text-sm text-muted-foreground md:text-base">
@@ -56,14 +56,20 @@ function Explore() {
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h2 className="text-xl font-semibold">Explore charging stations</h2>
             <div className="flex items-center gap-3">
-              <Button asChild variant="outline" size="sm" className="h-7 gap-1.5 text-xs text-moss hover:border-moss">
+              <Button
+                asChild
+                variant="outline"
+                size="sm"
+                className="h-7 gap-1.5 text-xs text-moss hover:border-moss"
+              >
                 <Link to="/stations" search={{ nearby: "true" }}>
                   <LocateFixed className="size-3.5" />
                   Nearby chargers
                 </Link>
               </Button>
               <span className="text-xs text-muted-foreground hidden sm:inline">
-                {ALL_DIRECTORY_STATIONS.length.toLocaleString("en-IN")} stations across India
+                {ALL_DIRECTORY_STATIONS.length.toLocaleString("en-IN")} stations with a verified
+                location
               </span>
             </div>
           </div>
@@ -74,7 +80,7 @@ function Explore() {
               className="field-input pl-10"
               value={city}
               onChange={(e) => setCity(e.target.value)}
-              placeholder="Search a city in any state"
+              placeholder="Search a city in Tamil Nadu"
             />
           </label>
           <div className="mt-4 flex flex-wrap gap-2">
@@ -104,22 +110,24 @@ function Explore() {
             ))}
           </div>
           <div className="mt-6 flex items-center justify-between border-b border-border pb-3">
-            <span className="label-mono text-muted-foreground">Browse by state</span>
-            <select
-              aria-label="State"
-              className="h-8 rounded-sm border border-border bg-card px-2 text-xs"
-              value={state}
-              onChange={(e) => {
-                setState(e.target.value);
-                setCity("");
-              }}
-            >
-              {STATE_COUNTS.map(([name, count]) => (
-                <option key={name} value={name}>
-                  {name} ({count})
-                </option>
-              ))}
-            </select>
+            <span className="label-mono text-muted-foreground">Browse by city</span>
+            {STATE_COUNTS.length > 1 && (
+              <select
+                aria-label="State"
+                className="h-8 rounded-sm border border-border bg-card px-2 text-xs"
+                value={state}
+                onChange={(e) => {
+                  setState(e.target.value);
+                  setCity("");
+                }}
+              >
+                {STATE_COUNTS.map(([name, count]) => (
+                  <option key={name} value={name}>
+                    {name} ({count})
+                  </option>
+                ))}
+              </select>
+            )}
           </div>
           <div className="mt-1 grid grid-cols-2 gap-x-5 md:grid-cols-3">
             {cities.map(({ name, count }) => {
@@ -141,12 +149,14 @@ function Explore() {
           </div>
           {!cities.length && (
             <p className="py-5 text-sm text-muted-foreground">
-              {query ? "No matching city. Try Chennai or Bengaluru." : "Stations here list no city yet."}
+              {query
+                ? "No matching city. Try Chennai or Bengaluru."
+                : "Stations here list no city yet."}
             </p>
           )}
           <p className="mt-3 text-xs text-muted-foreground">
-            Counts are Open Charge Map, OpenStreetMap and BEE government listings within {CITY_RADIUS_KM} km of each city, not
-            total station coverage.
+            Counts are Open Charge Map, OpenStreetMap and BEE government listings within{" "}
+            {CITY_RADIUS_KM} km of each city, not total station coverage.
           </p>
         </div>
         <div className="overflow-hidden rounded-md border border-border bg-card">
@@ -182,7 +192,8 @@ function Explore() {
           <div>
             <h2 className="text-xl font-semibold">Along the highway</h2>
             <p className="mt-1 text-xs text-muted-foreground">
-              Open Charge Map, OpenStreetMap and BEE government listings within 5 km of the Chennai–Madurai road.
+              Open Charge Map, OpenStreetMap and BEE government listings within 5 km of the
+              Chennai–Madurai road.
             </p>
           </div>
           <Button asChild variant="ghost" size="sm">

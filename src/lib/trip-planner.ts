@@ -1,3 +1,4 @@
+import { haversineDistance } from "@/hooks/useGeolocation";
 import { CONNECTORS, type Connector, type Station } from "@/lib/demo-data";
 
 export interface TripVehicle {
@@ -161,6 +162,73 @@ export function planStops({
       0,
     ),
   };
+}
+
+export interface Reachable {
+  station: Station;
+  /** Road distance to the charger, estimated for the part off the route. */
+  driveKm: number;
+  /** Range still showing on arrival. */
+  spareKm: number;
+  /** Arriving there would use up the reserve. */
+  tight: boolean;
+  onRoute: boolean;
+}
+
+/** A rider needs a choice, because one charger may be busy or broken. */
+export const MIN_CHOICES = 4;
+
+/**
+ * Chargers this car can use and reach with the range it has left, nearest first. Stations on the way come from
+ * `along` (with `km` and `detourKm`). When fewer than four of those are in safe reach, the nearest ones around the
+ * car fill the list.
+ */
+export function stationsInReach({
+  along,
+  around,
+  here,
+  fromKm = 0,
+  leftKm,
+  reserveKm,
+  vehicle,
+}: {
+  along: Station[];
+  around: Station[];
+  here: { lat: number; lng: number };
+  fromKm?: number;
+  leftKm: number;
+  reserveKm: number;
+  vehicle: TripVehicle;
+}): Reachable[] {
+  const entry = (station: Station, driveKm: number, onRoute: boolean): Reachable => ({
+    station,
+    driveKm,
+    spareKm: leftKm - driveKm,
+    tight: leftKm - driveKm < reserveKm,
+    onRoute,
+  });
+  const usable = (s: Station) => usableKw(s, vehicle) > 0;
+  const found = along
+    .filter((s) => s.km >= fromKm && usable(s))
+    .map((s) => entry(s, s.km - fromKm + s.detourKm * DETOUR_WINDING, true))
+    .filter((r) => r.spareKm >= 0);
+  const missing = MIN_CHOICES - found.filter((r) => !r.tight).length;
+  if (missing > 0) {
+    const onRoute = new Set(along.map((s) => s.id));
+    found.push(
+      ...around
+        .filter(
+          (s) => s.lat !== undefined && s.lng !== undefined && !onRoute.has(s.id) && usable(s),
+        )
+        .map((s) =>
+          entry(s, haversineDistance(here.lat, here.lng, s.lat!, s.lng!) * DETOUR_WINDING, false),
+        )
+        .filter((r) => r.spareKm >= 0)
+        .sort((a, b) => a.driveKm - b.driveKm)
+        .slice(0, missing),
+    );
+  }
+  return found.sort((a, b) => a.driveKm - b.driveKm);
 }
 
 export function formatDuration(minutes: number): string {
