@@ -51,7 +51,7 @@ export function SiteFooter() {
       <div className="mx-auto flex max-w-7xl flex-wrap justify-between gap-3 px-5 py-6 text-xs text-muted-foreground md:px-8">
         <span>ChargeMate · India</span>
         <span>
-          Station data: Open Charge Map, CC BY 4.0, and{" "}
+          Station data: Open Charge Map, CC BY 4.0, Bureau of Energy Efficiency (BEE) list to 26 Oct 2025, and{" "}
           <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" className="underline">
             © OpenStreetMap contributors
           </a>

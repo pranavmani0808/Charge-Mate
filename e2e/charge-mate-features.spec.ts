@@ -214,6 +214,7 @@ test.describe('ChargeMate Core 9 Features Test Suite', () => {
     await page.goto('/planner?from=Chennai&to=Madurai');
     const firstStop = page.getByRole('listitem').filter({ hasText: /%\s*→\s*\d+%/ }).first().getByRole('link');
     const name = (await firstStop.textContent())!.trim();
+    const href = (await firstStop.getAttribute('href'))!;
     await firstStop.click();
     await expect(page.locator('h1')).toHaveText(name);
 
@@ -225,7 +226,7 @@ test.describe('ChargeMate Core 9 Features Test Suite', () => {
     await page.goto('/planner?from=Chennai&to=Madurai');
     await expect(page.getByText(/Skipped because of recent rider reports/)).toContainText(name);
     await expect(
-      page.getByRole('listitem').filter({ hasText: /%\s*→\s*\d+%/ }).filter({ hasText: name }),
+      page.getByRole('listitem').filter({ hasText: /%\s*→\s*\d+%/ }).locator(`a[href="${href}"]`), // names can repeat
     ).toHaveCount(0);
   });
 

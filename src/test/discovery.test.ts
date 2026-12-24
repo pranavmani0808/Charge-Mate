@@ -2,6 +2,9 @@ import { describe, expect, it } from "vitest";
 import { ALL_DIRECTORY_STATIONS, connectorLabel, maxKw, powerLabel } from "@/lib/demo-data";
 import { citiesIn, emptyFilters, matchesStation, STATE_COUNTS } from "@/lib/discovery";
 import { stationsAlongRoute } from "@/lib/route-stations";
+import { usableKw } from "@/lib/trip-planner";
+import beeFlagged from "@/lib/bee-flagged.json";
+import beeStations from "@/lib/bee-stations.json";
 import { HIGHWAY_LAT_LONS } from "@/components/OpenStreetMap";
 
 describe("Real station directory", () => {
@@ -24,6 +27,22 @@ describe("Real station directory", () => {
     const bare = osm.find((s) => !s.connectors.length)!;
     expect([powerLabel(bare), connectorLabel(bare)]).toEqual(["Power unknown", "Connector unknown"]);
     expect(osm.filter((s) => !maxKw(s) && matchesStation(s, { ...emptyFilters, power: "60" }))).toHaveLength(0);
+  });
+
+  it("adds the BEE government list with its source, and keeps rows with a wrong pin out", () => {
+    const bee = ALL_DIRECTORY_STATIONS.filter((s) => s.beeRecord);
+    expect(bee).toHaveLength(beeStations.length);
+    expect(bee.length).toBeGreaterThan(1600);
+    expect(bee.every((s) => s.name.startsWith("Unnamed ") && s.priceLabel === "Price not listed")).toBe(true);
+    const ids = new Set(ALL_DIRECTORY_STATIONS.map((s) => s.id));
+    expect(beeFlagged.length).toBeGreaterThanOrEqual(7);
+    expect(beeFlagged.some((s) => ids.has(s.id))).toBe(false);
+    expect(beeStations.some((s) => "replaces" in s && ids.has(s.replaces as string))).toBe(false);
+    // Two- and three-wheeler and old Bharat plugs are listed, but a CCS2 car cannot use them
+    const car = { rangeKm: 300, batteryKwh: 40, maxDcKw: 60, maxAcKw: 7.2, connector: "CCS2" as const };
+    const other = bee.filter((s) => s.connectors.every((c) => /2W|Bharat/.test(c.type)));
+    expect(other.length).toBeGreaterThan(100);
+    expect(other.every((s) => usableKw(s, car) === 0)).toBe(true);
   });
 
   it("never reports live availability", () => {

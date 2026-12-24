@@ -145,7 +145,7 @@ function Explore() {
             </p>
           )}
           <p className="mt-3 text-xs text-muted-foreground">
-            Counts are Open Charge Map and OpenStreetMap listings within {CITY_RADIUS_KM} km of each city, not
+            Counts are Open Charge Map, OpenStreetMap and BEE government listings within {CITY_RADIUS_KM} km of each city, not
             total station coverage.
           </p>
         </div>
@@ -182,7 +182,7 @@ function Explore() {
           <div>
             <h2 className="text-xl font-semibold">Along the highway</h2>
             <p className="mt-1 text-xs text-muted-foreground">
-              Open Charge Map and OpenStreetMap listings within 5 km of the Chennai–Madurai road.
+              Open Charge Map, OpenStreetMap and BEE government listings within 5 km of the Chennai–Madurai road.
             </p>
           </div>
           <Button asChild variant="ghost" size="sm">
@@ -193,6 +193,7 @@ function Explore() {
         </div>
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {stationsAlongRoute(HIGHWAY_LAT_LONS, ALL_DIRECTORY_STATIONS)
+            .filter((s) => !s.name.startsWith("Unnamed"))
             .slice(0, 3)
             .map((s) => (
               <StationCard key={s.id} station={s} />

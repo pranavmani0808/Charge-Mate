@@ -96,7 +96,8 @@ const CITY_CENTRES = new Map<string, { lat: number; lng: number }>();
 
 export const inCity = (s: Station, city: string) => {
   const key = city.trim().toLowerCase();
-  if (s.town.toLowerCase().includes(key)) return true;
+  // Whole words only: "Palayam" is not "Mettupalayam"
+  if (` ${s.town.toLowerCase().replace(/[^a-z]+/g, " ")} `.includes(` ${key.replace(/[^a-z]+/g, " ")} `)) return true;
   const centre = CITY_CENTRES.get(key);
   return Boolean(
     centre && s.lat && s.lng && haversineDistance(centre.lat, centre.lng, s.lat, s.lng) <= CITY_RADIUS_KM,
@@ -138,7 +139,7 @@ export const matchesStation = (s: Station, f: StationFilters) => {
   const maxAllowedPrice = f.maxPrice ? Number(f.maxPrice) : null;
   const stationPrice = parsePriceLowerBound(s.priceLabel);
   return (
-    `${s.name} ${s.town} ${s.state} ${s.brand}`.toLowerCase().includes(f.query.trim().toLowerCase()) &&
+    `${s.name} ${s.town} ${s.state} ${s.brand} ${s.beeRecord ? s.address : ""}`.toLowerCase().includes(f.query.trim().toLowerCase()) &&
     (!f.brand || s.brand === f.brand) &&
     (!f.city || inCity(s, f.city)) &&
     (!f.state || s.state === f.state) &&

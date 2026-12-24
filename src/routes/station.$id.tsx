@@ -116,7 +116,7 @@ function StationDetail() {
   const statusInfo = statusMap[s.id];
   const tariff = ocpiDetail?.station.primaryTariff;
   const isPartner = Boolean(ocpiDetail ?? summary);
-  const sourceName = isPartner ? s.brand : s.osmUrl ? "OpenStreetMap" : "Open Charge Map";
+  const sourceName = isPartner ? s.brand : s.osmUrl ? "OpenStreetMap" : s.beeRecord ? "BEE (government)" : "Open Charge Map";
 
   // Group amenities by category
   const amenitiesByCategory = s.amenities.reduce<Record<string, Amenity[]>>((acc, amenity) => {
@@ -515,6 +515,8 @@ function StationDetail() {
                 </a>{" "}
                 (ODbL 1.0).
               </>
+            ) : s.beeRecord ? (
+              `Listing data from the Bureau of Energy Efficiency (BEE) public charging station list, up to 26 Oct 2025, record ${s.beeRecord}. This is not an official BEE service.`
             ) : (
               "Listing data from Open Charge Map (CC BY 4.0)."
             )}{" "}

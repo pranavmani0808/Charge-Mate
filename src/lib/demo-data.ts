@@ -1,4 +1,5 @@
 import ocmRawStations from "./ocm-stations.json";
+import beeRawStations from "./bee-stations.json";
 import osmRawStations from "./osm-stations.json";
 import { type Amenity, type ConnectorStatus } from "./types";
 
@@ -26,6 +27,7 @@ export interface Station {
   amenities: Amenity[];
   access?: string;
   osmUrl?: string; // set only for OpenStreetMap records (ODbL)
+  beeRecord?: string; // set only for records from the government (BEE) list
 }
 
 export const BRANDS = [
@@ -207,7 +209,51 @@ const OSM_STATIONS: Station[] = (osmRawStations as OsmStation[]).map((o) => ({
   osmUrl: o.source.url,
 }));
 
-export const ALL_DIRECTORY_STATIONS: Station[] = [...OCM_STATIONS, ...OSM_STATIONS];
+// Tamil Nadu charge points from the government's BEE list, to 26 Oct 2025 (see scripts/build-bee-stations.py).
+// The list has no names, prices or hours; those stay visibly unknown. Rows with a wrong pin are kept out of
+// the app, in bee-flagged.json.
+interface BeeStation {
+  id: string; operator: string | null; town: string; address: string | null; lat: number; lng: number;
+  connectors: ConnectorStatus[]; source: { record: string }; replaces?: string;
+}
+
+// Says the name is missing, and tells stations apart by the operator and town the list does give.
+const unnamed = (o: BeeStation) =>
+  `Unnamed ${(o.operator ?? "charging").replace(/ \(.*\)$/, "")} station, ${o.town.replace(/^Near /, "near ")}`;
+
+const BEE_RECORDS = beeRawStations as BeeStation[];
+const BEE_STATIONS: Station[] = BEE_RECORDS.map((o) => ({
+  id: o.id,
+  name: unnamed(o),
+  brand: o.operator ?? "Operator not listed",
+  town: o.town,
+  state: "Tamil Nadu",
+  address: o.address ?? (o.town === "Tamil Nadu" ? o.town : `${o.town}, Tamil Nadu`),
+  km: 0,
+  x: 500,
+  y: 300,
+  lat: o.lat,
+  lng: o.lng,
+  detourKm: 0,
+  connectors: o.connectors,
+  priceLabel: "Price not listed",
+  sampleAvailable: 0,
+  sampleTotal: 0,
+  openNow: false,
+  hours: "Hours not listed",
+  amenities: [],
+  access: "Access not listed",
+  beeRecord: o.source.record,
+}));
+
+// OpenStreetMap pins without any charger details, where the BEE record of the same site has them.
+const REPLACED = new Set(BEE_RECORDS.map((o) => o.replaces));
+
+export const ALL_DIRECTORY_STATIONS: Station[] = [
+  ...OCM_STATIONS,
+  ...OSM_STATIONS.filter((s) => !REPLACED.has(s.id)),
+  ...BEE_STATIONS,
+];
 
 // Stable numbering for map labels
 export const STATION_NUMBER: Record<string, number> = Object.fromEntries(
