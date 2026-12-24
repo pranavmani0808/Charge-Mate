@@ -1,6 +1,7 @@
 import ocmRawStations from "./ocm-stations.json";
 import beeRawStations from "./bee-stations.json";
 import osmRawStations from "./osm-stations.json";
+import wrongPins from "./wrong-pins.json";
 import { type Amenity, type ConnectorStatus } from "./types";
 
 export type Connector = "CCS2" | "Type 2" | "CHAdeMO" | "Bharat DC-001";
@@ -253,7 +254,7 @@ export const ALL_DIRECTORY_STATIONS: Station[] = [
   ...OCM_STATIONS,
   ...OSM_STATIONS.filter((s) => !REPLACED.has(s.id)),
   ...BEE_STATIONS,
-];
+].filter((s) => !(s.id in wrongPins)); // the listed address and the pin are in different towns
 
 // Stable numbering for map labels
 export const STATION_NUMBER: Record<string, number> = Object.fromEntries(

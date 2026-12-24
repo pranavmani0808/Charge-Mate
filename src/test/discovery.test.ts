@@ -5,6 +5,7 @@ import { stationsAlongRoute } from "@/lib/route-stations";
 import { usableKw } from "@/lib/trip-planner";
 import beeFlagged from "@/lib/bee-flagged.json";
 import beeStations from "@/lib/bee-stations.json";
+import wrongPins from "@/lib/wrong-pins.json";
 import { HIGHWAY_LAT_LONS } from "@/components/OpenStreetMap";
 
 describe("Real station directory", () => {
@@ -31,7 +32,8 @@ describe("Real station directory", () => {
 
   it("adds the BEE government list with its source, and keeps rows with a wrong pin out", () => {
     const bee = ALL_DIRECTORY_STATIONS.filter((s) => s.beeRecord);
-    expect(bee).toHaveLength(beeStations.length);
+    expect(bee).toHaveLength(beeStations.filter((s) => !(s.id in wrongPins)).length);
+    expect(ALL_DIRECTORY_STATIONS.some((s) => s.id in wrongPins)).toBe(false);
     expect(bee.length).toBeGreaterThan(1600);
     expect(bee.every((s) => s.name.startsWith("Unnamed ") && s.priceLabel === "Price not listed")).toBe(true);
     const ids = new Set(ALL_DIRECTORY_STATIONS.map((s) => s.id));
