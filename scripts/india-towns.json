@@ -529,7 +529,7 @@
  {"name": "Virudhachalam", "lat": 11.5, "lng": 79.33, "source": "wikidata:Q2465654"},
  {"name": "Virudhunagar", "lat": 9.6, "lng": 77.9667, "source": "wikidata:Q937745"},
  {"name": "Visakhapatnam", "lat": 17.6939, "lng": 83.2922, "source": "wikidata:Q200016"},
- {"name": "Vishakhapatnam", "lat": 17.732, "lng": 83.303, "source": "naturalearth"},
+ {"name": "Visakhapatnam", "lat": 17.732, "lng": 83.303, "source": "naturalearth"},
  {"name": "Vizianagaram", "lat": 18.1167, "lng": 83.4167, "source": "wikidata:Q3619248"},
  {"name": "Walajapet", "lat": 13.0, "lng": 79.314, "source": "wikidata:Q2716022"},
  {"name": "Warangal", "lat": 17.9756, "lng": 79.6011, "source": "wikidata:Q25563103"},

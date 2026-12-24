@@ -3,9 +3,10 @@
 Usage: python3 scripts/build-osm-stations.py <chargers folder> <datameet maps>/States/Admin2.shp
 Run it after build-ocm-stations.py. It leaves out stations already listed there or in bee-stations.json.
 
-chargers folder: one or more responses covering India (anything outside the state outlines is dropped).
-The public server often times out on the whole country, so ask for smaller boxes (south,west,north,east):
+chargers folder: overture.json from fetch-osm-chargers.py. Fresher Overpass responses can be added for parts of
+the country; a file that sorts later wins where both have a station, so name them overture-update-*.json:
   [out:json][timeout:60]; nwr["amenity"="charging_station"](8,76,13.7,80.5); out center tags;
+
 india-towns.json gives "Near X" labels: Wikidata (CC0) and Natural Earth (public domain) town centres.
 
 The output is an ODbL 1.0 database derived from OpenStreetMap, kept apart from ocm-stations.json.
@@ -38,11 +39,12 @@ SAME_OPERATOR_M = 250  # same network, pins placed on opposite sides of one site
 UNKNOWN_OPERATOR_M = 100  # one record names no operator
 SAME_SITE_M = 50  # two OSM records of the same network
 NEAR_TOWN_M = 25000
+SWAP_NETWORKS = {"yuma", "sun mobility", "honda", "yulu", "indofast energy"}
 FUEL = {"BPCL", "IOCL", "HPCL"}  # BEE names the fuel company, a mapper the network running its charger
 
 
 def operator_name(raw):
-    if not raw or "unknown operator" in raw.lower() or raw == "Operator not listed":
+    if not raw or "unknown operator" in raw.lower() or raw in ("Operator not listed", "Electric Vehicle Charging Station"):
         return None
     key = re.sub(r"[^a-z]", "", raw.lower())
     return next((label for k, label in OPERATORS if k in key), raw.strip())
@@ -79,6 +81,14 @@ def connectors(tags):
             if row not in rows:
                 rows.append(row)
     return rows
+
+
+def swap_only(s, tags):
+    """Battery-swap points for scooters: nothing to plug into, unless the mapper also gives a socket or power."""
+    if s["connectors"] or any("output" in k for k in tags):
+        return False
+    says_swap = "swap" in " ".join(tags.values()).lower() or tags.get("charging_station:battery_swapping") in ("yes", "only")
+    return says_swap or (s["operator"] or "").lower() in SWAP_NETWORKS
 
 
 def record(x, places, states):
@@ -137,7 +147,7 @@ def main(chargers_path, states_path):
             reason = "private"
         elif t.get("disused") == "yes" or t.get("abandoned") == "yes" or t.get("operational_status") in ("closed", "broken"):
             reason = "disused"
-        elif "swap" in (s["operator"] or "").lower():
+        elif swap_only(s, t):
             reason = "battery swap only"
         elif dup:
             reason = "duplicate of " + ("OpenStreetMap record" if dup in kept else "BEE station" if dup["id"].startswith("bee-") else "Open Charge Map station")
@@ -165,6 +175,8 @@ def self_check():
     assert duplicate_of(anon, [at(90, "Statiq (IN)")], []) and not duplicate_of(anon, [at(110, "Statiq (IN)")], [])
     assert connectors({"socket:type2_combo": "2;1", "socket:type2_combo:output": "120 kW;60 kW"}) == [
         {"type": "CCS2", "kw": 120, "count": 2}, {"type": "CCS2", "kw": 60, "count": 1}]
+    assert swap_only({"connectors": [], "operator": None}, {"charging_station:battery_swapping": "yes"})
+    assert not swap_only({"connectors": [], "operator": "ElectriVa"}, {"brand": "ElectriVa"})
     assert connectors({"socket:type2": "yes"}) == [{"type": "Type 2", "kw": None, "count": None}]
 
 

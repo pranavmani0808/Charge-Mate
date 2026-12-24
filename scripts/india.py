@@ -17,7 +17,7 @@ TOWNS = {
     "trivandrum": "Thiruvananthapuram", "cochin": "Kochi", "ernakulam": "Kochi", "trichur": "Thrissur",
     "gurgaon": "Gurugram", "bombay": "Mumbai", "madras": "Chennai", "trichy": "Tiruchirappalli",
     "udhagamandalam": "Ooty", "thoothukudi": "Tuticorin", "pondicherry": "Puducherry", "new delhi": "Delhi",
-    "tirupur": "Tiruppur", "vizag": "Visakhapatnam", "alleppey": "Alappuzha", "palghat": "Palakkad",
+    "tirupur": "Tiruppur", "vizag": "Visakhapatnam", "vishakhapatnam": "Visakhapatnam", "alleppey": "Alappuzha", "palghat": "Palakkad",
 }
 
 
