@@ -1,8 +1,41 @@
-import React, { useState } from "react";
-import { Star, MessageSquarePlus, CheckCircle2, AlertTriangle, X, ShieldCheck } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { getStationReviews, addStationReview, type DriverReview } from "@/lib/community-reviews";
+import { useEffect, useState } from "react";
+import {
+  AlertTriangle,
+  CheckCircle2,
+  MessageSquarePlus,
+  Star,
+  TriangleAlert,
+  X,
+} from "lucide-react";
 import { formatDistanceToNowStrict, parseISO } from "date-fns";
+import { toast } from "sonner";
+import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import { Textarea } from "@/components/ui/textarea";
+import { useUserSettings } from "@/lib/UserSettingsProvider";
+import {
+  EXPERIENCES,
+  PROBLEMS,
+  addCheckin,
+  isProblem,
+  refreshCheckins,
+  statusLabel,
+  summarise,
+  useStationCheckins,
+  type CheckinStatus,
+  type CheckinSummary,
+  type RiderCheckin,
+} from "@/lib/rider-checkins";
+
+const SUGGESTED_TAGS = ["Clean washroom", "Food nearby", "Shaded parking", "Security on site"];
+
+type Form = "checkin" | "problem";
 
 export function StationReviewsSection({
   stationId,
@@ -11,310 +44,330 @@ export function StationReviewsSection({
   stationId: string;
   stationName: string;
 }) {
-  const [reviews, setReviews] = useState<DriverReview[]>(() => getStationReviews(stationId));
-  const [showModal, setShowModal] = useState(false);
+  const checkins = useStationCheckins(stationId);
+  const [form, setForm] = useState<Form | null>(null);
+  const summary = summarise(checkins);
+  const rated = checkins.filter((c) => c.rating !== null);
+  const average = rated.length
+    ? (rated.reduce((sum, c) => sum + c.rating!, 0) / rated.length).toFixed(1)
+    : null;
 
-  // Form state
-  const [author, setAuthor] = useState("");
-  const [evModel, setEvModel] = useState("Tata Nexon.ev LR");
-  const [rating, setRating] = useState(5);
-  const [comment, setComment] = useState("");
-  const [chargerStatus, setChargerStatus] = useState<DriverReview["chargerStatus"]>("worked_great");
-  const [highlightInput, setHighlightInput] = useState("");
-  const [highlights, setHighlights] = useState<string[]>(["Clean Washroom", "Fast Charging"]);
-
-  const averageRating =
-    reviews.length > 0
-      ? (reviews.reduce((acc, r) => acc + r.rating, 0) / reviews.length).toFixed(1)
-      : null;
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!comment.trim()) return;
-
-    const added = addStationReview({
-      stationId,
-      author: author.trim() || "Verified EV Driver",
-      evModel,
-      rating,
-      comment: comment.trim(),
-      chargerStatus,
-      amenityHighlights: highlights,
-    });
-
-    setReviews([added, ...reviews]);
-    setShowModal(false);
-    setComment("");
-  };
-
-  const addHighlight = () => {
-    if (highlightInput.trim() && !highlights.includes(highlightInput.trim())) {
-      setHighlights([...highlights, highlightInput.trim()]);
-      setHighlightInput("");
-    }
-  };
-
-  const removeHighlight = (tag: string) => {
-    setHighlights(highlights.filter((t) => t !== tag));
-  };
+  useEffect(() => {
+    void refreshCheckins(stationId);
+  }, [stationId]);
 
   return (
     <section className="border-t border-border py-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2">
-            <h2 className="text-lg font-semibold">Driver Reviews & Community Check-Ins</h2>
-            {averageRating && (
+          <div className="flex flex-wrap items-center gap-2">
+            <h2 className="text-lg font-semibold">Rider check-ins</h2>
+            {average && (
               <span className="flex items-center gap-1 rounded bg-amber-500/10 px-2 py-0.5 font-mono text-xs font-semibold text-amber-500">
                 <Star className="size-3.5 fill-amber-500 text-amber-500" />
-                {averageRating} / 5 ({reviews.length})
+                {average} / 5 ({rated.length})
               </span>
             )}
           </div>
           <p className="mt-1 text-xs text-muted-foreground">
-            Real driver check-ins, washroom conditions, and real charging speeds.
+            Reported by riders, not by the charging network.
           </p>
         </div>
-        <Button
-          size="sm"
-          variant="outline"
-          className="gap-1.5"
-          onClick={() => setShowModal(true)}
-        >
-          <MessageSquarePlus className="size-4 text-moss" />
-          Add Driver Check-in
-        </Button>
+        <div className="flex flex-wrap gap-2">
+          <Button size="sm" variant="lime" onClick={() => setForm("checkin")}>
+            <MessageSquarePlus />
+            Check in
+          </Button>
+          <Button size="sm" variant="outline" onClick={() => setForm("problem")}>
+            <TriangleAlert />
+            Report a problem
+          </Button>
+        </div>
       </div>
 
-      {/* Review List */}
+      {summary && <SummaryBanner summary={summary} />}
+
       <div className="mt-5 space-y-3.5">
-        {reviews.length === 0 ? (
+        {checkins.length === 0 ? (
           <div className="rounded-lg border border-dashed border-border p-6 text-center text-xs text-muted-foreground">
-            No driver check-ins yet. Be the first to share your charging experience at {stationName}!
+            No check-ins yet. Charged here? Tell other riders how it went.
           </div>
         ) : (
-          reviews.map((rev) => (
-            <div
-              key={rev.id}
-              className="rounded-lg border border-border bg-card p-4 text-sm transition-all shadow-xs"
-            >
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/50 pb-2.5">
-                <div className="flex items-center gap-2">
-                  <span className="font-semibold text-foreground">{rev.author}</span>
-                  <span className="rounded bg-muted px-2 py-0.5 text-[11px] text-muted-foreground">
-                    {rev.evModel}
-                  </span>
-                  <span className="flex items-center gap-0.5 text-xs text-amber-500">
-                    {Array.from({ length: rev.rating }).map((_, i) => (
-                      <Star key={i} className="size-3 fill-amber-500" />
-                    ))}
-                  </span>
-                </div>
-                <div className="flex items-center gap-2 text-xs text-muted-foreground">
-                  <span className="inline-flex items-center gap-1 text-[11px]">
-                    {rev.chargerStatus === "worked_great" ? (
-                      <span className="inline-flex items-center gap-1 font-medium text-green-500">
-                        <CheckCircle2 className="size-3" /> Worked smoothly
-                      </span>
-                    ) : rev.chargerStatus === "busy_queue" ? (
-                      <span className="inline-flex items-center gap-1 font-medium text-amber-500">
-                        <AlertTriangle className="size-3" /> Minor queue
-                      </span>
-                    ) : (
-                      <span className="inline-flex items-center gap-1 font-medium text-muted-foreground">
-                        Offline / Slow
-                      </span>
-                    )}
-                  </span>
-                  <span>·</span>
-                  <span>{formatDistanceToNowStrict(parseISO(rev.timestamp))} ago</span>
-                </div>
-              </div>
-
-              <p className="mt-2.5 text-xs leading-relaxed text-foreground">{rev.comment}</p>
-
-              {rev.amenityHighlights && rev.amenityHighlights.length > 0 && (
-                <div className="mt-3 flex flex-wrap gap-1.5">
-                  {rev.amenityHighlights.map((tag) => (
-                    <span
-                      key={tag}
-                      className="inline-flex items-center rounded-sm bg-accent/60 px-2 py-0.5 text-[11px] font-medium text-moss"
-                    >
-                      ✓ {tag}
-                    </span>
-                  ))}
-                </div>
-              )}
-            </div>
-          ))
+          checkins.map((c) => <CheckinRow key={c.id} checkin={c} />)
         )}
       </div>
 
-      {/* Review Modal */}
-      {showModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs">
-          <div className="w-full max-w-lg rounded-xl border border-border bg-background p-6 shadow-xl animate-in fade-in zoom-in-95">
-            <div className="flex items-center justify-between border-b border-border pb-3">
-              <div>
-                <h3 className="font-semibold text-foreground">Post Driver Check-In</h3>
-                <p className="text-xs text-muted-foreground">{stationName}</p>
-              </div>
-              <Button
-                variant="ghost"
-                size="icon"
-                onClick={() => setShowModal(false)}
-                className="size-7"
+      <Dialog open={form !== null} onOpenChange={(open) => !open && setForm(null)}>
+        <DialogContent className="max-h-[90vh] overflow-y-auto">
+          {form && (
+            <CheckinForm
+              form={form}
+              stationId={stationId}
+              stationName={stationName}
+              onDone={() => setForm(null)}
+            />
+          )}
+        </DialogContent>
+      </Dialog>
+    </section>
+  );
+}
+
+const ago = (iso: string) => `${formatDistanceToNowStrict(parseISO(iso))} ago`;
+
+function SummaryBanner({ summary }: { summary: CheckinSummary }) {
+  const problem = summary.state === "problem";
+  return (
+    <p
+      role="status"
+      className={`mt-4 flex items-start gap-2 border-l-2 bg-muted p-3 text-sm ${problem ? "border-warn" : "border-moss"}`}
+    >
+      {problem ? (
+        <AlertTriangle className="mt-0.5 size-4 shrink-0 text-warn" />
+      ) : (
+        <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-moss" />
+      )}
+      <span>
+        {problem
+          ? `${summary.reports} ${summary.reports === 1 ? "report" : "reports"} of trouble since the last successful charge. Latest: ${statusLabel(summary.latest.chargerStatus).toLowerCase()}, ${ago(summary.latest.timestamp)}.`
+          : `A rider last charged here ${ago(summary.latest.timestamp)}.`}
+      </span>
+    </p>
+  );
+}
+
+function CheckinRow({ checkin: c }: { checkin: RiderCheckin }) {
+  const good = c.chargerStatus === "worked_great";
+  return (
+    <div className="rounded-lg border border-border bg-card p-4 text-sm shadow-xs">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <span
+          className={`inline-flex items-center gap-1.5 text-xs font-semibold ${good ? "text-green-500" : isProblem(c.chargerStatus) ? "text-destructive" : "text-amber-500"}`}
+        >
+          {good ? <CheckCircle2 className="size-3.5" /> : <AlertTriangle className="size-3.5" />}
+          {statusLabel(c.chargerStatus)}
+        </span>
+        <span className="text-xs text-muted-foreground">{ago(c.timestamp)}</span>
+      </div>
+      {c.comment && <p className="mt-2.5 text-xs leading-relaxed text-foreground">{c.comment}</p>}
+      <div className="mt-2.5 flex flex-wrap items-center gap-x-2 gap-y-1.5 text-[11px] text-muted-foreground">
+        <span className="font-medium text-foreground">{c.author || "EV rider"}</span>
+        {c.evModel && <span className="rounded bg-muted px-2 py-0.5">{c.evModel}</span>}
+        {c.rating !== null && (
+          <span
+            className="flex items-center gap-0.5 text-amber-500"
+            aria-label={`${c.rating} out of 5`}
+          >
+            {Array.from({ length: c.rating }, (_, i) => (
+              <Star key={i} className="size-3 fill-amber-500" />
+            ))}
+          </span>
+        )}
+        {c.amenityHighlights.map((tag) => (
+          <span key={tag} className="rounded-sm bg-accent/60 px-2 py-0.5 font-medium text-moss">
+            {tag}
+          </span>
+        ))}
+        {c.mine && !c.shared && <span>Only on this device</span>}
+      </div>
+    </div>
+  );
+}
+
+function CheckinForm({
+  form,
+  stationId,
+  stationName,
+  onDone,
+}: {
+  form: Form;
+  stationId: string;
+  stationName: string;
+  onDone: () => void;
+}) {
+  const { settings } = useUserSettings();
+  const options = form === "checkin" ? EXPERIENCES : PROBLEMS;
+  const [status, setStatus] = useState<CheckinStatus | null>(null);
+  const [rating, setRating] = useState<number | null>(null);
+  const [comment, setComment] = useState("");
+  const [author, setAuthor] = useState("");
+  const [evModel, setEvModel] = useState(
+    `${settings.vehicleMake} ${settings.vehicleModelName}`.trim(),
+  );
+  const [tags, setTags] = useState<string[]>([]);
+  const [tagInput, setTagInput] = useState("");
+  const [saving, setSaving] = useState(false);
+
+  const toggleTag = (tag: string) =>
+    setTags((prev) =>
+      prev.includes(tag) ? prev.filter((t) => t !== tag) : [...prev, tag].slice(0, 6),
+    );
+  const addTag = () => {
+    const tag = tagInput.trim();
+    if (tag && !tags.includes(tag)) toggleTag(tag);
+    setTagInput("");
+  };
+
+  const submit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!status) return;
+    setSaving(true);
+    const result = await addCheckin({
+      stationId,
+      chargerStatus: status,
+      rating: form === "checkin" ? rating : null,
+      comment,
+      author,
+      evModel,
+      amenityHighlights: form === "checkin" ? tags : [],
+    });
+    setSaving(false);
+    if (result === "failed") {
+      toast.error("Could not save this. Your browser is blocking storage.");
+      return;
+    }
+    const saved = form === "checkin" ? "Check-in saved" : "Problem reported";
+    toast.success(
+      result === "shared" ? `${saved} and shared with riders` : `${saved} on this device only`,
+    );
+    onDone();
+  };
+
+  return (
+    <form onSubmit={submit} className="space-y-5">
+      <DialogHeader>
+        <DialogTitle>{form === "checkin" ? "Check in" : "Report a problem"}</DialogTitle>
+        <DialogDescription>{stationName}</DialogDescription>
+      </DialogHeader>
+
+      <fieldset>
+        <legend className="text-xs font-medium">
+          {form === "checkin" ? "How did it go?" : "What went wrong?"}
+        </legend>
+        <div className="mt-2 grid gap-2 sm:grid-cols-2">
+          {options.map((o) => (
+            <label
+              key={o.id}
+              className={`flex cursor-pointer items-center gap-2 rounded-md border p-3 text-sm ${status === o.id ? "border-moss bg-accent" : "border-border"}`}
+            >
+              <input
+                type="radio"
+                name="status"
+                required
+                className="accent-moss"
+                checked={status === o.id}
+                onChange={() => setStatus(o.id)}
+              />
+              {o.label}
+            </label>
+          ))}
+        </div>
+      </fieldset>
+
+      {form === "checkin" && (
+        <div>
+          <p className="text-xs font-medium">Rating (optional)</p>
+          <div className="mt-1 flex items-center gap-1">
+            {[1, 2, 3, 4, 5].map((n) => (
+              <button
+                type="button"
+                key={n}
+                aria-label={`${n} out of 5`}
+                aria-pressed={rating === n}
+                onClick={() => setRating(rating === n ? null : n)}
+                className="p-1"
               >
-                <X className="size-4" />
-              </Button>
-            </div>
-
-            <form onSubmit={handleSubmit} className="mt-4 space-y-4">
-              <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label className="text-xs font-medium text-foreground">Your Name</label>
-                  <input
-                    type="text"
-                    value={author}
-                    onChange={(e) => setAuthor(e.target.value)}
-                    placeholder="e.g. Ramesh K."
-                    className="mt-1 w-full rounded border border-border bg-input px-3 py-1.5 text-xs text-foreground focus:outline-moss"
-                  />
-                </div>
-                <div>
-                  <label className="text-xs font-medium text-foreground">Your EV Model</label>
-                  <select
-                    value={evModel}
-                    onChange={(e) => setEvModel(e.target.value)}
-                    className="mt-1 w-full rounded border border-border bg-input px-3 py-1.5 text-xs text-foreground focus:outline-moss"
-                  >
-                    <option value="Tata Nexon.ev LR">Tata Nexon.ev LR</option>
-                    <option value="Tata Punch.ev LR">Tata Punch.ev LR</option>
-                    <option value="Tata Curvv EV">Tata Curvv EV</option>
-                    <option value="MG ZS EV">MG ZS EV</option>
-                    <option value="MG Windsor EV">MG Windsor EV</option>
-                    <option value="Mahindra XUV400">Mahindra XUV400</option>
-                    <option value="Hyundai Ioniq 5">Hyundai Ioniq 5</option>
-                    <option value="BYD Atto 3">BYD Atto 3</option>
-                    <option value="Other EV">Other EV</option>
-                  </select>
-                </div>
-              </div>
-
-              <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label className="text-xs font-medium text-foreground">Rating</label>
-                  <div className="mt-1 flex items-center gap-1.5">
-                    {[1, 2, 3, 4, 5].map((num) => (
-                      <button
-                        type="button"
-                        key={num}
-                        onClick={() => setRating(num)}
-                        className="p-1 hover:scale-110 transition-transform"
-                      >
-                        <Star
-                          className={`size-4 ${
-                            num <= rating
-                              ? "fill-amber-500 text-amber-500"
-                              : "text-muted-foreground/40"
-                          }`}
-                        />
-                      </button>
-                    ))}
-                    <span className="ml-1 text-xs font-semibold">{rating}/5</span>
-                  </div>
-                </div>
-                <div>
-                  <label className="text-xs font-medium text-foreground">Charging Experience</label>
-                  <select
-                    value={chargerStatus}
-                    onChange={(e) => setChargerStatus(e.target.value as any)}
-                    className="mt-1 w-full rounded border border-border bg-input px-3 py-1.5 text-xs text-foreground focus:outline-moss"
-                  >
-                    <option value="worked_great">Worked smoothly (Fast)</option>
-                    <option value="busy_queue">Busy / Minor wait time</option>
-                    <option value="slow_charging">Dispenser derated / Slow</option>
-                    <option value="offline">Gun had error / Offline</option>
-                  </select>
-                </div>
-              </div>
-
-              <div>
-                <label className="text-xs font-medium text-foreground">
-                  Review / Driver Notes <span className="text-destructive">*</span>
-                </label>
-                <textarea
-                  required
-                  rows={3}
-                  value={comment}
-                  onChange={(e) => setComment(e.target.value)}
-                  placeholder="Share actual charge speed (kW), food court quality, washroom cleanliness, security..."
-                  className="mt-1 w-full rounded border border-border bg-input p-2.5 text-xs text-foreground focus:outline-moss"
+                <Star
+                  className={`size-5 ${n <= (rating ?? 0) ? "fill-amber-500 text-amber-500" : "text-muted-foreground/40"}`}
                 />
-              </div>
-
-              <div>
-                <label className="text-xs font-medium text-foreground">Amenity Highlights</label>
-                <div className="mt-1.5 flex flex-wrap gap-1.5">
-                  {highlights.map((tag) => (
-                    <span
-                      key={tag}
-                      className="inline-flex items-center gap-1 rounded bg-moss/20 px-2 py-0.5 text-[11px] font-medium text-moss"
-                    >
-                      {tag}
-                      <button
-                        type="button"
-                        onClick={() => removeHighlight(tag)}
-                        className="hover:text-destructive"
-                      >
-                        ×
-                      </button>
-                    </span>
-                  ))}
-                </div>
-                <div className="mt-2 flex gap-2">
-                  <input
-                    type="text"
-                    value={highlightInput}
-                    onChange={(e) => setHighlightInput(e.target.value)}
-                    onKeyDown={(e) => {
-                      if (e.key === "Enter") {
-                        e.preventDefault();
-                        addHighlight();
-                      }
-                    }}
-                    placeholder="Add tag (e.g. 24/7 Security, Chai Stall)..."
-                    className="flex-1 rounded border border-border bg-input px-2.5 py-1 text-xs text-foreground focus:outline-moss"
-                  />
-                  <Button
-                    type="button"
-                    size="sm"
-                    variant="outline"
-                    className="h-7 text-xs"
-                    onClick={addHighlight}
-                  >
-                    Add Tag
-                  </Button>
-                </div>
-              </div>
-
-              <div className="flex justify-end gap-2 border-t border-border pt-4">
-                <Button
-                  type="button"
-                  variant="ghost"
-                  size="sm"
-                  onClick={() => setShowModal(false)}
-                >
-                  Cancel
-                </Button>
-                <Button type="submit" variant="lime" size="sm">
-                  Publish Check-In
-                </Button>
-              </div>
-            </form>
+              </button>
+            ))}
           </div>
         </div>
       )}
-    </section>
+
+      <label className="block text-xs font-medium">
+        Notes (optional)
+        <Textarea
+          className="mt-1.5"
+          rows={3}
+          maxLength={500}
+          value={comment}
+          onChange={(e) => setComment(e.target.value)}
+          placeholder={
+            form === "checkin" ? "Charging speed, wait, payment" : "Which gun, what the screen said"
+          }
+        />
+      </label>
+
+      {form === "checkin" && (
+        <div>
+          <p className="text-xs font-medium">Good to know (optional)</p>
+          <div className="mt-2 flex flex-wrap gap-1.5">
+            {[...new Set([...SUGGESTED_TAGS, ...tags])].map((tag) => (
+              <button
+                type="button"
+                key={tag}
+                aria-pressed={tags.includes(tag)}
+                onClick={() => toggleTag(tag)}
+                className={`inline-flex items-center gap-1 rounded-sm border px-2 py-1 text-[11px] font-medium ${tags.includes(tag) ? "border-moss bg-accent text-moss" : "border-border text-muted-foreground"}`}
+              >
+                {tag}
+                {tags.includes(tag) && <X className="size-3" />}
+              </button>
+            ))}
+          </div>
+          <div className="mt-2 flex gap-2">
+            <input
+              aria-label="Add your own"
+              className="field-input h-9"
+              maxLength={30}
+              value={tagInput}
+              onChange={(e) => setTagInput(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter") {
+                  e.preventDefault();
+                  addTag();
+                }
+              }}
+              placeholder="Add your own"
+            />
+            <Button type="button" variant="outline" onClick={addTag}>
+              Add
+            </Button>
+          </div>
+        </div>
+      )}
+
+      <div className="grid gap-3 sm:grid-cols-2">
+        <label className="block text-xs font-medium">
+          Your name (optional)
+          <input
+            className="field-input mt-1.5"
+            maxLength={40}
+            value={author}
+            onChange={(e) => setAuthor(e.target.value)}
+          />
+        </label>
+        <label className="block text-xs font-medium">
+          Your EV (optional)
+          <input
+            className="field-input mt-1.5"
+            maxLength={60}
+            value={evModel}
+            onChange={(e) => setEvModel(e.target.value)}
+          />
+        </label>
+      </div>
+
+      <div className="flex justify-end gap-2 border-t border-border pt-4">
+        <Button type="button" variant="ghost" onClick={onDone}>
+          Cancel
+        </Button>
+        <Button type="submit" variant="lime" disabled={saving}>
+          {saving ? "Saving" : form === "checkin" ? "Post check-in" : "Send report"}
+        </Button>
+      </div>
+    </form>
   );
 }

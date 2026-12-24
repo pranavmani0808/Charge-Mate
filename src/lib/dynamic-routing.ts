@@ -1,6 +1,4 @@
-import { haversineDistance } from "@/hooks/useGeolocation";
-import { ALL_DIRECTORY_STATIONS, type Station } from "@/lib/demo-data";
-import { stationsAlongRoute } from "@/lib/route-stations";
+import { ALL_DIRECTORY_STATIONS } from "@/lib/demo-data";
 
 /**
  * Known Coordinates and Elevations (in meters above sea level) for key Tamil Nadu towns.
@@ -48,6 +46,7 @@ export const TN_TOWNS_GEO: Record<string, TownGeo> = {
   thanjavur: { name: "Thanjavur", lat: 10.787, lng: 79.1378, elevationM: 59 },
   pudukkottai: { name: "Pudukkottai", lat: 10.3797, lng: 78.8208, elevationM: 100 },
   tuticorin: { name: "Tuticorin", lat: 8.7642, lng: 78.1348, elevationM: 4 },
+  udhagamandalam: { name: "Ooty", lat: 11.4102, lng: 76.695, elevationM: 2240 },
   thoothukudi: { name: "Thoothukudi", lat: 8.7642, lng: 78.1348, elevationM: 4 },
 };
 
@@ -59,7 +58,7 @@ export function lookupTownGeo(query: string): TownGeo | null {
   const key = Object.keys(TN_TOWNS_GEO).find(
     (k) => q.includes(k) || k.includes(q)
   );
-  if (key) return TN_TOWNS_GEO[key];
+  if (key) return TN_TOWNS_GEO[key]!;
 
   // Try looking up from directory stations
   const stMatch = ALL_DIRECTORY_STATIONS.find(
@@ -76,84 +75,23 @@ export function lookupTownGeo(query: string): TownGeo | null {
   return null;
 }
 
-export interface DynamicArbitraryTrip {
-  fromName: string;
-  toName: string;
-  originGeo: TownGeo;
-  destGeo: TownGeo;
-  directDistanceKm: number;
-  roadDistanceKm: number;
-  estimatedDriveTime: string;
-  elevationDeltaM: number; // Positive = uphill climb, negative = downhill descent
-  elevationEnergyImpactKwh: number; // Energy penalty/gain from gravity potential energy
-  polyline: [number, number][];
-  stationsAlongRoute: Station[];
+export interface Climb {
+  fromM: number;
+  toM: number;
+  deltaM: number;
+  /** Extra battery energy for the climb, or negative for energy regained going down. */
+  energyKwh: number;
 }
 
 /**
- * Dynamic Point-to-Point Router:
- * Calculates road trajectory and finds suitable EV chargers along the way for ANY origin and destination.
+ * Height difference between two towns whose elevation is known, or null for any other pair.
+ * Assumes a 1,700 kg loaded car: 1700 * 9.81 / 3.6e6 = 0.00463 kWh per metre.
  */
-export function calculateArbitraryTrip(from: string, to: string): DynamicArbitraryTrip | null {
-  const origin = lookupTownGeo(from);
-  const dest = lookupTownGeo(to);
-
-  if (!origin || !dest || origin.name.toLowerCase() === dest.name.toLowerCase()) {
-    return null;
-  }
-
-  // Haversine straight line distance
-  const crowFlies = haversineDistance(origin.lat, origin.lng, dest.lat, dest.lng);
-  // Real road winding coefficient (typically 1.18 to 1.25x in Tamil Nadu highways)
-  const roadDistanceKm = Math.round(crowFlies * 1.22);
-
-  const totalMinutes = Math.round((roadDistanceKm / 60) * 60);
-  const hours = Math.floor(totalMinutes / 60);
-  const mins = totalMinutes % 60;
-  const estimatedDriveTime = hours > 0 ? (mins > 0 ? `${hours} h ${mins} min` : `${hours} hours`) : `${mins} min`;
-
-  // Elevation physics: Delta in meters
-  // Potential energy formula: ΔE = m * g * Δh (assuming ~1700 kg average EV mass with passenger load)
-  // 1700 kg * 9.81 m/s² * Δh meters / 3.6e6 J per kWh = Δh * 0.00463 kWh
-  // Incline efficiency penalty is ~85%, regeneration recovery on descent is ~65%
-  const elevationDeltaM = dest.elevationM - origin.elevationM;
-  let elevationEnergyImpactKwh = 0;
-  if (elevationDeltaM > 0) {
-    // Climbing uphill (e.g. into Ooty or Yercaud)
-    elevationEnergyImpactKwh = (elevationDeltaM * 0.00463) / 0.85;
-  } else {
-    // Regenerative descent
-    elevationEnergyImpactKwh = (elevationDeltaM * 0.00463) * 0.65;
-  }
-
-  // Generate interpolated road polyline between the two cities
-  const steps = 15;
-  const polyline: [number, number][] = [];
-  for (let i = 0; i <= steps; i++) {
-    const t = i / steps;
-    // Add subtle realistic midpoint curve based on highway routing
-    const lat = origin.lat + (dest.lat - origin.lat) * t;
-    const lng = origin.lng + (dest.lng - origin.lng) * t;
-    polyline.push([lat, lng]);
-  }
-
-  // Find EV charging stations within 18 km corridor of the route line
-  const stationsOnRoute = stationsAlongRoute(polyline, ALL_DIRECTORY_STATIONS, 18).map((s) => ({
-    ...s,
-    km: Math.min(roadDistanceKm, Math.round(s.km * 1.22)),
-  }));
-
-  return {
-    fromName: origin.name,
-    toName: dest.name,
-    originGeo: origin,
-    destGeo: dest,
-    directDistanceKm: Math.round(crowFlies),
-    roadDistanceKm,
-    estimatedDriveTime,
-    elevationDeltaM,
-    elevationEnergyImpactKwh: Number(elevationEnergyImpactKwh.toFixed(2)),
-    polyline,
-    stationsAlongRoute: stationsOnRoute,
-  };
+export function climbBetween(from: string, to: string): Climb | null {
+  const a = TN_TOWNS_GEO[from.trim().toLowerCase()];
+  const b = TN_TOWNS_GEO[to.trim().toLowerCase()];
+  if (!a || !b) return null;
+  const deltaM = b.elevationM - a.elevationM;
+  const energyKwh = deltaM * 0.00463 * (deltaM > 0 ? 1 / 0.85 : 0.65);
+  return { fromM: a.elevationM, toM: b.elevationM, deltaM, energyKwh: Number(energyKwh.toFixed(2)) };
 }

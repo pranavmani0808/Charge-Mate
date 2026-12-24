@@ -32,23 +32,20 @@ test.describe('ChargeMate Core 9 Features Test Suite', () => {
     await page.goto('/planner?from=Chennai&to=Madurai');
     await expect(page.getByRole('heading', { name: 'Chennai → Madurai' })).toBeVisible();
     await expect(page.getByText('Trip distance')).toBeVisible();
-    await expect(page.getByText('~462 km')).toBeVisible();
-
-    // Check suggested sequence of stops
-    await expect(page.getByText('Suggested sequence (demo):')).toBeVisible();
-    await expect(page.getByRole('button', { name: /1\.\s*Villupuram/i })).toBeVisible();
+    // Real road distance, not a fixed number
+    await expect(page.getByText(/^4[4-7]\d km$/)).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Your plan' })).toBeVisible();
+    await expect(page.getByText(/Leave with 85%/)).toBeVisible();
+    await expect(page.getByText(/Arrive with \d+%/)).toBeVisible();
   });
 
   // Feature 3: Multi-Corridor Trip Planning (Chennai <-> Coimbatore via NH 48/44/544)
   test('3. Chennai <-> Coimbatore Corridor with fast charging hubs', async ({ page }) => {
     await page.goto('/planner?from=Chennai&to=Coimbatore');
     await expect(page.getByRole('heading', { name: 'Chennai → Coimbatore' })).toBeVisible();
-    await expect(page.getByText('NH 48 · NH 44 · NH 544').first()).toBeVisible();
-    await expect(page.getByText('~510 km')).toBeVisible();
-
-    // Check highway stops appear along Coimbatore expressway
-    await expect(page.getByText('Sriperumbudur Highway Fast Bay')).toBeVisible();
-    await expect(page.getByText('Chithode Texvalley Mall Hub')).toBeVisible();
+    await expect(page.getByText(/via .*NH 544/).first()).toBeVisible();
+    await expect(page.getByText(/^(49|50|51|52)\d km$/)).toBeVisible();
+    await expect(page.getByRole('listitem').filter({ hasText: /%\s*→\s*\d+%/ }).first()).toBeVisible();
   });
 
   // Feature 4: Real EV Car Profiles (Tata Nexon, Punch, MG ZS, BYD, etc.)
@@ -79,8 +76,8 @@ test.describe('ChargeMate Core 9 Features Test Suite', () => {
     
     const href = await exportBtn.getAttribute('href');
     expect(href).toContain('https://www.google.com/maps/dir/?api=1');
-    expect(href).toContain('origin=Chennai');
-    expect(href).toContain('destination=Coimbatore');
+    expect(href).toMatch(/origin=13\.\d+%2C80\.\d+/);
+    expect(href).toMatch(/destination=1[01]\.\d+%2C7[67]\.\d+/);
     expect(href).toContain('waypoints=');
   });
 
@@ -108,7 +105,7 @@ test.describe('ChargeMate Core 9 Features Test Suite', () => {
 
     // Verify OpenStreetMap engine switch button and active banner
     await expect(page.getByRole('button', { name: 'OpenStreetMap' })).toBeVisible();
-    await expect(page.getByText('Live OpenStreetMap Routing')).toBeVisible();
+    await expect(page.getByText('Route on real roads')).toBeVisible();
   });
 
   // Feature 8: Station Directory with Filters (Power, Operator, City) & Geolocation Sort
@@ -136,13 +133,12 @@ test.describe('ChargeMate Core 9 Features Test Suite', () => {
   });
 
   // Feature 9: Station Detail Page with Google Maps Directions & Availability Status
-  test('9. Station Detail page with amenities, specs, and Google Maps directions button', async ({ page }) => {
-    await page.goto('/station/cbe-cor-11');
+  test('9. Station Detail page with specs and Google Maps directions button', async ({ page }) => {
+    await page.goto('/station/ocm-311598');
     await page.waitForLoadState('load');
     
-    await expect(page.locator('h1')).toContainText('Coimbatore Peelamedu Fun Republic Hub');
+    await expect(page.locator('h1')).toContainText('Corporation Parking Lot');
     await expect(page.getByRole('definition').filter({ hasText: 'kW' })).toBeVisible();
-    await expect(page.getByText('Shopping Mall').first()).toBeVisible();
     
     // Click Directions button once React hydration completes
     const directionsBtn = page.getByTestId('toggle-directions-btn');
@@ -203,6 +199,34 @@ test.describe('ChargeMate Core 9 Features Test Suite', () => {
     await expect(page.getByText(/Operator-Reported EVSE Bays \(3\)/)).toBeVisible();
     await expect(page.getByText('BAY-A1')).toBeVisible();
     await expect(page.getByText('NOT_DEPLOYED')).toBeVisible();
+  });
+
+  // Feature 12: Trips anywhere in India, and honest answers when there is no plan
+  test('12. Trips outside Tamil Nadu, unknown places and a flat battery', async ({ page }) => {
+    await page.goto('/planner?from=Mumbai&to=Pune');
+    await expect(page.getByText(/^1[3-6]\d km$/)).toBeVisible();
+    await page.goto('/planner?from=Chennai&to=Zzzzz');
+    await expect(page.getByText('We could not find “Zzzzz”')).toBeVisible();
+  });
+
+  // Feature 13: Rider check-ins and problem reports
+  test('13. A problem report shows on the station and changes the trip plan', async ({ page }) => {
+    await page.goto('/planner?from=Chennai&to=Madurai');
+    const firstStop = page.getByRole('listitem').filter({ hasText: /%\s*→\s*\d+%/ }).first().getByRole('link');
+    const name = (await firstStop.textContent())!.trim();
+    await firstStop.click();
+    await expect(page.locator('h1')).toHaveText(name);
+
+    await page.getByRole('button', { name: 'Report a problem' }).click();
+    await page.getByLabel('Charger not working').check();
+    await page.getByRole('button', { name: 'Send report' }).click();
+    await expect(page.getByText(/1 report of trouble/)).toBeVisible();
+
+    await page.goto('/planner?from=Chennai&to=Madurai');
+    await expect(page.getByText(/Skipped because of recent rider reports/)).toContainText(name);
+    await expect(
+      page.getByRole('listitem').filter({ hasText: /%\s*→\s*\d+%/ }).filter({ hasText: name }),
+    ).toHaveCount(0);
   });
 
 });

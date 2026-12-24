@@ -1,7 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState, useMemo, useEffect } from "react";
-import { useStationStatus } from "@/lib/StationStatusProvider";
-import { useGeolocation, haversineDistance, type VehiclePosition } from "@/hooks/useGeolocation";
+import { useGeolocation, type VehiclePosition } from "@/hooks/useGeolocation";
 import { useUserSettings } from "@/lib/UserSettingsProvider";
 import {
   ArrowLeft,
@@ -12,31 +11,34 @@ import {
   ChevronDown,
   Route as RouteIcon,
   MapPin,
-  Zap,
   X,
   Navigation as NavigationIcon,
   ExternalLink,
+  Flag,
+  Loader2,
+  Mountain,
+  TrendingUp,
+  TrendingDown,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { RouteMap } from "@/components/RouteMap";
+import { RouteMap, fitsSchematic } from "@/components/RouteMap";
 import { OpenStreetMap } from "@/components/OpenStreetMap";
 import { StationCard } from "@/components/StationCard";
 import { StationFilters } from "@/components/StationFilters";
+import { EV_PROFILES, maxKw, powerLabel } from "@/lib/demo-data";
+import { emptyFilters, matchesStation, CITIES, pageMeta } from "@/lib/discovery";
+import { climbBetween } from "@/lib/dynamic-routing";
 import {
-  ALL_DIRECTORY_STATIONS,
-  CORRIDOR,
-  EV_PROFILES,
-  isDemoCorridor,
-  getTripCorridor,
-  maxKw,
-  powerLabel,
-  STATION_NUMBER,
-} from "@/lib/demo-data";
-import { emptyFilters, matchesStation, demoStops, CITIES, pageMeta } from "@/lib/discovery";
-import { calculateArbitraryTrip, type DynamicArbitraryTrip } from "@/lib/dynamic-routing";
-import { stationsAlongRoute } from "@/lib/route-stations";
-import { CBE_HIGHWAY_LAT_LONS, HIGHWAY_LAT_LONS } from "@/components/OpenStreetMap";
-import { Mountain, TrendingUp, TrendingDown, Info } from "lucide-react";
+  findPlace,
+  findRoute,
+  loadRoadData,
+  suggestPlaces,
+  type RoadData,
+} from "@/lib/road-network";
+import { useOcpiDirectory } from "@/lib/StationStatusProvider";
+import { useCheckinSummaries } from "@/lib/rider-checkins";
+import { cumulativeKm, projectOnLine, stationsAlongRoute } from "@/lib/route-stations";
+import { formatDuration, planStops, type TripVehicle } from "@/lib/trip-planner";
 
 export const Route = createFileRoute("/planner")({
   validateSearch: (s: Record<string, unknown>) => ({
@@ -46,10 +48,14 @@ export const Route = createFileRoute("/planner")({
   head: () =>
     pageMeta(
       "Trip planner",
-      "Explore a Chennai to Madurai EV trip with a large illustrative map, battery inputs and sample charging stops.",
+      "Plan an EV trip on real roads anywhere in India, with charging stops chosen from your car's range and battery.",
     ),
   component: Planner,
 });
+
+/** Stations this close to the road count as being on the way. */
+const MAX_OFF_ROUTE_KM = 5;
+const CARDS_AT_FIRST = 24;
 
 function Planner() {
   const search = Route.useSearch();
@@ -62,254 +68,207 @@ function Trip({ initialFrom, initialTo }: { initialFrom: string; initialTo: stri
   const [from, setFrom] = useState(initialFrom);
   const [to, setTo] = useState(initialTo);
   const [trip, setTrip] = useState({ from: initialFrom, to: initialTo });
-
-  useEffect(() => {
-    setFrom(initialFrom);
-    setTo(initialTo);
-    setTrip({ from: initialFrom, to: initialTo });
-  }, [initialFrom, initialTo]);
   const { position, error: geoError, enabled, request: requestLocation } = useGeolocation();
   const { settings } = useUserSettings();
-  // Geolocation hook – requestLocation() is called from UI
+  const { catalog } = useOcpiDirectory();
   const [model, setModel] = useState(() => settings.defaultEvModel || "custom");
-  const [range, setRange] = useState(() => settings.defaultRangeKm || 300);
+  const [range, setRange] = useState(() => settings.realHighwayRangeKm || 300);
   const [battery, setBattery] = useState(() => settings.defaultStartingBattery || 80);
   const [reserve, setReserve] = useState(() => settings.batteryReservePercent || 10);
   const [advanced, setAdvanced] = useState(false);
   const [filters, setFilters] = useState({ ...emptyFilters });
   const [sort, setSort] = useState("route");
+  const [showAll, setShowAll] = useState(false);
   const [selected, setSelected] = useState<string>();
-  const [mapEngine, setMapEngine] = useState<"osm" | "schematic">(() => settings.mapEnginePreference || "osm");
-  const [applied, setApplied] = useState(() => ({
-    range: settings.defaultRangeKm || 300,
-    battery: settings.defaultStartingBattery || 80,
-    reserve: settings.batteryReservePercent || 10,
-  }));
+  const [mapEngine, setMapEngine] = useState<"osm" | "schematic">(
+    () => settings.mapEnginePreference || "osm",
+  );
+  const [applied, setApplied] = useState(() => ({ model, range, battery, reserve }));
+  const [isNavigating, setIsNavigating] = useState(false);
 
-  const activeProfile = useMemo(() => {
-    return EV_PROFILES.find((p) => p.id === model) ?? EV_PROFILES[0];
-  }, [model]);
+  const [roads, setRoads] = useState<RoadData | null>(null);
+  const [roadsFailed, setRoadsFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
+  useEffect(() => {
+    let active = true;
+    setRoadsFailed(false);
+    loadRoadData().then(
+      (data) => active && setRoads(data),
+      () => active && setRoadsFailed(true),
+    );
+    return () => {
+      active = false;
+    };
+  }, [attempt]);
 
+  const activeProfile = EV_PROFILES.find((p) => p.id === model) ?? EV_PROFILES[0]!;
   const handleModelChange = (id: string) => {
     setModel(id);
     const prof = EV_PROFILES.find((p) => p.id === id);
-    if (prof) {
-      setRange(prof.realHighwayRangeKm);
-    }
+    if (prof) setRange(prof.realHighwayRangeKm);
   };
 
-  // Navigation mode state
-  const [isNavigating, setIsNavigating] = useState(false);
-  const [showNavPanel, setShowNavPanel] = useState(false);
+  const vehiclePosition: VehiclePosition | undefined = useMemo(
+    () =>
+      position?.coords
+        ? {
+            lat: position.coords.latitude,
+            lng: position.coords.longitude,
+            accuracy: position.coords.accuracy,
+          }
+        : undefined,
+    [position],
+  );
 
-  // Vehicle position from geolocation
-  const vehiclePosition: VehiclePosition | undefined = position?.coords
+  const places = useMemo(
+    () =>
+      roads && {
+        origin: findPlace(roads.places, trip.from),
+        dest: findPlace(roads.places, trip.to),
+      },
+    [roads, trip],
+  );
+  const route = useMemo(
+    () =>
+      roads && places?.origin && places.dest
+        ? findRoute(roads.network, places.origin, places.dest)
+        : null,
+    [roads, places],
+  );
+  const suggestions = useMemo(() => {
+    if (!roads) return CITIES;
+    return [...new Set([...suggestPlaces(roads.places, from), ...suggestPlaces(roads.places, to)])];
+  }, [roads, from, to]);
+
+  const problem = roadsFailed
     ? {
-        lat: position.coords.latitude,
-        lng: position.coords.longitude,
-        accuracy: position.coords.accuracy,
+        title: "Could not load the road map",
+        text: "Check your connection, then try again.",
+        retry: true,
       }
-    : undefined;
+    : !places
+      ? null
+      : !places.origin || !places.dest
+        ? {
+            title: `We could not find “${places.origin ? trip.to : trip.from}”`,
+            text: "Check the spelling, or pick a nearby town from the list as you type.",
+          }
+        : !route
+          ? {
+              title: "No road found between these places",
+              text: "This happens for islands and a few remote towns away from the main highways.",
+            }
+          : route.distanceKm < 2
+            ? {
+                title: "Start and destination are the same place",
+                text: "Choose two different towns to plan a trip.",
+              }
+            : null;
 
-  // Dynamic corridor matching based on EV station towns along the corridor
-  const dynamicCorridor = useMemo(() => getTripCorridor(trip.from, trip.to), [trip.from, trip.to]);
-  const isDirectDemo = isDemoCorridor(trip.from, trip.to);
-
-  // Point-to-Point dynamic routing & 3D elevation calculation for any arbitrary route
-  const arbitraryTrip = useMemo(() => calculateArbitraryTrip(trip.from, trip.to), [trip.from, trip.to]);
-  const valid = isDirectDemo || dynamicCorridor !== null || arbitraryTrip !== null;
-
-  const activeCorridor = dynamicCorridor ?? (arbitraryTrip ? {
-    from: arbitraryTrip.fromName,
-    to: arbitraryTrip.toName,
-    startKm: 0,
-    endKm: arbitraryTrip.roadDistanceKm,
-    distanceKm: arbitraryTrip.roadDistanceKm,
-    driveTime: arbitraryTrip.estimatedDriveTime,
-    via: `${arbitraryTrip.fromName} - ${arbitraryTrip.toName} Highway`,
-    reversed: false,
-  } : {
-    from: trip.from,
-    to: trip.to,
-    startKm: 0,
-    endKm: CORRIDOR.distanceKm,
-    distanceKm: CORRIDOR.distanceKm,
-    driveTime: CORRIDOR.driveTime,
-    via: CORRIDOR.via,
-    reversed: trip.from.trim().toLowerCase().startsWith("madurai"),
-  });
-
-  const reversed = activeCorridor.reversed;
-
-  // Filter stations within the route bounding km and matching the active corridor
-  const isCbe = activeCorridor.corridorKey === "coimbatore" ||
-                activeCorridor.via.includes("544") ||
-                trip.to.toLowerCase().includes("coimbatore") ||
-                trip.from.toLowerCase().includes("coimbatore");
-
+  // Every station near the road, before filters
+  const nearby = useMemo(
+    () =>
+      route ? stationsAlongRoute(route.line, catalog, MAX_OFF_ROUTE_KM, route.distanceKm) : [],
+    [route, catalog],
+  );
+  const matching = useMemo(
+    () => nearby.filter((s) => matchesStation(s, filters)),
+    [nearby, filters],
+  );
   const stations = useMemo(
-    () => {
-      if (arbitraryTrip && !dynamicCorridor && !isDirectDemo) {
-        // Use dynamically discovered stations along the arbitrary path
-        return arbitraryTrip.stationsAlongRoute.filter((s) => matchesStation(s, filters));
-      }
-      return stationsAlongRoute(
-        isCbe ? CBE_HIGHWAY_LAT_LONS : HIGHWAY_LAT_LONS,
-        ALL_DIRECTORY_STATIONS,
-      )
-        .filter(
-          (s) =>
-            matchesStation(s, filters) &&
-            s.km >= activeCorridor.startKm - 5 &&
-            s.km <= activeCorridor.endKm + 5,
-        )
-        .sort((a, b) =>
-        sort === "power"
-          ? maxKw(b) - maxKw(a)
-          : sort === "detour"
-            ? a.detourKm - b.detourKm
-            : reversed
-              ? b.km - a.km
-              : a.km - b.km,
-      );
-    },
-    [filters, sort, reversed, activeCorridor.startKm, activeCorridor.endKm, arbitraryTrip, dynamicCorridor, isDirectDemo],
+    () =>
+      sort === "power"
+        ? [...matching].sort((a, b) => maxKw(b) - maxKw(a))
+        : sort === "detour"
+          ? [...matching].sort((a, b) => a.detourKm - b.detourKm)
+          : matching,
+    [matching, sort],
   );
 
-  const plan = useMemo(
-    () => {
-      // Calculate effective range factoring in 3D terrain elevation penalty/gain
-      let effectiveRange = applied.range;
-      if (arbitraryTrip && arbitraryTrip.elevationEnergyImpactKwh !== 0) {
-        const usableKwh = settings.usableBatteryKwh || (applied.range * 0.135);
-        // Energy penalty in percentage of battery
-        const elevationBatteryDeltaPct = (arbitraryTrip.elevationEnergyImpactKwh / usableKwh) * 100;
-        // Incline penalty reduces effective distance range
-        const penaltyMultiplier = Math.max(0.5, 1 - (elevationBatteryDeltaPct / 100));
-        effectiveRange = Math.round(applied.range * penaltyMultiplier);
-      }
+  const vehicle: TripVehicle = useMemo(() => {
+    const profile = EV_PROFILES.find((p) => p.id === applied.model) ?? EV_PROFILES[0]!;
+    const own = profile.id === settings.defaultEvModel;
+    return {
+      rangeKm: applied.range,
+      batteryKwh: own ? settings.usableBatteryKwh : profile.batteryKwh,
+      maxDcKw: own ? settings.maxDcFastChargeKw : profile.maxChargeKw,
+      maxAcKw: settings.maxAcChargeKw,
+      connector: profile.connector,
+    };
+  }, [applied, settings]);
 
-      return demoStops(
-        effectiveRange,
-        applied.battery,
-        applied.reserve,
-        reversed,
-        stations,
-        activeCorridor.distanceKm,
-      );
-    },
-    [applied.range, applied.battery, applied.reserve, reversed, stations, activeCorridor.distanceKm, arbitraryTrip, settings.usableBatteryKwh],
+  const climb = useMemo(
+    () =>
+      places?.origin && places.dest ? climbBetween(places.origin.name, places.dest.name) : null,
+    [places],
   );
+  const riderReports = useCheckinSummaries();
+  const avoided = useMemo(
+    () => matching.filter((s) => riderReports.get(s.id)?.avoid),
+    [matching, riderReports],
+  );
+
+  const plan = useMemo(() => {
+    if (!route) return null;
+    // A net climb costs energy, so the same battery covers less road
+    const flatKwh = (route.distanceKm / vehicle.rangeKm) * vehicle.batteryKwh;
+    const climbKwh = Math.max(0, climb?.energyKwh ?? 0);
+    return planStops({
+      distanceKm: route.distanceKm,
+      vehicle: { ...vehicle, rangeKm: (vehicle.rangeKm * flatKwh) / (flatKwh + climbKwh) },
+      startPct: applied.battery,
+      reservePct: applied.reserve,
+      targetPct: Math.max(settings.targetChargeAtStopsPercent, applied.reserve + 20),
+      stations: avoided.length ? matching.filter((s) => !avoided.includes(s)) : matching,
+    });
+  }, [route, vehicle, climb, applied, settings.targetChargeAtStopsPercent, matching, avoided]);
+
+  const stops = useMemo(() => (plan?.ok ? plan.stops : []), [plan]);
+  const stopStations = useMemo(() => stops.map((s) => s.station), [stops]);
+  const stopIds = useMemo(() => stopStations.map((s) => s.id), [stopStations]);
+  const schematicFits = useMemo(() => Boolean(route && fitsSchematic(route.line)), [route]);
   const detail = stations.find((s) => s.id === selected);
 
-  // Calculate next station info for navigation
-  const nextStation = useMemo(() => {
-    if (!plan.feasible || plan.stops.length === 0 || !vehiclePosition) return null;
-    const allStops = reversed ? [...plan.stops].reverse() : plan.stops;
-    // Find the first stop that is ahead of current position
-    for (const stop of allStops) {
-      const dist = haversineDistance(
-        vehiclePosition.lat,
-        vehiclePosition.lng,
-        stop.lat ?? 0,
-        stop.lng ?? 0,
-      );
-      if (dist > 0) {
-        return { station: stop, distanceKm: dist };
-      }
-    }
-    return null;
-  }, [plan, vehiclePosition, reversed]);
-
-  // Estimate battery at arrival using calibrated vehicle consumption
-  const estimatedBatteryAtArrival = useMemo(() => {
-    if (!nextStation || !vehiclePosition) return null;
-    // Calibrated consumption based on Wh/km and battery capacity from settings
-    const baseWhPerKm = settings.efficiencyWhPerKm || 135;
-    const styleFactor = settings.drivingStyle === "spirited" ? 1.15 : settings.drivingStyle === "efficient" ? 0.9 : 1.0;
-    const acFactor = settings.acUsage === "always_on" ? 1.08 : settings.acUsage === "off" ? 0.95 : 1.0;
-    const effectiveWhPerKm = baseWhPerKm * styleFactor * acFactor;
-
-    const totalEnergyUsedKwh = (nextStation.distanceKm * effectiveWhPerKm) / 1000;
-    const usablePackKwh = settings.usableBatteryKwh || (applied.range * 0.135);
-    const batteryDropPercent = (totalEnergyUsedKwh / usablePackKwh) * 100;
-    const remaining = Math.max(0, Math.round(applied.battery - batteryDropPercent));
-    return remaining;
-  }, [nextStation, vehiclePosition, applied.battery, applied.range, settings]);
-
-  // Estimate ETA
-  const etaText = useMemo(() => {
-    if (!nextStation) return null;
-    // Assume avg speed of 60 km/h on highway
-    const hours = Math.floor(nextStation.distanceKm / 60);
-    const mins = Math.round(((nextStation.distanceKm % 60) / 60) * 60);
-    if (hours > 0) return `${hours}h ${mins}m`;
-    return `${mins} min`;
-  }, [nextStation]);
-
-  // Estimate total trip energy & estimated charging cost across stops
-  const tripCostEstimate = useMemo(() => {
-    const baseWhPerKm = settings.efficiencyWhPerKm || 135;
-    const styleFactor = settings.drivingStyle === "spirited" ? 1.15 : settings.drivingStyle === "efficient" ? 0.9 : 1.0;
-    const acFactor = settings.acUsage === "always_on" ? 1.08 : settings.acUsage === "off" ? 0.95 : 1.0;
-    const effectiveWhPerKm = baseWhPerKm * styleFactor * acFactor;
-
-    // Total highway energy needed in kWh
-    const totalHighwayEnergyKwh = (activeCorridor.distanceKm * effectiveWhPerKm) / 1000;
-    // Account for 3D incline penalty if climbing
-    const elevationPenaltyKwh = arbitraryTrip ? Math.max(0, arbitraryTrip.elevationEnergyImpactKwh) : 0;
-    const totalEnergyNeededKwh = totalHighwayEnergyKwh + elevationPenaltyKwh;
-
-    // Usable battery pack capacity
-    const usablePackKwh = settings.usableBatteryKwh || 43.5;
-
-    // 1. Total Trip Energy Cost (if 100% charged at public DC fast chargers @ ₹19 - ₹24 / kWh)
-    const fullPublicMinCost = Math.round(totalEnergyNeededKwh * 19);
-    const fullPublicMaxCost = Math.round(totalEnergyNeededKwh * 24);
-
-    // 2. Out-of-pocket Highway Charging Expense:
-    // Energy already in battery at departure above reserve buffer (e.g. from home charging @ ~₹6-8 / kWh)
-    const initialAvailableKwh = Math.max(0, (usablePackKwh * (applied.battery - applied.reserve)) / 100);
-    const energyToChargeKwh = Math.max(0, totalEnergyNeededKwh - initialAvailableKwh);
-
-    // Real highway CPO tariffs in Tamil Nadu range from ₹19 to ₹24 per unit (+ GST / session fee)
-    const highwayMinCost = Math.round(energyToChargeKwh * 19);
-    const highwayMaxCost = Math.round(energyToChargeKwh * 24);
-    const avgHighwayCost = Math.round(energyToChargeKwh * 21.5);
-
+  // Next stop ahead of the car, measured along the road
+  const nextStop = useMemo(() => {
+    if (!isNavigating || !vehiclePosition || !route) return null;
+    const cum = cumulativeKm(route.line);
+    const at = projectOnLine(route.line, cum, vehiclePosition.lat, vehiclePosition.lng);
+    if (!at) return null;
+    const doneKm = at.km * (route.distanceKm / cum.at(-1)!);
+    const next = stops.find((s) => s.station.km > doneKm);
+    const toKm = (next?.station.km ?? route.distanceKm) - doneKm + at.offKm;
     return {
-      totalEnergyNeededKwh: Math.round(totalEnergyNeededKwh),
-      energyToChargeKwh: Math.round(energyToChargeKwh),
-      fullPublicMinCost,
-      fullPublicMaxCost,
-      highwayMinCost,
-      highwayMaxCost,
-      avgHighwayCost,
-      isFullyCovered: energyToChargeKwh <= 0,
-      departureBattery: applied.battery,
+      name: next?.station.name ?? trip.to,
+      town: next?.station.town ?? "Destination",
+      distanceKm: toKm,
+      eta: formatDuration((toKm / route.distanceKm) * route.driveHours * 60),
+      arrivePct: next ? next.arrivePct : plan?.ok ? plan.arrivePct : null,
     };
-  }, [activeCorridor.distanceKm, settings, arbitraryTrip, applied.battery, applied.reserve]);
+  }, [isNavigating, vehiclePosition, route, stops, plan, trip.to]);
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
     setTrip({ from, to });
-    setApplied({ range, battery, reserve });
+    setApplied({ model, range, battery, reserve });
     setSelected(undefined);
-    // Reset navigation when route changes
+    setShowAll(false);
     setIsNavigating(false);
-    setShowNavPanel(false);
   };
-
   const handleStartNavigation = () => {
     setIsNavigating(true);
-    setShowNavPanel(true);
     requestLocation();
   };
-
-  const handleStopNavigation = () => {
-    setIsNavigating(false);
-    setShowNavPanel(false);
+  const handleStopNavigation = () => setIsNavigating(false);
+  const showOnMap = (id: string) => {
+    setSelected(id);
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
+
+  const via = route?.highways.slice(0, 4).join(" · ") ?? "";
+  // Public DC tariffs seen on Indian highways, ₹ per kWh
+  const cost = (kwh: number) =>
+    `₹${Math.round(kwh * 19).toLocaleString("en-IN")} – ₹${Math.round(kwh * 24).toLocaleString("en-IN")}`;
 
   return (
     <main className="mx-auto w-full max-w-7xl px-5 pb-10 pt-7 md:px-8">
@@ -324,7 +283,7 @@ function Trip({ initialFrom, initialTo }: { initialFrom: string; initialTo: stri
           </Link>
           <h1 className="text-3xl font-semibold">Plan your charging stops.</h1>
         </div>
-        <span className="label-mono text-muted-foreground">Trip planner · demo data</span>
+        <span className="label-mono text-muted-foreground">Trip planner</span>
       </div>
       <div className="grid border-y border-border lg:grid-cols-[300px_1fr]">
         <aside className="border-b border-border py-6 lg:border-b-0 lg:border-r lg:pr-6">
@@ -371,7 +330,7 @@ function Trip({ initialFrom, initialTo }: { initialFrom: string; initialTo: stri
                 />
               </label>
               <datalist id="trip-cities">
-                {CITIES.map((c) => (
+                {suggestions.map((c) => (
                   <option key={c} value={c} />
                 ))}
               </datalist>
@@ -468,7 +427,7 @@ function Trip({ initialFrom, initialTo }: { initialFrom: string; initialTo: stri
                     <option value="20">20%</option>
                   </select>
                   <span className="mt-2 block text-[11px] font-normal text-muted-foreground">
-                    Illustrative stops assume charging to 80%.
+                    Stops charge to {settings.targetChargeAtStopsPercent}%. Change this in Settings.
                   </span>
                 </label>
               )}
@@ -485,61 +444,97 @@ function Trip({ initialFrom, initialTo }: { initialFrom: string; initialTo: stri
             </h2>
             <div className="flex items-center gap-3">
               <span className="text-xs text-muted-foreground hidden sm:inline">
-                {valid ? activeCorridor.via : "No sample corridor"}
+                {via && `via ${via}`}
               </span>
-              <div className="flex items-center rounded-md border border-border bg-card p-0.5 text-xs">
-                <button
-                  type="button"
-                  onClick={() => setMapEngine("osm")}
-                  className={`rounded px-2.5 py-1 font-medium transition-colors ${
-                    mapEngine === "osm"
-                      ? "bg-moss text-white shadow-xs"
-                      : "text-muted-foreground hover:text-foreground"
-                  }`}
-                >
-                  OpenStreetMap
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setMapEngine("schematic")}
-                  className={`rounded px-2.5 py-1 font-medium transition-colors ${
-                    mapEngine === "schematic"
-                      ? "bg-moss text-white shadow-xs"
-                      : "text-muted-foreground hover:text-foreground"
-                  }`}
-                >
-                  Schematic
-                </button>
-              </div>
+              {schematicFits && (
+                <div className="flex items-center rounded-md border border-border bg-card p-0.5 text-xs">
+                  <button
+                    type="button"
+                    onClick={() => setMapEngine("osm")}
+                    className={`rounded px-2.5 py-1 font-medium transition-colors ${
+                      mapEngine === "osm"
+                        ? "bg-moss text-white shadow-xs"
+                        : "text-muted-foreground hover:text-foreground"
+                    }`}
+                  >
+                    OpenStreetMap
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setMapEngine("schematic")}
+                    className={`rounded px-2.5 py-1 font-medium transition-colors ${
+                      mapEngine === "schematic"
+                        ? "bg-moss text-white shadow-xs"
+                        : "text-muted-foreground hover:text-foreground"
+                    }`}
+                  >
+                    Schematic
+                  </button>
+                </div>
+              )}
             </div>
           </div>
-          {valid ? (
+          {problem ? (
+            <div
+              role="alert"
+              className="flex h-[400px] flex-col items-center justify-center border border-border bg-map-land px-6 text-center"
+            >
+              <MapPin className="size-8 text-moss" />
+              <h2 className="mt-4 text-xl font-semibold">{problem.title}</h2>
+              <p className="mt-3 max-w-sm text-sm text-muted-foreground">{problem.text}</p>
+              {problem.retry && (
+                <Button variant="outline" className="mt-5" onClick={() => setAttempt((n) => n + 1)}>
+                  Try again
+                </Button>
+              )}
+            </div>
+          ) : !route ? (
+            <div
+              role="status"
+              className="flex h-[400px] flex-col items-center justify-center gap-3 border border-border bg-map-land text-sm text-muted-foreground"
+            >
+              <Loader2 className="size-6 animate-spin text-moss" />
+              Loading India&apos;s road map
+            </div>
+          ) : (
             <>
               <div className="h-[380px] md:h-[540px] lg:h-[580px]">
-                {mapEngine === "osm" ? (
+                {mapEngine === "osm" || !schematicFits ? (
                   <OpenStreetMap
                     stations={stations}
-                    suggestedStopIds={plan.stops.length > 0 ? plan.stops.map((s) => s.id) : undefined}
+                    suggestedStopIds={stopIds}
                     selectedId={selected!}
                     onSelect={setSelected}
-                    reversed={reversed}
                     origin={trip.from}
                     destination={trip.to}
-                    customPolyline={arbitraryTrip && !dynamicCorridor && !isDirectDemo ? arbitraryTrip.polyline : undefined}
+                    customPolyline={route.line}
                     vehiclePosition={isNavigating ? vehiclePosition : undefined}
                     followVehicle={isNavigating}
                   />
                 ) : (
                   <RouteMap
-                    stations={plan.stops.length > 0 ? plan.stops : stations}
+                    stations={stopStations.length ? stopStations : stations}
                     selectedId={selected}
                     onSelect={setSelected}
-                    reversed={reversed}
                     origin={trip.from}
                     destination={trip.to}
+                    line={route.line}
                   />
                 )}
               </div>
+
+              <p className="mt-2 text-[11px] text-muted-foreground">
+                Road data{" "}
+                <a
+                  href="https://www.openstreetmap.org/copyright"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline"
+                >
+                  © OpenStreetMap contributors
+                </a>
+                , via Overture Maps. Main highways only, without live traffic or closures.
+              </p>
 
               {/* Navigation Error */}
               {isNavigating && geoError && (
@@ -549,7 +544,7 @@ function Trip({ initialFrom, initialTo }: { initialFrom: string; initialTo: stri
               )}
 
               {/* Navigation Panel */}
-              {isNavigating && showNavPanel && nextStation && (
+              {isNavigating && nextStop && (
                 <div className="mt-3 rounded-md border border-moss bg-card p-4">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
@@ -567,24 +562,22 @@ function Trip({ initialFrom, initialTo }: { initialFrom: string; initialTo: stri
                   <div className="mt-3 grid grid-cols-3 gap-4">
                     <div>
                       <p className="text-[10px] text-muted-foreground">NEXT STOP</p>
-                      <p className="mt-0.5 text-sm font-semibold">{nextStation.station.name}</p>
-                      <p className="text-xs text-muted-foreground">{nextStation.station.town}</p>
+                      <p className="mt-0.5 text-sm font-semibold">{nextStop.name}</p>
+                      <p className="text-xs text-muted-foreground">{nextStop.town}</p>
                     </div>
                     <div>
                       <p className="text-[10px] text-muted-foreground">DISTANCE</p>
                       <p className="mt-0.5 text-sm font-semibold">
-                        {nextStation.distanceKm.toFixed(1)} km
+                        {nextStop.distanceKm.toFixed(1)} km
                       </p>
-                      <p className="text-xs text-muted-foreground">ETA: {etaText}</p>
+                      <p className="text-xs text-muted-foreground">About {nextStop.eta}</p>
                     </div>
                     <div>
                       <p className="text-[10px] text-muted-foreground">BATTERY AT ARRIVAL</p>
                       <p className="mt-0.5 text-sm font-semibold">
-                        {estimatedBatteryAtArrival !== null ? `${estimatedBatteryAtArrival}%` : "—"}
+                        {nextStop.arrivePct !== null ? `${Math.round(nextStop.arrivePct)}%` : "—"}
                       </p>
-                      <p className="text-xs text-muted-foreground">
-                        From {applied.battery}%
-                      </p>
+                      <p className="text-xs text-muted-foreground">Planned</p>
                     </div>
                   </div>
                 </div>
@@ -594,7 +587,7 @@ function Trip({ initialFrom, initialTo }: { initialFrom: string; initialTo: stri
                 <div className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-md border border-moss bg-card p-4">
                   <div>
                     <p className="text-xs text-moss">
-                      Stop {STATION_NUMBER[detail.id]} · {detail.brand}
+                      km {detail.km} · {detail.brand}
                     </p>
                     <p className="mt-1 text-sm font-semibold">{detail.name}</p>
                     <p className="mt-1 text-xs text-muted-foreground">
@@ -619,26 +612,6 @@ function Trip({ initialFrom, initialTo }: { initialFrom: string; initialTo: stri
                 </div>
               )}
             </>
-          ) : (
-            <div className="flex h-[400px] flex-col items-center justify-center border border-border bg-map-land px-6 text-center">
-              <MapPin className="size-8 text-moss" />
-              <h2 className="mt-4 text-xl font-semibold">No demo route for this journey</h2>
-              <p className="mt-3 max-w-sm text-sm text-muted-foreground">
-                This preview only covers Chennai ↔ Madurai. You can still browse all the sample
-                stations.
-              </p>
-              <Button
-                variant="outline"
-                className="mt-5"
-                onClick={() => {
-                  setFrom("Chennai");
-                  setTo("Madurai");
-                  setTrip({ from: "Chennai", to: "Madurai" });
-                }}
-              >
-                Try Chennai → Madurai
-              </Button>
-            </div>
           )}
         </section>
       </div>
@@ -672,26 +645,38 @@ function Trip({ initialFrom, initialTo }: { initialFrom: string; initialTo: stri
         </div>
       )}
 
-      {valid && (
+      {route && plan && !problem && (
         <>
           <section className="grid gap-5 border-b border-border py-6 sm:grid-cols-2 lg:grid-cols-5">
             {[
-              ["Trip distance", `~${activeCorridor.distanceKm} km`, "Illustrative corridor"],
-              ["Driving time", activeCorridor.driveTime, "Excludes charging · demo"],
-              ["Suggested stops", String(plan.stops.length), "Illustrative, not travel advice"],
               [
-                "Starting range",
-                `${Math.round((applied.range * applied.battery) / 100)} km`,
-                "From your battery & range input",
+                "Trip distance",
+                `${Math.round(route.distanceKm)} km`,
+                via ? `via ${via}` : "By road",
+              ],
+              ["Driving time", formatDuration(route.driveHours * 60), "At typical highway speeds"],
+              [
+                "Charging stops",
+                plan.ok ? String(stops.length) : "—",
+                !plan.ok
+                  ? "No complete plan yet"
+                  : stops.length
+                    ? `${formatDuration(plan.chargeMinutes)} plugged in`
+                    : "No charge needed",
+              ],
+              [
+                "Battery on arrival",
+                plan.ok ? `${Math.round(plan.arrivePct)}%` : "—",
+                `Starting at ${applied.battery}%, about ${Math.round((applied.range * applied.battery) / 100)} km`,
               ],
               [
                 "Est. charging cost",
-                tripCostEstimate.isFullyCovered
-                  ? "₹0 (No charge needed)"
-                  : `₹${tripCostEstimate.highwayMinCost.toLocaleString("en-IN")} – ₹${tripCostEstimate.highwayMaxCost.toLocaleString("en-IN")}`,
-                tripCostEstimate.isFullyCovered
-                  ? "Covered by departure battery"
-                  : `~${tripCostEstimate.energyToChargeKwh} kWh highway DC (Full trip: ₹${tripCostEstimate.fullPublicMinCost.toLocaleString("en-IN")}–₹${tripCostEstimate.fullPublicMaxCost.toLocaleString("en-IN")})`,
+                !plan.ok ? "—" : stops.length ? cost(plan.chargedKwh) : "₹0",
+                !plan.ok
+                  ? "Needs a complete plan"
+                  : stops.length
+                    ? `About ${Math.round(plan.chargedKwh)} kWh at ₹19–24 / kWh`
+                    : "Covered by your battery",
               ],
             ].map(([label, value, note]) => (
               <div key={label}>
@@ -702,54 +687,109 @@ function Trip({ initialFrom, initialTo }: { initialFrom: string; initialTo: stri
             ))}
           </section>
 
-          {/* 3D Elevation & Hill Incline Physics Bar */}
-          {arbitraryTrip && (
-            <div className="my-3 flex flex-wrap items-center justify-between gap-3 rounded-md border border-border bg-card p-3.5 text-xs text-foreground shadow-xs">
-              <div className="flex items-center gap-2.5">
-                <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-accent text-moss">
-                  <Mountain className="size-4" />
-                </span>
-                <div>
-                  <div className="flex items-center gap-1.5 font-medium">
-                    <span>Terrain Elevation Profile:</span>
-                    <span className="font-semibold">
-                      {arbitraryTrip.originGeo.elevationM} m → {arbitraryTrip.destGeo.elevationM} m
-                    </span>
-                    <span className="text-muted-foreground">
-                      (Δ {arbitraryTrip.elevationDeltaM >= 0 ? `+${arbitraryTrip.elevationDeltaM}` : arbitraryTrip.elevationDeltaM} m)
-                    </span>
-                  </div>
-                  <p className="text-[11px] text-muted-foreground mt-0.5">
-                    {arbitraryTrip.elevationDeltaM > 50 ? (
-                      <span className="inline-flex items-center gap-1 text-amber-500 font-medium">
-                        <TrendingUp className="size-3" /> Uphill incline penalty: ~{Math.abs(arbitraryTrip.elevationEnergyImpactKwh)} kWh extra battery consumption
-                      </span>
-                    ) : arbitraryTrip.elevationDeltaM < -50 ? (
-                      <span className="inline-flex items-center gap-1 text-green-500 font-medium">
-                        <TrendingDown className="size-3" /> Downhill descent recovery: ~{Math.abs(arbitraryTrip.elevationEnergyImpactKwh)} kWh regen energy recaptured
-                      </span>
-                    ) : (
-                      "Relatively flat highway profile. Standard cruising consumption applied."
-                    )}
-                  </p>
-                </div>
-              </div>
-              <div className="text-right text-[11px] text-muted-foreground">
-                <span className="font-semibold text-foreground">
-                  {Math.abs(arbitraryTrip.elevationDeltaM) > 50 ? "3D Physics Calibrated" : "Flat Grade"}
-                </span>
+          {climb && Math.abs(climb.deltaM) > 50 && (
+            <div className="my-3 flex items-center gap-2.5 rounded-md border border-border bg-card p-3.5 text-xs shadow-xs">
+              <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-accent text-moss">
+                <Mountain className="size-4" />
+              </span>
+              <div>
+                <p className="font-medium">
+                  {climb.fromM} m to {climb.toM} m above sea level
+                </p>
+                <p
+                  className={`mt-0.5 inline-flex items-center gap-1 text-[11px] font-medium ${climb.deltaM > 0 ? "text-amber-500" : "text-green-500"}`}
+                >
+                  {climb.deltaM > 0 ? (
+                    <>
+                      <TrendingUp className="size-3" /> The climb uses about {climb.energyKwh} kWh
+                      more, included in this plan
+                    </>
+                  ) : (
+                    <>
+                      <TrendingDown className="size-3" /> Going down returns about{" "}
+                      {Math.abs(climb.energyKwh)} kWh, not counted in this plan
+                    </>
+                  )}
+                </p>
               </div>
             </div>
           )}
 
+          {!plan.ok ? (
+            <p role="status" className="my-5 border-l-2 border-warn bg-muted p-4 text-sm">
+              {plan.reason === "low-battery"
+                ? `Your battery is already at your ${applied.reserve}% reserve. Charge before you set off, then plan again.`
+                : `We know of no charger your car can use between about km ${plan.fromKm} and km ${plan.toKm}. Try a fuller battery, a lower arrival reserve or fewer filters. There may be chargers we do not list.`}
+            </p>
+          ) : (
+            <section className="border-b border-border py-6" aria-label="Your plan">
+              <h2 className="text-xl font-semibold">Your plan</h2>
+              <p className="mt-1 text-xs text-muted-foreground">
+                {formatDuration(route.driveHours * 60 + plan.chargeMinutes)} in total, driving and
+                charging. Times are estimates, and a charger may be busy when you arrive.
+              </p>
+              <ol className="mt-5 space-y-2">
+                <li className="flex items-center gap-3 text-sm">
+                  <MapPin className="ml-1.5 size-4 shrink-0 text-moss" />
+                  <span className="font-medium">{trip.from}</span>
+                  <span className="text-xs text-muted-foreground">
+                    Leave with {applied.battery}%
+                  </span>
+                </li>
+                {stops.map((s, i) => (
+                  <li
+                    key={s.station.id}
+                    className="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-md border border-border bg-card p-3 text-sm"
+                  >
+                    <span className="grid size-7 shrink-0 place-items-center rounded-full bg-accent font-mono text-xs text-moss">
+                      {i + 1}
+                    </span>
+                    <div className="min-w-0 flex-1 basis-48">
+                      <Link
+                        to="/station/$id"
+                        params={{ id: s.station.id }}
+                        className="font-medium hover:text-moss"
+                      >
+                        {s.station.name}
+                      </Link>
+                      <p className="text-xs text-muted-foreground">
+                        km {s.station.km} · {s.station.town} · {powerLabel(s.station)}
+                        {s.station.detourKm >= 1 && ` · ${s.station.detourKm} km off route`}
+                      </p>
+                    </div>
+                    <p className="text-xs">
+                      <span className="font-mono">
+                        {Math.round(s.arrivePct)}% → {Math.round(s.departPct)}%
+                      </span>
+                      <span className="ml-2 text-muted-foreground">
+                        {formatDuration(s.chargeMinutes)} at up to {s.chargeKw} kW
+                      </span>
+                    </p>
+                    <Button variant="ghost" size="sm" onClick={() => showOnMap(s.station.id)}>
+                      On map
+                    </Button>
+                  </li>
+                ))}
+                <li className="flex items-center gap-3 text-sm">
+                  <Flag className="ml-1.5 size-4 shrink-0 text-moss" />
+                  <span className="font-medium">{trip.to}</span>
+                  <span className="text-xs text-muted-foreground">
+                    Arrive with {Math.round(plan.arrivePct)}%
+                  </span>
+                </li>
+              </ol>
+            </section>
+          )}
+          {avoided.length > 0 && (
+            <p className="mt-4 text-xs text-muted-foreground">
+              Skipped because of recent rider reports: {avoided.map((s) => s.name).join(", ")}.
+            </p>
+          )}
+
           {/* Action Buttons: Start Navigation & Export to Google Maps */}
-          {plan.stops.length > 0 && !isNavigating && (
+          {plan.ok && !isNavigating && (
             <div className="py-4 grid gap-3 sm:grid-cols-2">
-              <Button
-                variant="lime"
-                className="w-full gap-2"
-                onClick={handleStartNavigation}
-              >
+              <Button variant="lime" className="w-full gap-2" onClick={handleStartNavigation}>
                 <NavigationIcon className="size-4" />
                 Start In-App Navigation
               </Button>
@@ -760,13 +800,11 @@ function Trip({ initialFrom, initialTo }: { initialFrom: string; initialTo: stri
               >
                 <a
                   href={`https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(
-                    trip.from + ", Tamil Nadu"
+                    `${places!.origin!.lat},${places!.origin!.lng}`,
                   )}&destination=${encodeURIComponent(
-                    trip.to + ", Tamil Nadu"
+                    `${places!.dest!.lat},${places!.dest!.lng}`,
                   )}&waypoints=${encodeURIComponent(
-                    plan.stops
-                      .map((s) => (s.lat && s.lng ? `${s.lat},${s.lng}` : s.name))
-                      .join("|")
+                    stopStations.map((s) => `${s.lat},${s.lng}`).join("|"),
                   )}&travelmode=driving`}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -781,9 +819,9 @@ function Trip({ initialFrom, initialTo }: { initialFrom: string; initialTo: stri
           <section className="py-7">
             <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
               <div>
-                <h2 className="text-xl font-semibold">Charging stops along your route</h2>
+                <h2 className="text-xl font-semibold">All stations along your route</h2>
                 <p className="mt-1 text-xs text-muted-foreground">
-                  {stations.length} listed stations within 5 km of the road. Suggested stops use only those with a known car connector and power. Live availability is not reported.
+                  {stations.length} listed within {MAX_OFF_ROUTE_KM} km of the road.
                 </p>
               </div>
               <label className="text-xs text-muted-foreground">
@@ -803,57 +841,44 @@ function Trip({ initialFrom, initialTo }: { initialFrom: string; initialTo: stri
             <div className="mb-6 border-y border-border py-4">
               <StationFilters compact value={filters} onChange={setFilters} />
             </div>
-            {plan.stops.length > 0 && (
-              <div className="mb-5 flex flex-wrap items-center gap-2 text-xs">
-                <Zap className="size-4 text-moss" />
-                <span className="font-medium">Suggested sequence (demo):</span>
-                {plan.stops.map((s, i) => (
-                  <Button
-                    variant="secondary"
-                    size="sm"
-                    key={s.id}
-                    onClick={() => {
-                      setSelected(s.id);
-                      window.scrollTo({ top: 0, behavior: "smooth" });
-                    }}
-                  >
-                    {i + 1}. {s.town}
-                  </Button>
-                ))}
-              </div>
-            )}
-            {!plan.feasible && (
-              <p role="status" className="mb-5 border-l-2 border-warn bg-muted p-4 text-sm">
-                These inputs and filters leave a gap between sample stops. Try more battery, a
-                longer range, or fewer filters. This is not a verified charging plan.
-              </p>
-            )}
             {stations.length ? (
               <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-                {stations.map((s) => (
+                {stations.slice(0, showAll ? undefined : CARDS_AT_FIRST).map((s) => (
                   <StationCard
                     key={s.id}
                     station={s}
-                    stop={STATION_NUMBER[s.id]}
+                    stop={stopIds.includes(s.id) ? stopIds.indexOf(s.id) + 1 : undefined}
                     selected={selected === s.id}
-                    reversed={reversed}
-                    onSelect={() => {
-                      setSelected(s.id);
-                      window.scrollTo({ top: 0, behavior: "smooth" });
-                    }}
+                    onRoute
+                    onSelect={() => showOnMap(s.id)}
                   />
                 ))}
+                {stations.length > CARDS_AT_FIRST && !showAll && (
+                  <Button
+                    variant="outline"
+                    className="md:col-span-2 lg:col-span-3"
+                    onClick={() => setShowAll(true)}
+                  >
+                    Show all {stations.length} stations
+                  </Button>
+                )}
               </div>
             ) : (
               <div className="py-10 text-center">
-                <h3 className="font-semibold">No stations match these filters</h3>
-                <Button
-                  variant="outline"
-                  className="mt-4"
-                  onClick={() => setFilters({ ...emptyFilters })}
-                >
-                  Clear filters
-                </Button>
+                <h3 className="font-semibold">
+                  {nearby.length
+                    ? "No stations match these filters"
+                    : "No listed stations along this road yet"}
+                </h3>
+                {nearby.length > 0 && (
+                  <Button
+                    variant="outline"
+                    className="mt-4"
+                    onClick={() => setFilters({ ...emptyFilters })}
+                  >
+                    Clear filters
+                  </Button>
+                )}
               </div>
             )}
           </section>

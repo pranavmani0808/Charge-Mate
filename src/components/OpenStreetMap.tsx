@@ -12,48 +12,6 @@ import { type VehiclePosition } from "@/hooks/useGeolocation";
 import { LocateFixed } from "lucide-react";
 
 // Real highway polyline [lat, lng] sampled from Chennai to Kanniyakumari via NH 32 · NH 38 · NH 44
-
-// Real highway polyline [lat, lng] for Chennai to Coimbatore via NH 48 · NH 44 · NH 544
-export const CBE_HIGHWAY_LAT_LONS: [number, number][] = [
-  [13.0827, 80.2707],
-  [13.0649, 80.2100],
-  [13.0382, 80.1565],
-  [13.0067, 80.0051],
-  [12.9856, 79.9720],
-  [12.9675, 79.9431],
-  [12.9120, 79.8210],
-  [12.8342, 79.7036],
-  [12.8750, 79.5210],
-  [12.9123, 79.3325],
-  [12.9295, 79.1364],
-  [12.8950, 78.9450],
-  [12.8350, 78.8200],
-  [12.7904, 78.7166],
-  [12.6841, 78.6189],
-  [12.5850, 78.4850],
-  [12.5186, 78.2137],
-  [12.3850, 78.1920],
-  [12.2450, 78.1750],
-  [12.1211, 78.1584],
-  [11.9750, 78.1510],
-  [11.8345, 78.1421],
-  [11.7450, 78.1320],
-  [11.6492, 78.1215],
-  [11.5850, 78.0210],
-  [11.4883, 77.8682],
-  [11.4250, 77.7520],
-  [11.3912, 77.6534],
-  [11.3150, 77.5250],
-  [11.2789, 77.4521],
-  [11.2350, 77.3620],
-  [11.1925, 77.2681],
-  [11.1450, 77.1550],
-  [11.0850, 77.0650],
-  [11.0264, 77.0028],
-  [11.0168, 76.9558]
-]
-;
-
 export const HIGHWAY_LAT_LONS: [number, number][] = [
   [13.0827, 80.27068], [13.0813, 80.25485], [13.07395, 80.22756], [13.07628, 80.19989],
   [13.06499, 80.1725], [13.04413, 80.14974], [12.95555, 80.11919], [12.91373, 80.10177],
@@ -83,47 +41,8 @@ export const HIGHWAY_LAT_LONS: [number, number][] = [
   [8.12322, 77.5462], [8.0883, 77.53845]
 ];
 
-export const HIGHWAY_KMS: number[] = [
-  0, 2, 6, 9, 12, 16, 27, 33, 40, 45, 51, 57, 63, 69, 76, 84, 91, 99, 108, 116,
-  126, 130, 138, 146, 153, 159, 164, 171, 181, 192, 202, 214, 226, 236, 249, 262,
-  273, 285, 293, 306, 314, 319, 328, 335, 341, 348, 354, 358, 360, 365, 373, 381,
-  389, 398, 404, 410, 420, 425, 432, 437, 440, 443, 445, 447, 449, 451, 454, 457,
-  461, 465, 468, 473, 479, 485, 492, 498, 503, 510, 517, 525, 533, 540, 546, 555,
-  564, 575, 584, 593, 603, 609, 618, 627, 634, 643, 651, 660, 668, 675, 681, 687, 693, 697
-];
-
-export const TOWN_LAT_LONS: Record<string, [number, number]> = {
-  chennai: [13.0827, 80.2707],
-  chengalpattu: [12.6841, 79.9836],
-  tindivanam: [12.2333, 79.6500],
-  villupuram: [11.9401, 79.4861],
-  perambalur: [11.2333, 78.8833],
-  tiruchirappalli: [10.7905, 78.7047],
-  trichy: [10.7905, 78.7047],
-  melur: [10.0294, 78.3361],
-  madurai: [9.9252, 78.1198],
-  virudhunagar: [9.5680, 77.9624],
-  kovilpatti: [9.1722, 77.8694],
-  tirunelveli: [8.7139, 77.7567],
-  nagercoil: [8.1833, 77.4119],
-  kanniyakumari: [8.0883, 77.5385],
-  kanyakumari: [8.0883, 77.5385],
-  coimbatore: [11.0168, 76.9558],
-  erode: [11.3410, 77.7172],
-  salem: [11.6643, 78.1460],
-  tiruppur: [11.1085, 77.3411],
-  dindigul: [10.3673, 77.9803],
-  ooty: [11.4102, 76.6950],
-  thanjavur: [10.7870, 79.1378],
-  karur: [10.9601, 78.0766],
-  tuticorin: [8.7642, 78.1348],
-  vellore: [12.9165, 79.1325],
-  kallakurichi: [11.7383, 78.9639],
-  kanchipuram: [12.8342, 79.7036],
-  namakkal: [11.2189, 78.1674],
-  cuddalore: [11.7480, 79.7714],
-  hosur: [12.7409, 77.8253],
-};
+const escapeHtml = (text: string) =>
+  text.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
 export function OpenStreetMap({
   stations,
@@ -143,7 +62,7 @@ export function OpenStreetMap({
   reversed?: boolean;
   origin?: string;
   destination?: string;
-  vehiclePosition?: VehiclePosition;
+  vehiclePosition?: VehiclePosition | undefined;
   followVehicle?: boolean;
   customPolyline?: [number, number][];
 }) {
@@ -189,17 +108,10 @@ export function OpenStreetMap({
         mapInstanceRef.current = null;
       }
 
-      const origKey = origin?.trim().toLowerCase();
-      const destKey = destination?.trim().toLowerCase();
-
-      const isCbeInitial = stations.some(
-        (s) => s.corridor === "chennai-coimbatore" || s.town === "Coimbatore"
-      ) || (destKey && destKey.includes("coimbatore")) || (origKey && origKey.includes("coimbatore"));
-
-      // Initial center for the specific route
+      // Replaced below by the trip or station bounds
       const map = L.map(mapContainerRef.current, {
-        center: isCbeInitial ? [11.9, 78.6] : [10.5, 78.8],
-        zoom: 7,
+        center: [22, 79],
+        zoom: 5,
         zoomControl: true,
         scrollWheelZoom: true,
       });
@@ -213,41 +125,34 @@ export function OpenStreetMap({
         maxZoom: 19,
       }).addTo(map);
 
-      // Detect which corridor is active
-      const isCbeRoute = stations.some(
-        (s) => s.corridor === "chennai-coimbatore" || s.town === "Coimbatore" || s.town === "Salem" || s.town === "Vellore"
-      ) || (destKey && (destKey.includes("coimbatore") || destKey.includes("salem") || destKey.includes("erode") || destKey.includes("vellore")))
-        || (origKey && (origKey.includes("coimbatore") || origKey.includes("salem") || origKey.includes("erode") || origKey.includes("vellore")));
+      const hasRoute = Boolean(customPolyline && customPolyline.length > 1);
+      const routeLine = hasRoute
+        ? L.polyline(customPolyline!, {
+            color: "#2D6A4F",
+            weight: 6,
+            opacity: 0.85,
+            lineCap: "round",
+            lineJoin: "round",
+          }).addTo(map)
+        : null;
 
-      const activeHighwayPath = customPolyline && customPolyline.length > 1
-        ? customPolyline
-        : (isCbeRoute ? CBE_HIGHWAY_LAT_LONS : HIGHWAY_LAT_LONS);
-
-      // Draw the active highway corridor line only
-      const highwayLine = L.polyline(activeHighwayPath, {
-        color: "#2D6A4F",
-        weight: 6,
-        opacity: 0.85,
-        lineCap: "round",
-        lineJoin: "round",
-      }).addTo(map);
-
-      // Add dashed center highlight line
-      L.polyline(activeHighwayPath, {
-        color: "#E2F163",
-        weight: 2,
-        dashArray: "4, 8",
-        opacity: 0.9,
-      }).addTo(map);
-
-      // Origin & Destination endpoint markers only (clean map without intermediate town pins)
-      const endpointsToMark: { name: string; coords: [number, number]; isOrigin: boolean }[] = [];
-      if (origKey && TOWN_LAT_LONS[origKey]) {
-        endpointsToMark.push({ name: origin || origKey, coords: TOWN_LAT_LONS[origKey], isOrigin: true });
+      if (hasRoute) {
+        // Dashed center highlight line
+        L.polyline(customPolyline!, {
+          color: "#E2F163",
+          weight: 2,
+          dashArray: "4, 8",
+          opacity: 0.9,
+        }).addTo(map);
       }
-      if (destKey && TOWN_LAT_LONS[destKey] && destKey !== origKey) {
-        endpointsToMark.push({ name: destination || destKey, coords: TOWN_LAT_LONS[destKey], isOrigin: false });
-      }
+
+      const endpointsToMark: { name: string; coords: [number, number]; isOrigin: boolean }[] =
+        hasRoute
+          ? [
+              { name: origin ?? "Start", coords: customPolyline![0]!, isOrigin: true },
+              { name: destination ?? "End", coords: customPolyline!.at(-1)!, isOrigin: false },
+            ]
+          : [];
 
       endpointsToMark.forEach(({ name, coords, isOrigin }) => {
         const endpointIcon = L.divIcon({
@@ -276,7 +181,7 @@ export function OpenStreetMap({
                 box-shadow: 0 1px 3px rgba(0,0,0,0.15);
                 letter-spacing: 0.2px;
               ">
-                ${name}
+                ${escapeHtml(name)}
               </span>
             </div>
           `,
@@ -342,19 +247,18 @@ export function OpenStreetMap({
 
         // Hover tooltip
         marker.bindTooltip(
-          `<strong>${isSuggestedStop ? `Charging Stop ${stopIndex + 1}` : `Stop ${displayLabel}`}</strong>: ${s.name} (${powerLabel(s)})`,
+          `<strong>${isSuggestedStop ? `Charging Stop ${stopIndex + 1}` : `Stop ${displayLabel}`}</strong>: ${escapeHtml(s.name)} (${powerLabel(s)})`,
           { direction: "top", offset: [0, -12] }
         );
       });
 
-      // Fit map bounds to view all route stations
-      if (boundsCoords.length === 1) {
-        map.setView(boundsCoords[0], 14);
+      // A trip shows the whole road; otherwise fit the stations
+      if (routeLine) {
+        map.fitBounds(routeLine.getBounds(), { padding: [40, 40] });
+      } else if (boundsCoords.length === 1) {
+        map.setView(boundsCoords[0]!, 14);
       } else if (boundsCoords.length > 1) {
-        const bounds = L.latLngBounds(boundsCoords);
-        map.fitBounds(bounds, { padding: [40, 40] });
-      } else if (highwayLine && highwayLine.getBounds().isValid()) {
-        map.fitBounds(highwayLine.getBounds(), { padding: [30, 30] });
+        map.fitBounds(L.latLngBounds(boundsCoords), { padding: [40, 40] });
       }
 
       // Ensure leaflet tiles and dimensions compute properly
@@ -374,7 +278,7 @@ export function OpenStreetMap({
         mapInstanceRef.current = null;
       }
     };
-  }, [stations, suggestedStopIds, showOnlyStops, selectedId, origin, destination]);
+  }, [stations, suggestedStopIds, showOnlyStops, selectedId, origin, destination, customPolyline]);
 
   // Update vehicle position on map
   useEffect(() => {
@@ -478,12 +382,12 @@ export function OpenStreetMap({
       {/* Floating Top Banner info */}
       <div className="label-mono absolute right-3 top-3 z-[400] hidden border border-border bg-card/95 px-2.5 py-1 text-xs text-muted-foreground shadow-sm backdrop-blur-sm sm:block">
         {origin && destination
-          ? `${origin} → ${destination} · OpenStreetMap & NH Corridor`
-          : "Tamil Nadu EV Corridor · OpenStreetMap"}
+          ? `${origin} → ${destination}`
+          : "OpenStreetMap"}
       </div>
 
       <div className="label-mono absolute left-14 top-3 z-[400] border border-border bg-card/95 px-2.5 py-1 text-xs text-muted-foreground shadow-sm backdrop-blur-sm">
-        Live OpenStreetMap Routing
+        {customPolyline ? "Route on real roads" : "OpenStreetMap"}
       </div>
 
       {/* Toggle between planned stops only vs all stations along corridor */}
@@ -557,9 +461,9 @@ export function OpenStreetMap({
               <span className="font-medium text-foreground">{activeStation.town}</span>
             </div>
             <div className="flex items-center justify-between">
-              <span>Corridor Distance:</span>
+              <span>From trip start:</span>
               <span className="font-mono text-foreground">
-                {activeStation.km} km ({activeStation.detourKm} km detour)
+                {activeStation.km} km ({activeStation.detourKm} km off route)
               </span>
             </div>
             <div className="flex items-center justify-between">

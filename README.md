@@ -34,3 +34,14 @@ cd <repository-name>
 npm i
 npm run dev
 ```
+
+## Trip planner road data
+
+`public/roads/` holds India's main highways and a list of towns, so trips are routed in the browser
+without a routing service. It comes from OpenStreetMap through Overture Maps (ODbL 1.0, keep the
+credit under the map). Rebuild it with `python3 scripts/build-road-network.py`.
+
+## Rider check-ins
+
+Check-ins and problem reports are saved on the rider's device. To share them between riders, apply
+`supabase/migrations/20261224100000_rider_checkins.sql` to the Supabase project the app uses.

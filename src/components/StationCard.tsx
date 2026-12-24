@@ -6,6 +6,7 @@ import { useStationStatus } from "@/lib/StationStatusProvider";
 import { formatDistanceToNowStrict, parseISO } from "date-fns";
 import { type AvailabilityStatus, type FreshnessLevel } from "@/lib/types";
 import { formatOcpiTariffLabel } from "@/lib/ocpi-api";
+import { useCheckinSummaries } from "@/lib/rider-checkins";
 
 export function StationCard({
   station: s,
@@ -13,17 +14,19 @@ export function StationCard({
   distanceKm,
   onSelect,
   selected = false,
-  reversed = false,
+  onRoute = false,
 }: {
   station: Station;
   stop?: number | undefined;
   distanceKm?: number | undefined;
   onSelect?: () => void;
   selected?: boolean;
-  reversed?: boolean;
+  /** Station carries its position along a planned trip */
+  onRoute?: boolean;
 }) {
   const statusMap = useStationStatus();
   const statusInfo = statusMap[s.id];
+  const riders = useCheckinSummaries().get(s.id);
   const isVerified = Boolean(statusInfo?.availabilityVerified);
   const isSimulated = Boolean(statusInfo?.simulated);
   const status = (statusInfo?.status ?? "unknown") as AvailabilityStatus;
@@ -153,6 +156,16 @@ export function StationCard({
         <span className="font-medium text-foreground">{priceDisplay}</span>
       </div>
 
+      {riders && (
+        <p
+          className={`mt-3 text-xs font-medium ${riders.state === "problem" ? "text-destructive" : "text-moss"}`}
+        >
+          {riders.state === "problem"
+            ? `${riders.reports} rider ${riders.reports === 1 ? "report" : "reports"} of trouble`
+            : `Rider charged here ${formatDistanceToNowStrict(parseISO(riders.latest.timestamp))} ago`}
+        </p>
+      )}
+
       {s.amenities.length > 0 && (
         <p className="mt-3 text-xs text-muted-foreground">
           {s.amenities
@@ -164,9 +177,9 @@ export function StationCard({
       )}
 
       <div className="mt-auto flex items-center justify-between gap-2 pt-4">
-        {stop !== undefined ? (
+        {onRoute ? (
           <span className="text-xs text-muted-foreground">
-            km {reversed ? 462 - s.km : s.km} · {s.detourKm} km from route
+            km {s.km} · {s.detourKm} km from route
           </span>
         ) : (
           <span className="text-xs text-muted-foreground">{s.hours}</span>
