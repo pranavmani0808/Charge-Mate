@@ -1,3 +1,9 @@
+import ocmRawStations from "./ocm-stations.json";
+import beeRawStations from "./bee-stations.json";
+import osmRawStations from "./osm-stations.json";
+import wrongPins from "./wrong-pins.json";
+import { type Amenity, type ConnectorStatus } from "./types";
+
 export type Connector = "CCS2" | "Type 2" | "CHAdeMO" | "Bharat DC-001";
 
 export interface Station {
@@ -5,20 +11,34 @@ export interface Station {
   name: string;
   brand: string;
   town: string;
+  state: string; // "" when the source does not say
+  address?: string;
   km: number; // km from Chennai along corridor
   x: number; // map coords (0-1000 x 0-640)
   y: number;
+  lat?: number;
+  lng?: number;
   detourKm: number;
-  connectors: { type: Connector; kw: number; count: number }[];
+  connectors: ConnectorStatus[];
   priceLabel: string;
   sampleAvailable: number;
   sampleTotal: number;
   openNow: boolean;
   hours: string;
-  amenities: string[];
+  amenities: Amenity[];
+  access?: string;
+  osmUrl?: string; // set only for OpenStreetMap records (ODbL)
+  beeRecord?: string; // set only for records from the government (BEE) list
 }
 
-export const BRANDS = ["Tata Power EZ", "Statiq", "ChargeZone", "Zeon", "Jio-bp pulse"] as const;
+export const BRANDS = [
+  "Tata Power EZ",
+  "Statiq",
+  "ChargeZone",
+  "Zeon",
+  "Jio-bp pulse",
+  "Relux Electric",
+] as const;
 export const CONNECTORS: Connector[] = ["CCS2", "Type 2", "CHAdeMO", "Bharat DC-001"];
 export const POWER_TIERS = [
   { id: "60", label: "60 kW", min: 60, max: 119 },
@@ -26,107 +46,217 @@ export const POWER_TIERS = [
   { id: "180", label: "180 kW+", min: 180, max: 9999 },
 ] as const;
 
-export const CORRIDOR = {
-  from: "Chennai",
-  to: "Madurai",
-  distanceKm: 462,
-  driveTime: "7 h 40 min",
-  via: "NH 32 · NH 38",
-};
+export interface EVProfile {
+  id: string;
+  name: string;
+  batteryKwh: number;
+  realHighwayRangeKm: number;
+  maxChargeKw: number;
+  connector: Connector;
+  efficiencyWhPerKm: number;
+}
 
-// Route polyline in map space (Chennai top-right → Madurai bottom-left)
-export const ROUTE_POINTS: [number, number][] = [
-  [840, 80], [810, 140], [770, 190], [720, 250], [670, 300], [610, 330],
-  [540, 360], [470, 380], [410, 410], [350, 450], [300, 500], [250, 560],
+export const EV_PROFILES: EVProfile[] = [
+  {
+    id: "custom",
+    name: "Custom EV",
+    batteryKwh: 40,
+    realHighwayRangeKm: 300,
+    maxChargeKw: 60,
+    connector: "CCS2",
+    efficiencyWhPerKm: 135,
+  },
+  {
+    id: "nexon-lr",
+    name: "Tata Nexon.ev (45 kWh Long Range)",
+    batteryKwh: 45,
+    realHighwayRangeKm: 340,
+    maxChargeKw: 60,
+    connector: "CCS2",
+    efficiencyWhPerKm: 132,
+  },
+  {
+    id: "nexon-mr",
+    name: "Tata Nexon.ev (30 kWh Medium Range)",
+    batteryKwh: 30,
+    realHighwayRangeKm: 220,
+    maxChargeKw: 30,
+    connector: "CCS2",
+    efficiencyWhPerKm: 136,
+  },
+  {
+    id: "punch-ev",
+    name: "Tata Punch.ev (35 kWh Long Range)",
+    batteryKwh: 35,
+    realHighwayRangeKm: 275,
+    maxChargeKw: 50,
+    connector: "CCS2",
+    efficiencyWhPerKm: 127,
+  },
+  {
+    id: "tiago-ev",
+    name: "Tata Tiago.ev (24 kWh)",
+    batteryKwh: 24,
+    realHighwayRangeKm: 180,
+    maxChargeKw: 25,
+    connector: "CCS2",
+    efficiencyWhPerKm: 133,
+  },
+  {
+    id: "mg-zs",
+    name: "MG ZS EV (50.3 kWh)",
+    batteryKwh: 50.3,
+    realHighwayRangeKm: 350,
+    maxChargeKw: 80,
+    connector: "CCS2",
+    efficiencyWhPerKm: 143,
+  },
+  {
+    id: "xuv400",
+    name: "Mahindra XUV400 EL Pro (39.4 kWh)",
+    batteryKwh: 39.4,
+    realHighwayRangeKm: 285,
+    maxChargeKw: 50,
+    connector: "CCS2",
+    efficiencyWhPerKm: 138,
+  },
+  {
+    id: "byd-atto3",
+    name: "BYD Atto 3 (60.48 kWh)",
+    batteryKwh: 60.48,
+    realHighwayRangeKm: 410,
+    maxChargeKw: 88,
+    connector: "CCS2",
+    efficiencyWhPerKm: 147,
+  },
+  {
+    id: "hyundai-ioniq5",
+    name: "Hyundai Ioniq 5 (72.6 kWh)",
+    batteryKwh: 72.6,
+    realHighwayRangeKm: 480,
+    maxChargeKw: 240,
+    connector: "CCS2",
+    efficiencyWhPerKm: 151,
+  },
 ];
 
-export const TOWNS = [
-  { name: "Chennai", x: 840, y: 80, major: true },
-  { name: "Chengalpattu", x: 790, y: 165 },
-  { name: "Tindivanam", x: 735, y: 235 },
-  { name: "Villupuram", x: 685, y: 288 },
-  { name: "Perambalur", x: 545, y: 358 },
-  { name: "Tiruchirappalli", x: 445, y: 392, major: true },
-  { name: "Melur", x: 300, y: 500 },
-  { name: "Madurai", x: 250, y: 560, major: true },
-];
+// 0 means the listing gives no power rating
+export const maxKw = (s: Station) => Math.max(0, ...s.connectors.map((c) => c.kw ?? 0));
+export const powerLabel = (s: Station) => (maxKw(s) ? `${maxKw(s)} kW` : "Power unknown");
+export const connectorLabel = (s: Station) =>
+  Array.from(new Set(s.connectors.map((c) => c.type))).join(" / ") || "Connector unknown";
 
-export const STATIONS: Station[] = [
-  {
-    id: "cgl-01", name: "GST Road Highway Plaza", brand: "Tata Power EZ", town: "Chengalpattu",
-    km: 58, x: 800, y: 150, detourKm: 0.4,
-    connectors: [{ type: "CCS2", kw: 60, count: 2 }, { type: "Type 2", kw: 22, count: 1 }],
-    priceLabel: "₹18–22 / kWh", sampleAvailable: 2, sampleTotal: 3, openNow: true, hours: "24 hours",
-    amenities: ["Restrooms", "Café", "Parking"],
-  },
-  {
-    id: "cgl-02", name: "Mahindra World City Hub", brand: "Statiq", town: "Chengalpattu",
-    km: 64, x: 775, y: 180, detourKm: 3.2,
-    connectors: [{ type: "CCS2", kw: 120, count: 2 }],
-    priceLabel: "₹20–24 / kWh", sampleAvailable: 1, sampleTotal: 2, openNow: true, hours: "6 am – 11 pm",
-    amenities: ["Parking", "Wi-Fi"],
-  },
-  {
-    id: "vpm-01", name: "Villupuram Bypass Food Court", brand: "ChargeZone", town: "Villupuram",
-    km: 162, x: 692, y: 282, detourKm: 0.8,
-    connectors: [{ type: "CCS2", kw: 180, count: 2 }, { type: "CHAdeMO", kw: 50, count: 1 }],
-    priceLabel: "₹22–26 / kWh", sampleAvailable: 3, sampleTotal: 3, openNow: true, hours: "24 hours",
-    amenities: ["Restaurant", "Restrooms", "Shaded parking"],
-  },
-  {
-    id: "vpm-02", name: "Tindivanam Toll Rest Stop", brand: "Jio-bp pulse", town: "Tindivanam",
-    km: 122, x: 732, y: 228, detourKm: 0.2,
-    connectors: [{ type: "CCS2", kw: 60, count: 1 }, { type: "Bharat DC-001", kw: 15, count: 1 }],
-    priceLabel: "₹19–23 / kWh", sampleAvailable: 0, sampleTotal: 2, openNow: true, hours: "24 hours",
-    amenities: ["Fuel station", "Restrooms"],
-  },
-  {
-    id: "pmb-01", name: "Perambalur NH Motel", brand: "Zeon", town: "Perambalur",
-    km: 265, x: 560, y: 352, detourKm: 1.1,
-    connectors: [{ type: "CCS2", kw: 120, count: 2 }],
-    priceLabel: "₹21–25 / kWh", sampleAvailable: 1, sampleTotal: 2, openNow: false, hours: "7 am – 10 pm",
-    amenities: ["Restaurant", "Parking"],
-  },
-  {
-    id: "try-01", name: "Trichy Ring Road Charging Bay", brand: "Tata Power EZ", town: "Tiruchirappalli",
-    km: 322, x: 452, y: 380, detourKm: 2.4,
-    connectors: [{ type: "CCS2", kw: 180, count: 4 }, { type: "Type 2", kw: 22, count: 2 }],
-    priceLabel: "₹22–26 / kWh", sampleAvailable: 4, sampleTotal: 6, openNow: true, hours: "24 hours",
-    amenities: ["Mall", "Food court", "Restrooms", "Wi-Fi"],
-  },
-  {
-    id: "try-02", name: "Samayapuram Temple Road", brand: "Statiq", town: "Tiruchirappalli",
-    km: 310, x: 478, y: 372, detourKm: 1.6,
-    connectors: [{ type: "CCS2", kw: 60, count: 2 }, { type: "CHAdeMO", kw: 50, count: 1 }],
-    priceLabel: "₹18–22 / kWh", sampleAvailable: 2, sampleTotal: 3, openNow: true, hours: "5 am – 11 pm",
-    amenities: ["Tea stall", "Parking"],
-  },
-  {
-    id: "mdu-01", name: "Madurai Mattuthavani Hub", brand: "ChargeZone", town: "Madurai",
-    km: 452, x: 262, y: 548, detourKm: 1.9,
-    connectors: [{ type: "CCS2", kw: 120, count: 3 }],
-    priceLabel: "₹20–24 / kWh", sampleAvailable: 2, sampleTotal: 3, openNow: true, hours: "24 hours",
-    amenities: ["Bus terminus", "Restrooms", "Food"],
-  },
-  {
-    id: "mdu-02", name: "Melur Road EV Point", brand: "Zeon", town: "Melur",
-    km: 418, x: 305, y: 492, detourKm: 0.6,
-    connectors: [{ type: "CCS2", kw: 60, count: 2 }, { type: "Type 2", kw: 22, count: 1 }],
-    priceLabel: "₹18–21 / kWh", sampleAvailable: 1, sampleTotal: 3, openNow: true, hours: "6 am – 10 pm",
-    amenities: ["Parking", "Restrooms"],
-  },
-];
+// Real charge points across India from Open Charge Map (see scripts/build-ocm-stations.py).
+// Availability is not in this dataset, so sampleAvailable/sampleTotal stay 0.
+interface OcmStation {
+  id: string; name: string; operator: string; town: string; state: string; address: string;
+  lat: number; lng: number; maxKw: number; connectors: ConnectorStatus[];
+  pricePerKwh: number | null; source: { licence: string; dataProvider: string | null; name: string; poi: number };
+  lastVerified: string | null;
+}
 
-export const maxKw = (s: Station) => Math.max(...s.connectors.map((c) => c.kw));
+const OCM_STATIONS: Station[] = (ocmRawStations as OcmStation[]).map((o) => ({
+  id: o.id,
+  name: o.name,
+  brand: o.operator,
+  town: o.town,
+  state: o.state,
+  address: o.address,
+  km: 0,
+  x: 500,
+  y: 300,
+  lat: o.lat,
+  lng: o.lng,
+  detourKm: 0,
+  connectors: o.connectors,
+  priceLabel: o.pricePerKwh !== null ? `₹${o.pricePerKwh} / kWh` : "Price not listed",
+  sampleAvailable: 0,
+  sampleTotal: 0,
+  openNow: false,
+  hours: "Hours not listed",
+  amenities: [],
+}));
 
-export const isDemoCorridor = (from: string, to: string) => {
-  const f = from.trim().toLowerCase();
-  const t = to.trim().toLowerCase();
-  const ok = (a: string, b: string) => a.startsWith("chennai") && b.startsWith("madurai");
-  return ok(f, t) || ok(t, f);
-};
+// Charge points from OpenStreetMap, ODbL 1.0 (see scripts/build-osm-stations.py).
+// Many records list no name, connector or power; those stay visibly unknown.
+interface OsmStation {
+  id: string; name: string | null; operator: string | null; town: string; state: string; address: string | null;
+  lat: number; lng: number; connectors: ConnectorStatus[]; pricePerKwh: number | null; free: boolean;
+  hours: string | null; access: string | null; source: { url: string };
+}
 
-// Stable along-route numbering (Chennai = start)
+const OSM_STATIONS: Station[] = (osmRawStations as OsmStation[]).map((o) => ({
+  id: o.id,
+  name: o.name ?? "Unnamed charging station",
+  brand: o.operator ?? "Operator not listed",
+  town: o.town,
+  state: o.state,
+  address: o.address ?? (o.town === o.state ? o.state : `${o.town}, ${o.state}`),
+  km: 0,
+  x: 500,
+  y: 300,
+  lat: o.lat,
+  lng: o.lng,
+  detourKm: 0,
+  connectors: o.connectors,
+  priceLabel:
+    o.pricePerKwh !== null ? `₹${o.pricePerKwh} / kWh` : o.free ? "Listed as free" : "Price not listed",
+  sampleAvailable: 0,
+  sampleTotal: 0,
+  openNow: o.hours === "24/7",
+  hours: o.hours ?? "Hours not listed",
+  amenities: [],
+  access: o.access === "yes" ? "Public" : "Access not listed",
+  osmUrl: o.source.url,
+}));
+
+// Tamil Nadu charge points from the government's BEE list, to 26 Oct 2025 (see scripts/build-bee-stations.py).
+// The list has no names, prices or hours; those stay visibly unknown. Rows with a wrong pin are kept out of
+// the app, in bee-flagged.json.
+interface BeeStation {
+  id: string; operator: string | null; town: string; address: string | null; lat: number; lng: number;
+  connectors: ConnectorStatus[]; source: { record: string }; replaces?: string;
+}
+
+// Says the name is missing, and tells stations apart by the operator and town the list does give.
+const unnamed = (o: BeeStation) =>
+  `Unnamed ${(o.operator ?? "charging").replace(/ \(.*\)$/, "")} station, ${o.town.replace(/^Near /, "near ")}`;
+
+const BEE_RECORDS = beeRawStations as BeeStation[];
+const BEE_STATIONS: Station[] = BEE_RECORDS.map((o) => ({
+  id: o.id,
+  name: unnamed(o),
+  brand: o.operator ?? "Operator not listed",
+  town: o.town,
+  state: "Tamil Nadu",
+  address: o.address ?? (o.town === "Tamil Nadu" ? o.town : `${o.town}, Tamil Nadu`),
+  km: 0,
+  x: 500,
+  y: 300,
+  lat: o.lat,
+  lng: o.lng,
+  detourKm: 0,
+  connectors: o.connectors,
+  priceLabel: "Price not listed",
+  sampleAvailable: 0,
+  sampleTotal: 0,
+  openNow: false,
+  hours: "Hours not listed",
+  amenities: [],
+  access: "Access not listed",
+  beeRecord: o.source.record,
+}));
+
+// OpenStreetMap pins without any charger details, where the BEE record of the same site has them.
+const REPLACED = new Set(BEE_RECORDS.map((o) => o.replaces));
+
+export const ALL_DIRECTORY_STATIONS: Station[] = [
+  ...OCM_STATIONS,
+  ...OSM_STATIONS.filter((s) => !REPLACED.has(s.id)),
+  ...BEE_STATIONS,
+].filter((s) => !(s.id in wrongPins)); // the listed address and the pin are in different towns
+
+// Stable numbering for map labels
 export const STATION_NUMBER: Record<string, number> = Object.fromEntries(
-  [...STATIONS].sort((a, b) => a.km - b.km).map((s, i) => [s.id, i + 1]),
+  ALL_DIRECTORY_STATIONS.map((s, i) => [s.id, i + 1]),
 );

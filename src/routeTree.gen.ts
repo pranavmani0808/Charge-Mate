@@ -10,7 +10,9 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as PartnersRouteImport } from './routes/partners'
 import { Route as PlannerRouteImport } from './routes/planner'
+import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as ShareRouteImport } from './routes/share'
 import { Route as StationsRouteImport } from './routes/stations'
 import { Route as StationIdRouteImport } from './routes/station.$id'
@@ -20,9 +22,19 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PartnersRoute = PartnersRouteImport.update({
+  id: '/partners',
+  path: '/partners',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PlannerRoute = PlannerRouteImport.update({
   id: '/planner',
   path: '/planner',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SettingsRoute = SettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ShareRoute = ShareRouteImport.update({
@@ -43,14 +55,18 @@ const StationIdRoute = StationIdRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/partners': typeof PartnersRoute
   '/planner': typeof PlannerRoute
+  '/settings': typeof SettingsRoute
   '/share': typeof ShareRoute
   '/stations': typeof StationsRoute
   '/station/$id': typeof StationIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/partners': typeof PartnersRoute
   '/planner': typeof PlannerRoute
+  '/settings': typeof SettingsRoute
   '/share': typeof ShareRoute
   '/stations': typeof StationsRoute
   '/station/$id': typeof StationIdRoute
@@ -58,22 +74,48 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/partners': typeof PartnersRoute
   '/planner': typeof PlannerRoute
+  '/settings': typeof SettingsRoute
   '/share': typeof ShareRoute
   '/stations': typeof StationsRoute
   '/station/$id': typeof StationIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/planner' | '/share' | '/stations' | '/station/$id'
+  fullPaths:
+    | '/'
+    | '/partners'
+    | '/planner'
+    | '/settings'
+    | '/share'
+    | '/stations'
+    | '/station/$id'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/planner' | '/share' | '/stations' | '/station/$id'
-  id: '__root__' | '/' | '/planner' | '/share' | '/stations' | '/station/$id'
+  to:
+    | '/'
+    | '/partners'
+    | '/planner'
+    | '/settings'
+    | '/share'
+    | '/stations'
+    | '/station/$id'
+  id:
+    | '__root__'
+    | '/'
+    | '/partners'
+    | '/planner'
+    | '/settings'
+    | '/share'
+    | '/stations'
+    | '/station/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  PartnersRoute: typeof PartnersRoute
   PlannerRoute: typeof PlannerRoute
+  SettingsRoute: typeof SettingsRoute
   ShareRoute: typeof ShareRoute
   StationsRoute: typeof StationsRoute
   StationIdRoute: typeof StationIdRoute
@@ -88,11 +130,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/partners': {
+      id: '/partners'
+      path: '/partners'
+      fullPath: '/partners'
+      preLoaderRoute: typeof PartnersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/planner': {
       id: '/planner'
       path: '/planner'
       fullPath: '/planner'
       preLoaderRoute: typeof PlannerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/settings': {
+      id: '/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof SettingsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/share': {
@@ -121,7 +177,9 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  PartnersRoute: PartnersRoute,
   PlannerRoute: PlannerRoute,
+  SettingsRoute: SettingsRoute,
   ShareRoute: ShareRoute,
   StationsRoute: StationsRoute,
   StationIdRoute: StationIdRoute,

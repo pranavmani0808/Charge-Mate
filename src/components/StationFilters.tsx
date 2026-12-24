@@ -1,7 +1,15 @@
 import { Search, SlidersHorizontal } from "lucide-react";
-import { BRANDS, CONNECTORS, POWER_TIERS } from "@/lib/demo-data";
-import { emptyFilters, type StationFilters as Filters } from "@/lib/discovery";
+import { CONNECTORS, POWER_TIERS } from "@/lib/demo-data";
+import { emptyFilters, citiesIn, OPERATORS, STATE_COUNTS, type StationFilters as Filters } from "@/lib/discovery";
+import { useOcpiDirectory } from "@/lib/StationStatusProvider";
 import { Button } from "@/components/ui/button";
+
+const PRICE_TIERS = [
+  { id: "18", label: "≤ ₹18 / kWh" },
+  { id: "22", label: "≤ ₹22 / kWh" },
+  { id: "25", label: "≤ ₹25 / kWh" },
+] as const;
+
 export function StationFilters({
   value,
   onChange,
@@ -11,7 +19,12 @@ export function StationFilters({
   onChange: (f: Filters) => void;
   compact?: boolean;
 }) {
-  const set = (key: keyof Filters, val: string | boolean) => onChange({ ...value, [key]: val });
+  const { providers } = useOcpiDirectory();
+  const dynamicBrands = Array.from(
+    new Set([...OPERATORS, ...providers.map((p) => p.providerName)]),
+  );
+
+  const set = (key: keyof Filters, val: string | boolean) => onChange({ ...value, [key]: val, ...(key === "state" ? { city: "" } : {}) });
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between">
@@ -35,27 +48,48 @@ export function StationFilters({
           />
         </label>
       )}
-      <div className={compact ? "grid gap-3 sm:grid-cols-3" : "space-y-4"}>
+      <div className={compact ? "grid gap-3 sm:grid-cols-4" : "space-y-4"}>
         {[
-          { key: "brand", label: "Operator", options: BRANDS },
+          { key: "brand", label: "Operator", options: dynamicBrands },
           ...(!compact
-            ? [{ key: "state", label: "State", options: ["Tamil Nadu", "Kerala", "Karnataka"] }]
+            ? [
+                { key: "state", label: "State", options: STATE_COUNTS.map(([name]) => name) },
+                {
+                  key: "city",
+                  label: "City / Area",
+                  // keep a city chosen by link selectable even when it is not a main city
+                  options: Array.from(
+                    new Set([...(value.city ? [value.city] : []), ...citiesIn(value.state).map((c) => c.name)]),
+                  ),
+                },
+              ]
             : []),
           { key: "connector", label: "Connector", options: CONNECTORS },
           { key: "power", label: "Charger power", options: POWER_TIERS.map((t) => t.id) },
+          { key: "maxPrice", label: "Max price", options: PRICE_TIERS.map((t) => t.id) },
         ].map(({ key, label, options }) => (
           <label key={key} className="block text-xs font-medium">
             {label}
             <select
               aria-label={label}
               className="field-input mt-1.5"
-              value={String(value[key as keyof Filters])}
+              value={String(value[key as keyof Filters] ?? "")}
               onChange={(e) => set(key as keyof Filters, e.target.value)}
             >
-              <option value="">All {label.toLowerCase()}s</option>
+              <option value="">
+                {key === "city"
+                  ? "All cities / areas"
+                  : key === "maxPrice"
+                    ? "Any price"
+                    : `All ${label.toLowerCase()}s`}
+              </option>
               {options.map((o) => (
                 <option key={o} value={o}>
-                  {key === "power" ? POWER_TIERS.find((t) => t.id === o)?.label : o}
+                  {key === "power"
+                    ? POWER_TIERS.find((t) => t.id === o)?.label
+                    : key === "maxPrice"
+                      ? PRICE_TIERS.find((t) => t.id === o)?.label
+                      : o}
                 </option>
               ))}
             </select>
@@ -70,7 +104,7 @@ export function StationFilters({
             onChange={(e) => set("available", e.target.checked)}
             className="accent-moss"
           />
-          Available (demo)
+          Available chargers
         </label>
         <label className="flex items-center gap-2">
           <input
@@ -79,7 +113,7 @@ export function StationFilters({
             onChange={(e) => set("open", e.target.checked)}
             className="accent-moss"
           />
-          Open now (demo)
+          Open now
         </label>
       </div>
     </div>

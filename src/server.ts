@@ -2,6 +2,8 @@ import "./lib/error-capture";
 
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
+import { rateLimit, RATE_LIMIT_CONFIG, getClientIp } from "./lib/rate-limit";
+import { createNonce } from "./lib/csp";
 
 type ServerEntry = {
   fetch: (request: Request, env: unknown, ctx: unknown) => Promise<Response> | Response;
@@ -44,17 +46,122 @@ function isH3SwallowedErrorBody(body: string): boolean {
   }
 }
 
+// Rate limit check
+function checkRateLimit(request: Request): Response | null {
+  const ip = getClientIp(request);
+  const pathname = request.url.split("/").slice(3).join("/"); // Get path from URL
+
+  // Apply different limits based on endpoint type
+  let config = RATE_LIMIT_CONFIG.default;
+  if (pathname.startsWith("/api/auth/")) {
+    config = RATE_LIMIT_CONFIG.auth;
+  } else if (request.method === "POST" || request.method === "PUT" || request.method === "DELETE") {
+    config = RATE_LIMIT_CONFIG.mutation;
+  } else if (pathname.includes("search") || pathname.includes("query")) {
+    config = RATE_LIMIT_CONFIG.search;
+  }
+
+  if (!rateLimit(`${ip}:${pathname}`, config.maxRequests, config.windowMs)) {
+    const retryAfter = Math.ceil(config.windowMs / 1000);
+    return new Response(
+      JSON.stringify({ error: "Too many requests", retryAfter }),
+      {
+        status: 429,
+        headers: {
+          "Content-Type": "application/json",
+          "Retry-After": String(retryAfter),
+        },
+      }
+    );
+  }
+  return null;
+}
+
+// HTTPS redirect in production
+function checkHttpsRedirect(request: Request): Response | null {
+  if (process.env.NODE_ENV === "production") {
+    const protocol = request.headers.get("x-forwarded-proto");
+    if (protocol !== "https") {
+      const httpsUrl = request.url.replace(/^http:\/\//, "https://");
+      return Response.redirect(httpsUrl, 301);
+    }
+  }
+  return null;
+}
+
+// Without this the browser blocks calls to a hosted OCPI service
+const OCPI_ORIGIN = (() => {
+  try {
+    return ` ${new URL(import.meta.env.VITE_OCPI_API_URL).origin}`;
+  } catch {
+    return "";
+  }
+})();
+
+const BASE_CSP_HEADERS = {
+  "X-Content-Type-Options": "nosniff",
+  "X-Frame-Options": "DENY",
+  "Referrer-Policy": "strict-origin-when-cross-origin",
+  "Permissions-Policy": "geolocation=(self), microphone=(), camera=()",
+  "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+};
+
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     try {
+      // Check HTTPS redirect
+      const httpsRedirect = checkHttpsRedirect(request);
+      if (httpsRedirect) return httpsRedirect;
+
+      // Check rate limiting
+      const rateLimitResponse = checkRateLimit(request);
+      if (rateLimitResponse) return rateLimitResponse;
+
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
-      return await normalizeCatastrophicSsrResponse(response);
+      const modifiedResponse = await normalizeCatastrophicSsrResponse(response);
+
+      // Add base security headers
+      for (const [key, value] of Object.entries(BASE_CSP_HEADERS)) {
+        modifiedResponse.headers.set(key, value);
+      }
+
+      // Only add CSP to HTML responses
+      const contentType = modifiedResponse.headers.get("content-type") ?? "";
+      if (contentType.includes("text/html")) {
+        const isDev = process.env.NODE_ENV !== "production";
+        const scriptSrc = isDev
+          ? "script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:"
+          : "script-src 'self' 'unsafe-inline'";
+        const styleSrc = isDev
+          ? "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com"
+          : "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com";
+
+        modifiedResponse.headers.set(
+          "Content-Security-Policy",
+          [
+            "default-src 'self'",
+            scriptSrc,
+            styleSrc,
+            "img-src 'self' data: https: https://unpkg.com",
+            "font-src 'self' data: https://fonts.gstatic.com https://fonts.googleapis.com",
+            "connect-src 'self' ws: wss: https://*.supabase.co http://localhost:8090 http://127.0.0.1:8090" + OCPI_ORIGIN,
+            "frame-ancestors 'none'",
+            "base-uri 'self'",
+            "form-action 'self'",
+          ].join("; ")
+        );
+      }
+
+      return modifiedResponse;
     } catch (error) {
       console.error(error);
       return new Response(renderErrorPage(), {
         status: 500,
-        headers: { "content-type": "text/html; charset=utf-8" },
+        headers: {
+          "content-type": "text/html; charset=utf-8",
+          ...BASE_CSP_HEADERS,
+        },
       });
     }
   },
