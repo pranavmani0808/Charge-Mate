@@ -190,7 +190,7 @@ const OSM_STATIONS: Station[] = (osmRawStations as OsmStation[]).map((o) => ({
   brand: o.operator ?? "Operator not listed",
   town: o.town,
   state: o.state,
-  address: o.address ?? `${o.town}, ${o.state}`,
+  address: o.address ?? (o.town === o.state ? o.state : `${o.town}, ${o.state}`),
   km: 0,
   x: 500,
   y: 300,

@@ -124,7 +124,7 @@ test.describe('ChargeMate Core 9 Features Test Suite', () => {
     await expect(async () => {
       await searchInput.fill('');
       await searchInput.fill('Coimbatore');
-      await expect(page.getByText(/Peelamedu|Brookefields/i).first()).toBeVisible({ timeout: 500 });
+      await expect(page.locator('article').first()).toContainText('Coimbatore', { timeout: 500 });
     }).toPass({ timeout: 5000 });
 
     // Geolocation trigger button

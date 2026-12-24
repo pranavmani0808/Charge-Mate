@@ -1,17 +1,17 @@
 """Build src/lib/osm-stations.json from two Overpass API responses.
 
-Usage: python3 scripts/build-osm-stations.py <chargers.json> <places.json> <datameet maps>/States/Admin2.shp
-Run it after build-ocm-stations.py, because it leaves out stations already listed there.
+Usage: python3 scripts/build-osm-stations.py <chargers folder> <datameet maps>/States/Admin2.shp
+Run it after build-ocm-stations.py. It leaves out stations already listed there or in bee-stations.json.
 
-chargers.json (a box around India; anything outside the state outlines is dropped):
-  [out:json][timeout:60]; nwr["amenity"="charging_station"](6.5,68,35.7,97.5); out center tags;
-places.json:
-  [out:json][timeout:120]; node["place"~"^(city|town)$"](6.5,68,35.7,97.5); out tags;
+chargers folder: one or more responses covering India (anything outside the state outlines is dropped).
+The public server often times out on the whole country, so ask for smaller boxes (south,west,north,east):
+  [out:json][timeout:60]; nwr["amenity"="charging_station"](8,76,13.7,80.5); out center tags;
+india-towns.json gives "Near X" labels: Wikidata (CC0) and Natural Earth (public domain) town centres.
 
 The output is an ODbL 1.0 database derived from OpenStreetMap, kept apart from ocm-stations.json.
 Nothing is invented: a missing name, operator, connector, power or price stays null or empty.
 """
-import collections, json, os, re, sys
+import collections, glob, json, os, re, sys
 
 from india import States, distance_m, town_name
 
@@ -28,7 +28,8 @@ SOCKETS = {
 # One spelling per network; shared networks use the Open Charge Map spelling.
 OPERATORS = [
     ("zeon", "Zeon Charging"), ("ather", "Ather Grid"), ("chargezone", "Chargezone (India)"),
-    ("relux", "Relux Electric (India)"), ("jiobp", "JIO BP Pulse (India)"), ("tatapower", "Tata Power"),
+    ("relux", "Relux Electric (India)"), ("jio", "JIO BP Pulse (India)"), ("tata", "Tata Power"),
+    ("kseb", "KSEB"), ("keralastateelectricity", "KSEB"), ("bharatpetroleum", "BPCL"), ("goego", "goEgo"), ("electriva", "ElectriVa"),
     ("statiq", "Statiq (IN)"), ("goec", "GO EC (IN)"), ("vida", "Vida"), ("eesl", "EESL (IN)"),
     ("chargemod", "ChargeMod (IN)"), ("shell", "Shell Recharge (IN)"), ("boltearth", "Bolt.Earth (IN)"),
     ("hyundai", "Hyundai"), ("procharge", "ProCharge"),
@@ -36,6 +37,8 @@ OPERATORS = [
 SAME_OPERATOR_M = 250  # same network, pins placed on opposite sides of one site
 UNKNOWN_OPERATOR_M = 100  # one record names no operator
 SAME_SITE_M = 50  # two OSM records of the same network
+NEAR_TOWN_M = 25000
+FUEL = {"BPCL", "IOCL", "HPCL"}  # BEE names the fuel company, a mapper the network running its charger
 
 
 def operator_name(raw):
@@ -52,6 +55,8 @@ def duplicate_of(s, ocm, kept):
         for o in sorted(close, key=lambda o: distance_m(s, o)):
             a, b = s["operator"], operator_name(o["operator"])
             limit = same_m if a and a == b else 0 if a and b else UNKNOWN_OPERATOR_M
+            if a and b in FUEL and a != b and {c["type"] for c in s.get("connectors", [])} & {c["type"] for c in o.get("connectors", [])}:
+                limit = SAME_SITE_M
             if distance_m(s, o) <= limit:
                 return o
     return None
@@ -93,7 +98,7 @@ def record(x, places, states):
         "id": f"osm-{x['type']}-{x['id']}",
         "name": t.get("name"),
         "operator": operator_name(t.get("brand") or t.get("operator") or t.get("network")),
-        "town": town_name(city) if city else f"Near {near['name']}",
+        "town": town_name(city) if city else f"Near {near['name']}" if distance_m(s, near) <= NEAR_TOWN_M else state,
         "state": state,
         "address": t.get("addr:full") or t.get("address") or ", ".join(parts) or None,
         **s,
@@ -112,26 +117,31 @@ def record(x, places, states):
     }
 
 
-def main(chargers_path, places_path, states_path):
+def main(chargers_path, states_path):
     states = States(states_path)
     ocm = json.load(open(os.path.join(LIB, "ocm-stations.json"), encoding="utf-8"))
-    chargers = json.load(open(chargers_path, encoding="utf-8"))["elements"]
-    places = [{"lat": p["lat"], "lng": p["lon"], "name": town_name(p["tags"].get("name:en") or p["tags"]["name"])}
-              for p in json.load(open(places_path, encoding="utf-8"))["elements"] if p["tags"].get("name")]
+    bee = json.load(open(os.path.join(LIB, "bee-stations.json"), encoding="utf-8"))
+    # Boxes may overlap, so each element is kept once.
+    chargers = list({(x["type"], x["id"]): x for f in sorted(glob.glob(os.path.join(chargers_path, "*.json")))
+                     for x in json.load(open(f, encoding="utf-8"))["elements"]}.values())
+    towns = os.path.join(os.path.dirname(os.path.abspath(__file__)), "india-towns.json")
+    places = json.load(open(towns, encoding="utf-8"))
     kept, skipped = [], collections.Counter()
     # Records that name an operator go first, so an anonymous pin is the one dropped.
     records = [(record(x, places, states), x["tags"]) for x in chargers]
     skipped["outside India"] = sum(s is None for s, _ in records)
     todo = sorted((r for r in records if r[0]), key=lambda r: (r[0]["operator"] is None, r[0]["id"]))
     for s, t in todo:
-        dup = duplicate_of(s, ocm, kept)
+        dup = duplicate_of(s, ocm + bee, kept)
         if t.get("access") in ("private", "no"):
             reason = "private"
         elif t.get("disused") == "yes" or t.get("abandoned") == "yes" or t.get("operational_status") in ("closed", "broken"):
             reason = "disused"
+        elif "swap" in (s["operator"] or "").lower():
+            reason = "battery swap only"
         elif dup:
-            reason = "duplicate of " + ("OpenStreetMap record" if dup in kept else "Open Charge Map station")
-            print(f"  {s['id']} ({s['name']}, {s['operator']}) = {dup['id']} ({dup['name']}, {dup['operator']}) {distance_m(s, dup):.0f} m")
+            reason = "duplicate of " + ("OpenStreetMap record" if dup in kept else "BEE station" if dup["id"].startswith("bee-") else "Open Charge Map station")
+            print(f"  {s['id']} ({s['name']}, {s['operator']}) = {dup['id']} ({dup.get('name')}, {dup['operator']}) {distance_m(s, dup):.0f} m")
         else:
             kept.append(s)
             continue
@@ -160,4 +170,4 @@ def self_check():
 
 if __name__ == "__main__":
     self_check()
-    main(*sys.argv[1:4])
+    main(*sys.argv[1:3])
