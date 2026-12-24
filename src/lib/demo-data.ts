@@ -1,4 +1,5 @@
 import ocmRawStations from "./ocm-stations.json";
+import osmRawStations from "./osm-stations.json";
 import { type Amenity, type ConnectorStatus } from "./types";
 
 export type Connector = "CCS2" | "Type 2" | "CHAdeMO" | "Bharat DC-001";
@@ -22,6 +23,8 @@ export interface Station {
   openNow: boolean;
   hours: string;
   amenities: Amenity[];
+  access?: string;
+  osmUrl?: string; // set only for OpenStreetMap records (ODbL)
 }
 
 export const BRANDS = [
@@ -293,7 +296,11 @@ export const TOWNS = [
 
 export const STATIONS: Station[] = [];
 
-export const maxKw = (s: Station) => Math.max(...s.connectors.map((c) => c.kw));
+// 0 means the listing gives no power rating
+export const maxKw = (s: Station) => Math.max(0, ...s.connectors.map((c) => c.kw ?? 0));
+export const powerLabel = (s: Station) => (maxKw(s) ? `${maxKw(s)} kW` : "Power unknown");
+export const connectorLabel = (s: Station) =>
+  s.connectors.map((c) => c.type).join(" / ") || "Connector unknown";
 
 export const isDemoCorridor = (from: string, to: string) => {
   const f = from.trim().toLowerCase();
@@ -312,7 +319,7 @@ interface OcmStation {
   lastVerified: string | null;
 }
 
-export const ALL_DIRECTORY_STATIONS: Station[] = (ocmRawStations as OcmStation[]).map((o) => ({
+const OCM_STATIONS: Station[] = (ocmRawStations as OcmStation[]).map((o) => ({
   id: o.id,
   name: o.name,
   brand: o.operator,
@@ -332,6 +339,40 @@ export const ALL_DIRECTORY_STATIONS: Station[] = (ocmRawStations as OcmStation[]
   hours: "Hours not listed",
   amenities: [],
 }));
+
+// Charge points from OpenStreetMap, ODbL 1.0 (see scripts/build-osm-stations.py).
+// Many records list no name, connector or power; those stay visibly unknown.
+interface OsmStation {
+  id: string; name: string | null; operator: string | null; town: string; address: string | null;
+  lat: number; lng: number; connectors: ConnectorStatus[]; pricePerKwh: number | null; free: boolean;
+  hours: string | null; access: string | null; source: { url: string };
+}
+
+const OSM_STATIONS: Station[] = (osmRawStations as OsmStation[]).map((o) => ({
+  id: o.id,
+  name: o.name ?? "Unnamed charging station",
+  brand: o.operator ?? "Operator not listed",
+  town: o.town,
+  address: o.address ?? `${o.town}, Tamil Nadu`,
+  km: 0,
+  x: 500,
+  y: 300,
+  lat: o.lat,
+  lng: o.lng,
+  detourKm: 0,
+  connectors: o.connectors,
+  priceLabel:
+    o.pricePerKwh !== null ? `₹${o.pricePerKwh} / kWh` : o.free ? "Listed as free" : "Price not listed",
+  sampleAvailable: 0,
+  sampleTotal: 0,
+  openNow: o.hours === "24/7",
+  hours: o.hours ?? "Hours not listed",
+  amenities: [],
+  access: o.access === "yes" ? "Public" : "Access not listed",
+  osmUrl: o.source.url,
+}));
+
+export const ALL_DIRECTORY_STATIONS: Station[] = [...OCM_STATIONS, ...OSM_STATIONS];
 
 // Stable numbering for map labels
 export const STATION_NUMBER: Record<string, number> = Object.fromEntries(

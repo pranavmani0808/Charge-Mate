@@ -1,4 +1,4 @@
-import { CORRIDOR, POWER_TIERS, STATIONS, maxKw, type Station } from "./demo-data";
+import { CONNECTORS, CORRIDOR, POWER_TIERS, STATIONS, maxKw, type Station } from "./demo-data";
 export type StationFilters = {
   query: string;
   brand: string;
@@ -80,6 +80,9 @@ export const matchesStation = (s: Station, f: StationFilters) => {
     (!f.open || s.openNow)
   );
 };
+// A trip may only rely on a charger with a known car connector and power.
+const canPlanStop = (s: Station) =>
+  s.connectors.some((c) => c.kw && (CONNECTORS as string[]).includes(c.type));
 export function demoStops(
   range: number,
   battery: number,
@@ -88,7 +91,7 @@ export function demoStops(
   candidates = STATIONS.filter((s) => !s.corridor || s.corridor === "chennai-madurai"),
   totalDistance = CORRIDOR.distanceKm,
 ) {
-  const ordered = [...candidates].sort((a, b) => (reversed ? b.km - a.km : a.km - b.km));
+  const ordered = candidates.filter(canPlanStop).sort((a, b) => (reversed ? b.km - a.km : a.km - b.km));
   const stops: Station[] = [];
 
   // Usable battery percentage above safety reserve

@@ -26,7 +26,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { RouteMap } from "@/components/RouteMap";
 import { OpenStreetMap } from "@/components/OpenStreetMap";
-import { ALL_DIRECTORY_STATIONS, maxKw } from "@/lib/demo-data";
+import { ALL_DIRECTORY_STATIONS, powerLabel } from "@/lib/demo-data";
 import { type Amenity, type AmenityCategory } from "@/lib/types";
 import { pageMeta } from "@/lib/discovery";
 import { getCpoAppForBrand } from "@/lib/cpo-deeplinks";
@@ -67,7 +67,7 @@ export const Route = createFileRoute("/station/$id")({
   head: ({ params }) =>
     pageMeta(
       ALL_DIRECTORY_STATIONS.find((s) => s.id === params.id)?.name ?? "Station not found",
-      "Station details, connectors and power from Open Charge Map listings. Live availability is not reported.",
+      "Station details, connectors and power from open map listings. Live availability is not reported.",
     ),
   component: StationDetail,
 });
@@ -106,6 +106,7 @@ function StationDetail() {
       </main>
     );
   const statusInfo = statusMap[s.id];
+  const sourceName = s.osmUrl ? "OpenStreetMap" : "Open Charge Map";
 
   // Group amenities by category
   const amenitiesByCategory = s.amenities.reduce<Record<string, Amenity[]>>((acc, amenity) => {
@@ -152,7 +153,7 @@ function StationDetail() {
             </span>
           ) : (
             <span className="label-mono rounded-sm border border-border px-3 py-1.5 text-muted-foreground">
-              Open Charge Map listing
+              {sourceName} listing
             </span>
           )}
         </div>
@@ -161,8 +162,8 @@ function StationDetail() {
         <div className="min-w-0">
           <dl className="grid grid-cols-2 gap-y-5 border-b border-border pb-6 sm:grid-cols-4">
             {[
-              [Zap, "Max power", `${maxKw(s)} kW`],
-              [Shield, "Access", "Public listing"],
+              [Zap, "Max power", powerLabel(s)],
+              [Shield, "Access", s.access ?? "Public listing"],
               [Clock, "Hours", s.hours],
               [MapPin, "State", "Tamil Nadu"],
             ].map(([Icon, label, val]) => {
@@ -192,10 +193,10 @@ function StationDetail() {
               </thead>
               <tbody>
                 {s.connectors.map((c) => (
-                  <tr key={c.type} className="border-b border-border">
+                  <tr key={`${c.type}-${c.kw}`} className="border-b border-border">
                     <td className="px-3 py-4 font-medium">{c.type}</td>
-                    <td className="px-3 py-4 font-mono">{c.kw} kW</td>
-                    <td className="px-3 py-4 font-mono">{c.count}</td>
+                    <td className="px-3 py-4 font-mono">{c.kw ? `${c.kw} kW` : "Unknown"}</td>
+                    <td className="px-3 py-4 font-mono">{c.count ?? "Unknown"}</td>
                     <td className="px-3 py-4">
                       <div className="flex items-center gap-1.5">
                         {c.available !== undefined ? (
@@ -216,10 +217,17 @@ function StationDetail() {
                     </td>
                   </tr>
                 ))}
+                {!s.connectors.length && (
+                  <tr className="border-b border-border">
+                    <td colSpan={4} className="px-3 py-4 text-muted-foreground">
+                      Connector and power unknown
+                    </td>
+                  </tr>
+                )}
               </tbody>
             </table>
             <p className="mt-3 text-xs text-muted-foreground">
-              Connector types and power from Open Charge Map. Live status not reported.
+              Connector types and power from {sourceName}. Live status not reported.
             </p>
           </section>
 
@@ -274,7 +282,7 @@ function StationDetail() {
                   </p>
                 ) : (
                   <p className="mt-1 text-xs text-muted-foreground">
-                    Price from the Open Charge Map listing, not an operator quote
+                    Price from the {sourceName} listing, not an operator quote
                   </p>
                 )}
               </div>
@@ -465,9 +473,7 @@ function StationDetail() {
                 {s.lat && s.lng && (
                   <Button asChild variant="outline" size="sm" className="mt-3">
                     <a
-                      href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(
-                        `${s.name}, ${s.town}, Tamil Nadu`
-                      )}`}
+                      href={`https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lng}`}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1.5"
@@ -482,7 +488,20 @@ function StationDetail() {
             )}
           </div>
           <p className="mt-4 text-xs leading-relaxed text-muted-foreground">
-            Listing data from Open Charge Map (CC BY 4.0). Check location, access, pricing and
+            {s.osmUrl ? (
+              <>
+                <a href={s.osmUrl} target="_blank" rel="noopener noreferrer" className="underline">
+                  Listing data
+                </a>{" "}
+                <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" className="underline">
+                  © OpenStreetMap contributors
+                </a>{" "}
+                (ODbL 1.0).
+              </>
+            ) : (
+              "Listing data from Open Charge Map (CC BY 4.0)."
+            )}{" "}
+            Check location, access, pricing and
             charger status with the operator before travelling.
           </p>
         </aside>

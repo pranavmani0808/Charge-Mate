@@ -6,7 +6,8 @@ import {
   TOWNS,
   CORRIDOR_TOWN_DISTANCES,
   CBE_CORRIDOR_TOWN_DISTANCES,
-  maxKw,
+  connectorLabel,
+  powerLabel,
   type Station,
 } from "@/lib/demo-data";
 import { useStationStatus } from "@/lib/StationStatusProvider";
@@ -430,7 +431,7 @@ export function RouteMap({
                 <Zap className="size-3 text-moss" />
                 Max power:
               </span>
-              <span className="font-semibold text-foreground">{maxKw(activeStation)} kW</span>
+              <span className="font-semibold text-foreground">{powerLabel(activeStation)}</span>
             </div>
 
             <div className="flex items-center justify-between">
@@ -439,14 +440,14 @@ export function RouteMap({
                 Connectors:
               </span>
               <span className="truncate max-w-[140px] text-foreground">
-                {activeStation.connectors.map((c) => c.type).join(" / ")}
+                {connectorLabel(activeStation)}
               </span>
             </div>
 
             <div className="flex items-center justify-between border-t border-border pt-1.5 text-[11px]">
               <div className="flex items-center gap-1.5">
                 <span className={`size-2 rounded-full ${statusDotColor[activeStatus]}`} />
-                <span className="capitalize">{activeStatus}</span>
+                <span>{statusMap[activeStation.id]?.status ?? "Availability unknown"}</span>
               </div>
               <span className="font-medium text-foreground">{activeStation.priceLabel}</span>
             </div>

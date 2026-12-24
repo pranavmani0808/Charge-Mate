@@ -93,7 +93,7 @@ export interface Amenity {
 
 export interface ConnectorStatus {
   type: string;
-  kw: number;
-  count: number;
+  kw: number | null; // null = not listed
+  count: number | null;
   available?: number;
 }

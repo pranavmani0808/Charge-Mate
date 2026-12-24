@@ -2,7 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import {
   STATION_NUMBER,
-  maxKw,
+  connectorLabel,
+  powerLabel,
   type Station,
 } from "@/lib/demo-data";
 import { useStationStatus } from "@/lib/StationStatusProvider";
@@ -341,7 +342,7 @@ export function OpenStreetMap({
 
         // Hover tooltip
         marker.bindTooltip(
-          `<strong>${isSuggestedStop ? `Charging Stop ${stopIndex + 1}` : `Stop ${displayLabel}`}</strong>: ${s.name} (${maxKw(s)} kW)`,
+          `<strong>${isSuggestedStop ? `Charging Stop ${stopIndex + 1}` : `Stop ${displayLabel}`}</strong>: ${s.name} (${powerLabel(s)})`,
           { direction: "top", offset: [0, -12] }
         );
       });
@@ -563,12 +564,12 @@ export function OpenStreetMap({
             </div>
             <div className="flex items-center justify-between">
               <span>Max Power:</span>
-              <span className="font-semibold text-foreground">{maxKw(activeStation)} kW</span>
+              <span className="font-semibold text-foreground">{powerLabel(activeStation)}</span>
             </div>
             <div className="flex items-center justify-between">
               <span>Connectors:</span>
               <span className="truncate max-w-[150px] text-foreground">
-                {activeStation.connectors.map((c) => c.type).join(" / ")}
+                {connectorLabel(activeStation)}
               </span>
             </div>
             <div className="flex items-center justify-between border-t border-border pt-1.5 text-[11px]">

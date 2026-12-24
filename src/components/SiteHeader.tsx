@@ -49,7 +49,13 @@ export function SiteFooter() {
     <footer className="mt-auto border-t border-border">
       <div className="mx-auto flex max-w-7xl flex-wrap justify-between gap-3 px-5 py-6 text-xs text-muted-foreground md:px-8">
         <span>ChargeMate · Tamil Nadu</span>
-        <span>Station data: Open Charge Map, CC BY 4.0. Live availability is not reported.</span>
+        <span>
+          Station data: Open Charge Map, CC BY 4.0, and{" "}
+          <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" className="underline">
+            © OpenStreetMap contributors
+          </a>
+          , ODbL. Live availability is not reported.
+        </span>
       </div>
     </footer>
   );

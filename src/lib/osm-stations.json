@@ -1,0 +1,1644 @@
+[
+ {
+  "id": "osm-node-10036499344",
+  "name": null,
+  "operator": null,
+  "town": "Near Alandur",
+  "address": null,
+  "lat": 13.0317217,
+  "lng": 80.2419487,
+  "connectors": [],
+  "pricePerKwh": null,
+  "free": false,
+  "hours": null,
+  "access": null,
+  "lastVerified": null,
+  "source": {
+   "name": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/10036499344",
+   "licence": "Open Database License (ODbL) 1.0",
+   "attribution": "© OpenStreetMap contributors"
+  }
+ },
+ {
+  "id": "osm-node-10197717353",
+  "name": null,
+  "operator": null,
+  "town": "Near Madurai",
+  "address": null,
+  "lat": 9.9732863,
+  "lng": 78.2159576,
+  "connectors": [],
+  "pricePerKwh": null,
+  "free": false,
+  "hours": null,
+  "access": "yes",
+  "lastVerified": null,
+  "source": {
+   "name": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/10197717353",
+   "licence": "Open Database License (ODbL) 1.0",
+   "attribution": "© OpenStreetMap contributors"
+  }
+ },
+ {
+  "id": "osm-node-1024717983",
+  "name": "Cycle Kiosk / E-Vehicle Recharge",
+  "operator": null,
+  "town": "Near Auroville",
+  "address": null,
+  "lat": 12.0010333,
+  "lng": 79.8100656,
+  "connectors": [],
+  "pricePerKwh": null,
+  "free": false,
+  "hours": null,
+  "access": null,
+  "lastVerified": null,
+  "source": {
+   "name": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/1024717983",
+   "licence": "Open Database License (ODbL) 1.0",
+   "attribution": "© OpenStreetMap contributors"
+  }
+ },
+ {
+  "id": "osm-node-10573903209",
+  "name": null,
+  "operator": "Relux Electric (India)",
+  "town": "Near Perundurai",
+  "address": null,
+  "lat": 11.3021696,
+  "lng": 77.600583,
+  "connectors": [],
+  "pricePerKwh": null,
+  "free": false,
+  "hours": "24/7",
+  "access": null,
+  "lastVerified": null,
+  "source": {
+   "name": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/10573903209",
+   "licence": "Open Database License (ODbL) 1.0",
+   "attribution": "© OpenStreetMap contributors"
+  }
+ },
+ {
+  "id": "osm-node-10596152553",
+  "name": null,
+  "operator": "Relux Electric (India)",
+  "town": "Near Avinashi",
+  "address": "Avinashi - Tirupur - Palladam - Pollachi",
+  "lat": 11.1824544,
+  "lng": 77.2845422,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 30,
+    "count": 1
+   }
+  ],
+  "pricePerKwh": null,
+  "free": false,
+  "hours": "24/7",
+  "access": null,
+  "lastVerified": null,
+  "source": {
+   "name": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/10596152553",
+   "licence": "Open Database License (ODbL) 1.0",
+   "attribution": "© OpenStreetMap contributors"
+  }
+ },
+ {
+  "id": "osm-node-10917018646",
+  "name": null,
+  "operator": "Ather Grid",
+  "town": "Near Mettupalayam",
+  "address": null,
+  "lat": 11.2870573,
+  "lng": 76.9637875,
+  "connectors": [],
+  "pricePerKwh": null,
+  "free": false,
+  "hours": "24/7",
+  "access": null,
+  "lastVerified": null,
+  "source": {
+   "name": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/10917018646",
+   "licence": "Open Database License (ODbL) 1.0",
+   "attribution": "© OpenStreetMap contributors"
+  }
+ },
+ {
+  "id": "osm-node-11034491772",
+  "name": null,
+  "operator": null,
+  "town": "Near Shoolagiri",
+  "address": null,
+  "lat": 12.6406664,
+  "lng": 78.0642455,
+  "connectors": [],
+  "pricePerKwh": null,
+  "free": false,
+  "hours": null,
+  "access": "yes",
+  "lastVerified": null,
+  "source": {
+   "name": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/11034491772",
+   "licence": "Open Database License (ODbL) 1.0",
+   "attribution": "© OpenStreetMap contributors"
+  }
+ },
+ {
+  "id": "osm-node-11919269548",
+  "name": null,
+  "operator": "Hyundai",
+  "town": "Near Krishnagiri",
+  "address": null,
+  "lat": 12.5884081,
+  "lng": 78.1463084,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": null,
+    "count": 2
+   }
+  ],
+  "pricePerKwh": null,
+  "free": false,
+  "hours": "24/7",
+  "access": null,
+  "lastVerified": "2026-12-04",
+  "source": {
+   "name": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/11919269548",
+   "licence": "Open Database License (ODbL) 1.0",
+   "attribution": "© OpenStreetMap contributors"
+  }
+ },
+ {
+  "id": "osm-node-12192684763",
+  "name": "Ather charger",
+  "operator": null,
+  "town": "Near Kariamangalam",
+  "address": null,
+  "lat": 12.3323233,
+  "lng": 78.2138537,
+  "connectors": [],
+  "pricePerKwh": null,
+  "free": false,
+  "hours": null,
+  "access": null,
+  "lastVerified": null,
+  "source": {
+   "name": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/12192684763",
+   "licence": "Open Database License (ODbL) 1.0",
+   "attribution": "© OpenStreetMap contributors"
+  }
+ },
+ {
+  "id": "osm-node-12224096371",
+  "name": null,
+  "operator": null,
+  "town": "Near Batlagundu",
+  "address": null,
+  "lat": 10.163392,
+  "lng": 77.7360648,
+  "connectors": [],
+  "pricePerKwh": null,
+  "free": false,
+  "hours": null,
+  "access": null,
+  "lastVerified": null,
+  "source": {
+   "name": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/12224096371",
+   "licence": "Open Database License (ODbL) 1.0",
+   "attribution": "© OpenStreetMap contributors"
+  }
+ },
+ {
+  "id": "osm-node-12468474654",
+  "name": null,
+  "operator": "Zeon Charging",
+  "town": "Near Mahabalipuram",
+  "address": null,
+  "lat": 12.6245373,
+  "lng": 80.1977797,
+  "connectors": [
+   {
+    "type": "Type 2",
+    "kw": null,
+    "count": null
+   }
+  ],
+  "pricePerKwh": null,
+  "free": false,
+  "hours": null,
+  "access": "yes",
+  "lastVerified": null,
+  "source": {
+   "name": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/12468474654",
+   "licence": "Open Database License (ODbL) 1.0",
+   "attribution": "© OpenStreetMap contributors"
+  }
+ },
+ {
+  "id": "osm-node-12468514473",
+  "name": null,
+  "operator": "Minooki Mobilty",
+  "town": "Near Mahabalipuram",
+  "address": null,
+  "lat": 12.6430987,
+  "lng": 80.2004767,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": null,
+    "count": 1
+   },
+   {
+    "type": "Type 2",
+    "kw": null,
+    "count": 1
+   }
+  ],
+  "pricePerKwh": null,
+  "free": false,
+  "hours": null,
+  "access": "yes",
+  "lastVerified": null,
+  "source": {
+   "name": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/12468514473",
+   "licence": "Open Database License (ODbL) 1.0",
+   "attribution": "© OpenStreetMap contributors"
+  }
+ },
+ {
+  "id": "osm-node-12624560446",
+  "name": null,
+  "operator": "EESL",
+  "town": "Near Chennai",
+  "address": null,
+  "lat": 13.0791255,
+  "lng": 80.261572,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 60,
+    "count": 3
+   },
+   {
+    "type": "Type 2",
+    "kw": 22,
+    "count": null
+   }
+  ],
+  "pricePerKwh": null,
+  "free": true,
+  "hours": "24/7",
+  "access": null,
+  "lastVerified": null,
+  "source": {
+   "name": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/12624560446",
+   "licence": "Open Database License (ODbL) 1.0",
+   "attribution": "© OpenStreetMap contributors"
+  }
+ },
+ {
+  "id": "osm-node-12793391154",
+  "name": null,
+  "operator": "GO EC (IN)",
+  "town": "Near Omalur",
+  "address": null,
+  "lat": 11.7410487,
+  "lng": 78.0502782,
+  "connectors": [],
+  "pricePerKwh": null,
+  "free": false,
+  "hours": null,
+  "access": null,
+  "lastVerified": null,
+  "source": {
+   "name": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/12793391154",
+   "licence": "Open Database License (ODbL) 1.0",
+   "attribution": "© OpenStreetMap contributors"
+  }
+ },
+ {
+  "id": "osm-node-13283371329",
+  "name": "ZEON charging station",
+  "operator": "Zeon Charging",
+  "town": "Near Karamadai",
+  "address": "Coimbatore Mettupalayam Road",
+  "lat": 11.1923442,
+  "lng": 76.9605432,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 30,
+    "count": 1
+   }
+  ],
+  "pricePerKwh": null,
+  "free": false,
+  "hours": "24/7",
+  "access": null,
+  "lastVerified": null,
+  "source": {
+   "name": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/13283371329",
+   "licence": "Open Database License (ODbL) 1.0",
+   "attribution": "© OpenStreetMap contributors"
+  }
+ },
+ {
+  "id": "osm-node-13589225004",
+  "name": "Hyundai EV Charging Station",
+  "operator": "Hyundai",
+  "town": "Near Uthangarai",
+  "address": null,
+  "lat": 12.3574005,
+  "lng": 78.4346233,
+  "connectors": [],
+  "pricePerKwh": null,
+  "free": false,
+  "hours": null,
+  "access": "yes",
+  "lastVerified": "2026-02-22",
+  "source": {
+   "name": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/13589225004",
+   "licence": "Open Database License (ODbL) 1.0",
+   "attribution": "© OpenStreetMap contributors"
+  }
+ },
+ {
+  "id": "osm-node-13619600201",
+  "name": null,
+  "operator": null,
+  "town": "Near Chennai",
+  "address": null,
+  "lat": 13.0433272,
+  "lng": 80.273731,
+  "connectors": [],
+  "pricePerKwh": null,
+  "free": false,
+  "hours": null,
+  "access": null,
+  "lastVerified": null,
+  "source": {
+   "name": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/13619600201",
+   "licence": "Open Database License (ODbL) 1.0",
+   "attribution": "© OpenStreetMap contributors"
+  }
+ },
+ {
+  "id": "osm-node-13775144001",
+  "name": null,
+  "operator": "Zeon Charging",
+  "town": "Near Komarapalayam",
+  "address": null,
+  "lat": 11.4470857,
+  "lng": 77.7453537,
+  "connectors": [],
+  "pricePerKwh": null,
+  "free": false,
+  "hours": null,
+  "access": null,
+  "lastVerified": null,
+  "source": {
+   "name": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/13775144001",
+   "licence": "Open Database License (ODbL) 1.0",
+   "attribution": "© OpenStreetMap contributors"
+  }
+ },
+ {
+  "id": "osm-node-13775144302",
+  "name": null,
+  "operator": "Ather Grid",
+  "town": "Near Komarapalayam",
+  "address": null,
+  "lat": 11.4470328,
+  "lng": 77.7453455,
+  "connectors": [],
+  "pricePerKwh": null,
+  "free": false,
+  "hours": null,
+  "access": null,
+  "lastVerified": null,
+  "source": {
+   "name": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/13775144302",
+   "licence": "Open Database License (ODbL) 1.0",
+   "attribution": "© OpenStreetMap contributors"
+  }
+ },
+ {
+  "id": "osm-node-13857810662",
+  "name": null,
+  "operator": "Bharat Petroleum eDrive",
+  "town": "Near Tindivanam",
+  "address": null,
+  "lat": 12.1640693,
+  "lng": 79.6113871,
+  "connectors": [],
+  "pricePerKwh": null,
+  "free": false,
+  "hours": null,
+  "access": null,
+  "lastVerified": null,
+  "source": {
+   "name": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/13857810662",
+   "licence": "Open Database License (ODbL) 1.0",
+   "attribution": "© OpenStreetMap contributors"
+  }
+ },
+ {
+  "id": "osm-node-13995333421",
+  "name": "EV charging station",
+  "operator": null,
+  "town": "Near Karaikudi",
+  "address": null,
+  "lat": 10.0854803,
+  "lng": 78.794014,
+  "connectors": [],
+  "pricePerKwh": null,
+  "free": false,
+  "hours": null,
+  "access": null,
+  "lastVerified": null,
+  "source": {
+   "name": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/13995333421",
+   "licence": "Open Database License (ODbL) 1.0",
+   "attribution": "© OpenStreetMap contributors"
+  }
+ },
+ {
+  "id": "osm-node-14000305693",
+  "name": "Plug pe",
+  "operator": null,
+  "town": "Near Karaikudi",
+  "address": null,
+  "lat": 10.089479,
+  "lng": 78.794115,
+  "connectors": [],
+  "pricePerKwh": null,
+  "free": false,
+  "hours": null,
+  "access": null,
+  "lastVerified": null,
+  "source": {
+   "name": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/14000305693",
+   "licence": "Open Database License (ODbL) 1.0",
+   "attribution": "© OpenStreetMap contributors"
+  }
+ },
+ {
+  "id": "osm-node-14001726782",
+  "name": "vida charging station",
+  "operator": "Vida",
+  "town": "Near Coimbatore",
+  "address": null,
+  "lat": 11.0540118,
+  "lng": 77.0145419,
+  "connectors": [],
+  "pricePerKwh": null,
+  "free": false,
+  "hours": "Mo-Su 06:00-22:00",
+  "access": null,
+  "lastVerified": null,
+  "source": {
+   "name": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/14001726782",
+   "licence": "Open Database License (ODbL) 1.0",
+   "attribution": "© OpenStreetMap contributors"
+  }
+ },
+ {
+  "id": "osm-node-14027946995",
+  "name": "Ather Grid Charging station",
+  "operator": "Ather Grid",
+  "town": "Coimbatore",
+  "address": "Thudiyalur - Saravanampatty Road, coimbatore",
+  "lat": 11.0792591,
+  "lng": 77.0027863,
+  "connectors": [
+   {
+    "type": "Type 7 (two-wheeler)",
+    "kw": 3.3,
+    "count": null
+   }
+  ],
+  "pricePerKwh": null,
+  "free": false,
+  "hours": "24/7",
+  "access": null,
+  "lastVerified": null,
+  "source": {
+   "name": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/14027946995",
+   "licence": "Open Database License (ODbL) 1.0",
+   "attribution": "© OpenStreetMap contributors"
+  }
+ },
+ {
+  "id": "osm-node-14028005231",
+  "name": "Ather Grid Charging station",
+  "operator": "Ather Grid",
+  "town": "Coimbatore",
+  "address": "Saravanampatty - Thennampalayam Road, Saravanampatti, coimbatore",
+  "lat": 11.074846,
+  "lng": 77.0080344,
+  "connectors": [],
+  "pricePerKwh": null,
+  "free": false,
+  "hours": null,
+  "access": null,
+  "lastVerified": null,
+  "source": {
+   "name": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/14028005231",
+   "licence": "Open Database License (ODbL) 1.0",
+   "attribution": "© OpenStreetMap contributors"
+  }
+ },
+ {
+  "id": "osm-node-14028012667",
+  "name": "Ather Grid Charging station",
+  "operator": "Ather Grid",
+  "town": "Near Coimbatore",
+  "address": "Sathyamangalam Road, Saravanampatti",
+  "lat": 11.0957151,
+  "lng": 77.0154671,
+  "connectors": [
+   {
+    "type": "Type 7 (two-wheeler)",
+    "kw": 3.3,
+    "count": null
+   }
+  ],
+  "pricePerKwh": null,
+  "free": false,
+  "hours": "24/7",
+  "access": null,
+  "lastVerified": null,
+  "source": {
+   "name": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/14028012667",
+   "licence": "Open Database License (ODbL) 1.0",
+   "attribution": "© OpenStreetMap contributors"
+  }
+ },
+ {
+  "id": "osm-node-14028047524",
+  "name": "Ather Grid Charging station",
+  "operator": "Ather Grid",
+  "town": "Coimbatore",
+  "address": "Thudiyalur - Saravanampatty Road, saravanampatti, coimbatore",
+  "lat": 11.0809332,
+  "lng": 76.9933971,
+  "connectors": [
+   {
+    "type": "Type 7 (two-wheeler)",
+    "kw": 3.3,
+    "count": null
+   }
+  ],
+  "pricePerKwh": null,
+  "free": false,
+  "hours": "24/7",
+  "access": null,
+  "lastVerified": null,
+  "source": {
+   "name": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/14028047524",
+   "licence": "Open Database License (ODbL) 1.0",
+   "attribution": "© OpenStreetMap contributors"
+  }
+ },
+ {
+  "id": "osm-node-14028054151",
+  "name": "Ather Grid Charging station",
+  "operator": "Ather Grid",
+  "town": "Near Coimbatore",
+  "address": null,
+  "lat": 11.0733347,
+  "lng": 76.9852954,
+  "connectors": [
+   {
+    "type": "Type 7 (two-wheeler)",
+    "kw": 3.3,
+    "count": null
+   }
+  ],
+  "pricePerKwh": null,
+  "free": false,
+  "hours": "24/7",
+  "access": null,
+  "lastVerified": null,
+  "source": {
+   "name": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/14028054151",
+   "licence": "Open Database License (ODbL) 1.0",
+   "attribution": "© OpenStreetMap contributors"
+  }
+ },
+ {
+  "id": "osm-node-14028521564",
+  "name": "Ather Grid Charging station",
+  "operator": "Ather Grid",
+  "town": "Coimbatore",
+  "address": "Avanishi Road, Peelamedu, coimbatore",
+  "lat": 11.0250065,
+  "lng": 77.011191,
+  "connectors": [
+   {
+    "type": "Type 7 (two-wheeler)",
+    "kw": 3.3,
+    "count": null
+   }
+  ],
+  "pricePerKwh": null,
+  "free": false,
+  "hours": "24/7",
+  "access": null,
+  "lastVerified": null,
+  "source": {
+   "name": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/14028521564",
+   "licence": "Open Database License (ODbL) 1.0",
+   "attribution": "© OpenStreetMap contributors"
+  }
+ },
+ {
+  "id": "osm-node-14028540743",
+  "name": "vida charging station",
+  "operator": "Vida",
+  "town": "Coimbatore",
+  "address": "Ganapathy - Avarampalayam Road, aavarampalayam, coimbatore",
+  "lat": 11.0253086,
+  "lng": 76.9788275,
+  "connectors": [],
+  "pricePerKwh": null,
+  "free": false,
+  "hours": "24/7",
+  "access": null,
+  "lastVerified": null,
+  "source": {
+   "name": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/14028540743",
+   "licence": "Open Database License (ODbL) 1.0",
+   "attribution": "© OpenStreetMap contributors"
+  }
+ },
+ {
+  "id": "osm-node-14038442342",
+  "name": "Ather Grid Charging station",
+  "operator": "Ather Grid",
+  "town": "Near Coimbatore",
+  "address": null,
+  "lat": 11.0462531,
+  "lng": 76.9468752,
+  "connectors": [
+   {
+    "type": "Type 7 (two-wheeler)",
+    "kw": 3.3,
+    "count": null
+   }
+  ],
+  "pricePerKwh": null,
+  "free": false,
+  "hours": "Mo-Su 11:00-22:00",
+  "access": null,
+  "lastVerified": null,
+  "source": {
+   "name": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/14038442342",
+   "licence": "Open Database License (ODbL) 1.0",
+   "attribution": "© OpenStreetMap contributors"
+  }
+ },
+ {
+  "id": "osm-node-14047497970",
+  "name": null,
+  "operator": "Statiq (IN)",
+  "town": "Near Maduravoyal",
+  "address": null,
+  "lat": 13.071801,
+  "lng": 80.2223305,
+  "connectors": [],
+  "pricePerKwh": null,
+  "free": false,
+  "hours": null,
+  "access": null,
+  "lastVerified": null,
+  "source": {
+   "name": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/14047497970",
+   "licence": "Open Database License (ODbL) 1.0",
+   "attribution": "© OpenStreetMap contributors"
+  }
+ },
+ {
+  "id": "osm-node-14058615793",
+  "name": null,
+  "operator": "Ather Grid",
+  "town": "Near Karamadai",
+  "address": "Mettupalayam-Coimbatore Road",
+  "lat": 11.1658867,
+  "lng": 76.9492139,
+  "connectors": [
+   {
+    "type": "Type 7 (two-wheeler)",
+    "kw": 3.3,
+    "count": null
+   }
+  ],
+  "pricePerKwh": null,
+  "free": false,
+  "hours": "24/7",
+  "access": null,
+  "lastVerified": null,
+  "source": {
+   "name": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/14058615793",
+   "licence": "Open Database License (ODbL) 1.0",
+   "attribution": "© OpenStreetMap contributors"
+  }
+ },
+ {
+  "id": "osm-node-14059886602",
+  "name": "BPCL Charging Station",
+  "operator": null,
+  "town": "Near Madhavaram",
+  "address": "353 Konnur High Road",
+  "lat": 13.0979111,
+  "lng": 80.2384469,
+  "connectors": [],
+  "pricePerKwh": null,
+  "free": false,
+  "hours": "24/7",
+  "access": null,
+  "lastVerified": null,
+  "source": {
+   "name": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/14059886602",
+   "licence": "Open Database License (ODbL) 1.0",
+   "attribution": "© OpenStreetMap contributors"
+  }
+ },
+ {
+  "id": "osm-node-14067934164",
+  "name": null,
+  "operator": "HP eCharge",
+  "town": "Mettupalayam",
+  "address": "Avinashi - Mettupalayam Road, Mettuppalayam, Mettupalayam",
+  "lat": 11.2831841,
+  "lng": 76.9708429,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 30,
+    "count": 2
+   }
+  ],
+  "pricePerKwh": 16.52,
+  "free": false,
+  "hours": "24/7",
+  "access": null,
+  "lastVerified": null,
+  "source": {
+   "name": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/14067934164",
+   "licence": "Open Database License (ODbL) 1.0",
+   "attribution": "© OpenStreetMap contributors"
+  }
+ },
+ {
+  "id": "osm-node-14073868040",
+  "name": "Ather Grid Charging station",
+  "operator": "Ather Grid",
+  "town": "Near Coimbatore",
+  "address": "Coimbatore - Anaikatti Road, Idayarpalayam",
+  "lat": 11.0366665,
+  "lng": 76.9275036,
+  "connectors": [
+   {
+    "type": "Type 7 (two-wheeler)",
+    "kw": 3.3,
+    "count": null
+   }
+  ],
+  "pricePerKwh": null,
+  "free": false,
+  "hours": "24/7",
+  "access": null,
+  "lastVerified": null,
+  "source": {
+   "name": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/14073868040",
+   "licence": "Open Database License (ODbL) 1.0",
+   "attribution": "© OpenStreetMap contributors"
+  }
+ },
+ {
+  "id": "osm-node-14074469426",
+  "name": "Hyundai Hotel Arabian Station",
+  "operator": "Hyundai",
+  "town": "Near Karamadai",
+  "address": "Mettupalayam-Coimbatore Road, Karamadai",
+  "lat": 11.2265873,
+  "lng": 76.9594139,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 60,
+    "count": null
+   }
+  ],
+  "pricePerKwh": null,
+  "free": false,
+  "hours": "24/7",
+  "access": null,
+  "lastVerified": null,
+  "source": {
+   "name": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/14074469426",
+   "licence": "Open Database License (ODbL) 1.0",
+   "attribution": "© OpenStreetMap contributors"
+  }
+ },
+ {
+  "id": "osm-node-14074469427",
+  "name": "Ather Grid Charging station",
+  "operator": "Ather Grid",
+  "town": "Near Karamadai",
+  "address": "Karamadai",
+  "lat": 11.2266184,
+  "lng": 76.9596876,
+  "connectors": [
+   {
+    "type": "Type 7 (two-wheeler)",
+    "kw": 3.3,
+    "count": null
+   }
+  ],
+  "pricePerKwh": null,
+  "free": false,
+  "hours": "24/7",
+  "access": null,
+  "lastVerified": null,
+  "source": {
+   "name": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/14074469427",
+   "licence": "Open Database License (ODbL) 1.0",
+   "attribution": "© OpenStreetMap contributors"
+  }
+ },
+ {
+  "id": "osm-node-14078531523",
+  "name": "vida charging station MRG hero",
+  "operator": "Vida",
+  "town": "Near Coimbatore",
+  "address": "Sathy Main Road, ganapathy",
+  "lat": 11.0324857,
+  "lng": 76.9779353,
+  "connectors": [
+   {
+    "type": "Type 7 (two-wheeler)",
+    "kw": 3.3,
+    "count": null
+   }
+  ],
+  "pricePerKwh": null,
+  "free": false,
+  "hours": "24/7",
+  "access": null,
+  "lastVerified": null,
+  "source": {
+   "name": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/14078531523",
+   "licence": "Open Database License (ODbL) 1.0",
+   "attribution": "© OpenStreetMap contributors"
+  }
+ },
+ {
+  "id": "osm-node-14090981021",
+  "name": null,
+  "operator": "HP eCharge",
+  "town": "Near Karamadai",
+  "address": null,
+  "lat": 11.2473846,
+  "lng": 76.9565426,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 30,
+    "count": 2
+   }
+  ],
+  "pricePerKwh": null,
+  "free": false,
+  "hours": "24/7",
+  "access": null,
+  "lastVerified": null,
+  "source": {
+   "name": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/14090981021",
+   "licence": "Open Database License (ODbL) 1.0",
+   "attribution": "© OpenStreetMap contributors"
+  }
+ },
+ {
+  "id": "osm-node-14091005515",
+  "name": null,
+  "operator": null,
+  "town": "Near Coimbatore",
+  "address": null,
+  "lat": 11.1133057,
+  "lng": 76.9353761,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 30,
+    "count": 2
+   }
+  ],
+  "pricePerKwh": null,
+  "free": false,
+  "hours": null,
+  "access": null,
+  "lastVerified": null,
+  "source": {
+   "name": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/14091005515",
+   "licence": "Open Database License (ODbL) 1.0",
+   "attribution": "© OpenStreetMap contributors"
+  }
+ },
+ {
+  "id": "osm-node-14190528261",
+  "name": "Zeon",
+  "operator": "Zeon Charging",
+  "town": "Near Perundurai",
+  "address": null,
+  "lat": 11.2808074,
+  "lng": 77.5577801,
+  "connectors": [],
+  "pricePerKwh": null,
+  "free": false,
+  "hours": null,
+  "access": null,
+  "lastVerified": "2026-09-18",
+  "source": {
+   "name": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/14190528261",
+   "licence": "Open Database License (ODbL) 1.0",
+   "attribution": "© OpenStreetMap contributors"
+  }
+ },
+ {
+  "id": "osm-node-14190626710",
+  "name": "Ather",
+  "operator": "Ather Grid",
+  "town": "Near Perundurai",
+  "address": null,
+  "lat": 11.2808334,
+  "lng": 77.5577496,
+  "connectors": [],
+  "pricePerKwh": null,
+  "free": false,
+  "hours": null,
+  "access": null,
+  "lastVerified": "2026-09-18",
+  "source": {
+   "name": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/14190626710",
+   "licence": "Open Database License (ODbL) 1.0",
+   "attribution": "© OpenStreetMap contributors"
+  }
+ },
+ {
+  "id": "osm-node-14236721105",
+  "name": "vida charging station",
+  "operator": "Vida",
+  "town": "Near Karamadai",
+  "address": null,
+  "lat": 11.1644682,
+  "lng": 76.9490164,
+  "connectors": [
+   {
+    "type": "Type 7 (two-wheeler)",
+    "kw": 6,
+    "count": null
+   }
+  ],
+  "pricePerKwh": null,
+  "free": false,
+  "hours": "24/7",
+  "access": null,
+  "lastVerified": null,
+  "source": {
+   "name": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/14236721105",
+   "licence": "Open Database License (ODbL) 1.0",
+   "attribution": "© OpenStreetMap contributors"
+  }
+ },
+ {
+  "id": "osm-node-14236728075",
+  "name": "vida charging station",
+  "operator": "Vida",
+  "town": "Near Coimbatore",
+  "address": null,
+  "lat": 11.0747855,
+  "lng": 76.9417466,
+  "connectors": [
+   {
+    "type": "Type 7 (two-wheeler)",
+    "kw": 6,
+    "count": null
+   }
+  ],
+  "pricePerKwh": null,
+  "free": false,
+  "hours": "24/7",
+  "access": null,
+  "lastVerified": null,
+  "source": {
+   "name": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/14236728075",
+   "licence": "Open Database License (ODbL) 1.0",
+   "attribution": "© OpenStreetMap contributors"
+  }
+ },
+ {
+  "id": "osm-node-14243811707",
+  "name": "procharge",
+  "operator": "ProCharge",
+  "town": "Near Tiruvannamalai",
+  "address": null,
+  "lat": 12.2103972,
+  "lng": 79.0840447,
+  "connectors": [],
+  "pricePerKwh": null,
+  "free": false,
+  "hours": null,
+  "access": "yes",
+  "lastVerified": null,
+  "source": {
+   "name": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/14243811707",
+   "licence": "Open Database License (ODbL) 1.0",
+   "attribution": "© OpenStreetMap contributors"
+  }
+ },
+ {
+  "id": "osm-node-14303949793",
+  "name": null,
+  "operator": "Ather Grid",
+  "town": "Near Perur",
+  "address": null,
+  "lat": 10.9731816,
+  "lng": 76.8722075,
+  "connectors": [],
+  "pricePerKwh": null,
+  "free": false,
+  "hours": null,
+  "access": null,
+  "lastVerified": null,
+  "source": {
+   "name": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/14303949793",
+   "licence": "Open Database License (ODbL) 1.0",
+   "attribution": "© OpenStreetMap contributors"
+  }
+ },
+ {
+  "id": "osm-node-14307195656",
+  "name": null,
+  "operator": null,
+  "town": "Near Ooty",
+  "address": null,
+  "lat": 11.3792372,
+  "lng": 76.7465257,
+  "connectors": [],
+  "pricePerKwh": null,
+  "free": false,
+  "hours": null,
+  "access": null,
+  "lastVerified": null,
+  "source": {
+   "name": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/14307195656",
+   "licence": "Open Database License (ODbL) 1.0",
+   "attribution": "© OpenStreetMap contributors"
+  }
+ },
+ {
+  "id": "osm-node-14307195830",
+  "name": null,
+  "operator": null,
+  "town": "Near Coonoor",
+  "address": null,
+  "lat": 11.3316958,
+  "lng": 76.7941938,
+  "connectors": [],
+  "pricePerKwh": null,
+  "free": false,
+  "hours": null,
+  "access": null,
+  "lastVerified": null,
+  "source": {
+   "name": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/14307195830",
+   "licence": "Open Database License (ODbL) 1.0",
+   "attribution": "© OpenStreetMap contributors"
+  }
+ },
+ {
+  "id": "osm-node-14315904572",
+  "name": null,
+  "operator": null,
+  "town": "Near Mettupalayam",
+  "address": null,
+  "lat": 11.3206509,
+  "lng": 76.9181103,
+  "connectors": [],
+  "pricePerKwh": null,
+  "free": false,
+  "hours": null,
+  "access": null,
+  "lastVerified": null,
+  "source": {
+   "name": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/14315904572",
+   "licence": "Open Database License (ODbL) 1.0",
+   "attribution": "© OpenStreetMap contributors"
+  }
+ },
+ {
+  "id": "osm-node-14322512186",
+  "name": "ather grid",
+  "operator": "Ather Grid",
+  "town": "Near Pollachi",
+  "address": "Pollachi-Udumalpet Road, Pollachi",
+  "lat": 10.6580829,
+  "lng": 77.0461506,
+  "connectors": [
+   {
+    "type": "Type 7 (two-wheeler)",
+    "kw": 3.3,
+    "count": null
+   }
+  ],
+  "pricePerKwh": null,
+  "free": false,
+  "hours": "24/7",
+  "access": null,
+  "lastVerified": null,
+  "source": {
+   "name": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/14322512186",
+   "licence": "Open Database License (ODbL) 1.0",
+   "attribution": "© OpenStreetMap contributors"
+  }
+ },
+ {
+  "id": "osm-node-14322512187",
+  "name": "Zeon electric vehicle charging station",
+  "operator": "Zeon Charging",
+  "town": "Near Pollachi",
+  "address": "Pollachi-Udumalpet Road, Pollachi",
+  "lat": 10.6580978,
+  "lng": 77.0461761,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 60,
+    "count": 3
+   }
+  ],
+  "pricePerKwh": null,
+  "free": false,
+  "hours": "24/7",
+  "access": null,
+  "lastVerified": null,
+  "source": {
+   "name": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/14322512187",
+   "licence": "Open Database License (ODbL) 1.0",
+   "attribution": "© OpenStreetMap contributors"
+  }
+ },
+ {
+  "id": "osm-node-14385258501",
+  "name": "Ayush EV Charging Station 60 kW (Powered by Electrasaur India)",
+  "operator": "Electrasaur India",
+  "town": "Near Kuzhithura",
+  "address": "84HV+4X4 Kulappuram, Adaikkakuzhi, Tamil Nadu 629153",
+  "lat": 8.3269814,
+  "lng": 77.1448128,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": null,
+    "count": 1
+   }
+  ],
+  "pricePerKwh": null,
+  "free": false,
+  "hours": "24/7",
+  "access": null,
+  "lastVerified": null,
+  "source": {
+   "name": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/14385258501",
+   "licence": "Open Database License (ODbL) 1.0",
+   "attribution": "© OpenStreetMap contributors"
+  }
+ },
+ {
+  "id": "osm-node-14401068294",
+  "name": "ZEON charging station",
+  "operator": "Zeon Charging",
+  "town": "Near Karamadai",
+  "address": "Coimbatore Mettupalayam Road",
+  "lat": 11.193967,
+  "lng": 76.960803,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 120,
+    "count": 2
+   }
+  ],
+  "pricePerKwh": null,
+  "free": false,
+  "hours": "24/7",
+  "access": null,
+  "lastVerified": null,
+  "source": {
+   "name": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/14401068294",
+   "licence": "Open Database License (ODbL) 1.0",
+   "attribution": "© OpenStreetMap contributors"
+  }
+ },
+ {
+  "id": "osm-node-14401068295",
+  "name": "ather charging station",
+  "operator": "Ather Grid",
+  "town": "Near Karamadai",
+  "address": "Coimbatore Mettupalayam Road",
+  "lat": 11.1923587,
+  "lng": 76.9605416,
+  "connectors": [
+   {
+    "type": "Type 7 (two-wheeler)",
+    "kw": 3.3,
+    "count": 1
+   }
+  ],
+  "pricePerKwh": null,
+  "free": false,
+  "hours": "24/7",
+  "access": null,
+  "lastVerified": null,
+  "source": {
+   "name": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/14401068295",
+   "licence": "Open Database License (ODbL) 1.0",
+   "attribution": "© OpenStreetMap contributors"
+  }
+ },
+ {
+  "id": "osm-node-14480971843",
+  "name": null,
+  "operator": "Ather Grid",
+  "town": "Near Coimbatore",
+  "address": null,
+  "lat": 11.1117527,
+  "lng": 77.0232953,
+  "connectors": [
+   {
+    "type": "Type 7 (two-wheeler)",
+    "kw": 3.3,
+    "count": 1
+   }
+  ],
+  "pricePerKwh": null,
+  "free": false,
+  "hours": "24/7",
+  "access": null,
+  "lastVerified": null,
+  "source": {
+   "name": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/14480971843",
+   "licence": "Open Database License (ODbL) 1.0",
+   "attribution": "© OpenStreetMap contributors"
+  }
+ },
+ {
+  "id": "osm-node-14514566764",
+  "name": null,
+  "operator": "ElectriVa",
+  "town": "Near Vadalur",
+  "address": null,
+  "lat": 11.6184354,
+  "lng": 79.5377746,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": null,
+    "count": 2
+   }
+  ],
+  "pricePerKwh": null,
+  "free": false,
+  "hours": null,
+  "access": "yes",
+  "lastVerified": "2026-12-23",
+  "source": {
+   "name": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/14514566764",
+   "licence": "Open Database License (ODbL) 1.0",
+   "attribution": "© OpenStreetMap contributors"
+  }
+ },
+ {
+  "id": "osm-node-14514577472",
+  "name": null,
+  "operator": "ElectriVa",
+  "town": "Near Vadalur",
+  "address": null,
+  "lat": 11.6029265,
+  "lng": 79.5094736,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": null,
+    "count": 2
+   }
+  ],
+  "pricePerKwh": null,
+  "free": false,
+  "hours": null,
+  "access": "yes",
+  "lastVerified": "2026-12-22",
+  "source": {
+   "name": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/14514577472",
+   "licence": "Open Database License (ODbL) 1.0",
+   "attribution": "© OpenStreetMap contributors"
+  }
+ },
+ {
+  "id": "osm-node-14515921334",
+  "name": "Tesas EV - Coimbatore",
+  "operator": "Tesas",
+  "town": "Coimbatore",
+  "address": "Coimbatore",
+  "lat": 11.0507001,
+  "lng": 77.0590502,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": 120,
+    "count": 2
+   }
+  ],
+  "pricePerKwh": 22.0,
+  "free": false,
+  "hours": "24/7",
+  "access": "yes",
+  "lastVerified": null,
+  "source": {
+   "name": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/14515921334",
+   "licence": "Open Database License (ODbL) 1.0",
+   "attribution": "© OpenStreetMap contributors"
+  }
+ },
+ {
+  "id": "osm-node-6305362606",
+  "name": null,
+  "operator": null,
+  "town": "Near Auroville",
+  "address": null,
+  "lat": 12.0045118,
+  "lng": 79.8007503,
+  "connectors": [],
+  "pricePerKwh": null,
+  "free": false,
+  "hours": null,
+  "access": null,
+  "lastVerified": null,
+  "source": {
+   "name": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/6305362606",
+   "licence": "Open Database License (ODbL) 1.0",
+   "attribution": "© OpenStreetMap contributors"
+  }
+ },
+ {
+  "id": "osm-node-6769723885",
+  "name": null,
+  "operator": "Solar Powered Charging Station",
+  "town": "Near Auroville",
+  "address": null,
+  "lat": 11.9808709,
+  "lng": 79.7768883,
+  "connectors": [],
+  "pricePerKwh": null,
+  "free": false,
+  "hours": null,
+  "access": null,
+  "lastVerified": null,
+  "source": {
+   "name": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/6769723885",
+   "licence": "Open Database License (ODbL) 1.0",
+   "attribution": "© OpenStreetMap contributors"
+  }
+ },
+ {
+  "id": "osm-node-9204462345",
+  "name": "veev",
+  "operator": "veev",
+  "town": "Near Mettupalayam",
+  "address": null,
+  "lat": 11.3300012,
+  "lng": 76.902597,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": null,
+    "count": 1
+   }
+  ],
+  "pricePerKwh": null,
+  "free": false,
+  "hours": "24/7",
+  "access": null,
+  "lastVerified": null,
+  "source": {
+   "name": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/9204462345",
+   "licence": "Open Database License (ODbL) 1.0",
+   "attribution": "© OpenStreetMap contributors"
+  }
+ },
+ {
+  "id": "osm-node-9204495608",
+  "name": "srt tata ev charging station",
+  "operator": "Tata Power",
+  "town": "Near Coimbatore",
+  "address": null,
+  "lat": 11.022897,
+  "lng": 76.9515473,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": null,
+    "count": 2
+   }
+  ],
+  "pricePerKwh": null,
+  "free": false,
+  "hours": "24/7",
+  "access": null,
+  "lastVerified": null,
+  "source": {
+   "name": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/9204495608",
+   "licence": "Open Database License (ODbL) 1.0",
+   "attribution": "© OpenStreetMap contributors"
+  }
+ },
+ {
+  "id": "osm-node-9508125095",
+  "name": "Ather Charging Station",
+  "operator": "Ather Grid",
+  "town": "Near Karamadai",
+  "address": null,
+  "lat": 11.1380148,
+  "lng": 76.9405241,
+  "connectors": [],
+  "pricePerKwh": null,
+  "free": false,
+  "hours": "24/7",
+  "access": null,
+  "lastVerified": null,
+  "source": {
+   "name": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/9508125095",
+   "licence": "Open Database License (ODbL) 1.0",
+   "attribution": "© OpenStreetMap contributors"
+  }
+ },
+ {
+  "id": "osm-node-9527221544",
+  "name": "veev",
+  "operator": "veev",
+  "town": "Near Mettupalayam",
+  "address": null,
+  "lat": 11.3217865,
+  "lng": 76.9162515,
+  "connectors": [
+   {
+    "type": "CCS2",
+    "kw": null,
+    "count": 2
+   }
+  ],
+  "pricePerKwh": null,
+  "free": false,
+  "hours": "24/7",
+  "access": null,
+  "lastVerified": null,
+  "source": {
+   "name": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/9527221544",
+   "licence": "Open Database License (ODbL) 1.0",
+   "attribution": "© OpenStreetMap contributors"
+  }
+ },
+ {
+  "id": "osm-node-9780784996",
+  "name": "Zeon Charging station",
+  "operator": "Zeon Charging",
+  "town": "Near Yercaud",
+  "address": null,
+  "lat": 11.7783495,
+  "lng": 78.1987759,
+  "connectors": [],
+  "pricePerKwh": null,
+  "free": false,
+  "hours": null,
+  "access": "yes",
+  "lastVerified": null,
+  "source": {
+   "name": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/9780784996",
+   "licence": "Open Database License (ODbL) 1.0",
+   "attribution": "© OpenStreetMap contributors"
+  }
+ },
+ {
+  "id": "osm-node-9992403939",
+  "name": null,
+  "operator": null,
+  "town": "Near Chennai",
+  "address": null,
+  "lat": 13.1085033,
+  "lng": 80.2810805,
+  "connectors": [],
+  "pricePerKwh": null,
+  "free": false,
+  "hours": null,
+  "access": null,
+  "lastVerified": null,
+  "source": {
+   "name": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/9992403939",
+   "licence": "Open Database License (ODbL) 1.0",
+   "attribution": "© OpenStreetMap contributors"
+  }
+ },
+ {
+  "id": "osm-way-1531209911",
+  "name": null,
+  "operator": "Shell",
+  "town": "Near Pallavaram",
+  "address": null,
+  "lat": 12.9221172,
+  "lng": 80.1654923,
+  "connectors": [],
+  "pricePerKwh": null,
+  "free": false,
+  "hours": null,
+  "access": null,
+  "lastVerified": null,
+  "source": {
+   "name": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/way/1531209911",
+   "licence": "Open Database License (ODbL) 1.0",
+   "attribution": "© OpenStreetMap contributors"
+  }
+ }
+]

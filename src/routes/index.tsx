@@ -101,7 +101,7 @@ function Explore() {
           <div className="mt-6 flex items-center justify-between border-b border-border pb-3">
             <span className="label-mono text-muted-foreground">Browse by state</span>
             <span className="text-xs font-medium text-moss">
-              Tamil Nadu <span className="ml-2 text-muted-foreground">Open Charge Map</span>
+              Tamil Nadu <span className="ml-2 text-muted-foreground">Open Charge Map + OpenStreetMap</span>
             </span>
           </div>
           <div className="mt-1 grid grid-cols-2 gap-x-5 md:grid-cols-3">
@@ -129,7 +129,7 @@ function Explore() {
             </p>
           )}
           <p className="mt-3 text-xs text-muted-foreground">
-            Counts are Open Charge Map listings, not total station coverage.
+            Counts are Open Charge Map and OpenStreetMap listings, not total station coverage.
           </p>
         </div>
         <div className="overflow-hidden rounded-md border border-border bg-card">
@@ -165,7 +165,7 @@ function Explore() {
           <div>
             <h2 className="text-xl font-semibold">Along the highway</h2>
             <p className="mt-1 text-xs text-muted-foreground">
-              Open Charge Map listings within 5 km of the Chennai–Madurai road.
+              Open Charge Map and OpenStreetMap listings within 5 km of the Chennai–Madurai road.
             </p>
           </div>
           <Button asChild variant="ghost" size="sm">

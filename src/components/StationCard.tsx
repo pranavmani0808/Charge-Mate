@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, MapPin, PlugZap, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { maxKw, type Station } from "@/lib/demo-data";
+import { connectorLabel, powerLabel, type Station } from "@/lib/demo-data";
 import { useStationStatus } from "@/lib/StationStatusProvider";
 import { formatDistanceToNowStrict, parseISO } from "date-fns";
 import { type AvailabilityStatus, type FreshnessLevel } from "@/lib/types";
@@ -114,11 +114,11 @@ export function StationCard({
       <div className="my-4 flex flex-wrap items-center gap-x-4 gap-y-2 border-y border-border py-3 text-sm">
         <span className="flex items-center gap-1 font-semibold">
           <Zap className="size-4 text-moss" />
-          {maxKw(s)} kW
+          {powerLabel(s)}
         </span>
         <span className="flex items-center gap-1.5 text-xs text-muted-foreground">
           <PlugZap className="size-4" />
-          {s.connectors.map((c) => c.type).join(" / ")}
+          {connectorLabel(s)}
         </span>
       </div>
 

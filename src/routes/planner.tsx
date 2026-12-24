@@ -29,6 +29,7 @@ import {
   isDemoCorridor,
   getTripCorridor,
   maxKw,
+  powerLabel,
   STATION_NUMBER,
 } from "@/lib/demo-data";
 import { emptyFilters, matchesStation, demoStops, CITIES, pageMeta } from "@/lib/discovery";
@@ -597,7 +598,7 @@ function Trip({ initialFrom, initialTo }: { initialFrom: string; initialTo: stri
                     </p>
                     <p className="mt-1 text-sm font-semibold">{detail.name}</p>
                     <p className="mt-1 text-xs text-muted-foreground">
-                      {maxKw(detail)} kW · {detail.priceLabel}
+                      {powerLabel(detail)} · {detail.priceLabel}
                     </p>
                   </div>
                   <div className="flex gap-2">
@@ -782,7 +783,7 @@ function Trip({ initialFrom, initialTo }: { initialFrom: string; initialTo: stri
               <div>
                 <h2 className="text-xl font-semibold">Charging stops along your route</h2>
                 <p className="mt-1 text-xs text-muted-foreground">
-                  {stations.length} Open Charge Map stations within 5 km of the road. Live availability is not reported.
+                  {stations.length} listed stations within 5 km of the road. Suggested stops use only those with a known car connector and power. Live availability is not reported.
                 </p>
               </div>
               <label className="text-xs text-muted-foreground">

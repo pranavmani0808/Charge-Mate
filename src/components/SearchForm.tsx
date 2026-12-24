@@ -33,7 +33,7 @@ export function SearchForm({
           const d = haversineDistance(uLat, uLng, s.lat, s.lng);
           if (d < minDistance) {
             minDistance = d;
-            closestTown = s.town;
+            closestTown = s.town.replace(/^Near /, "");
           }
         }
       });
