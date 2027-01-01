@@ -141,23 +141,29 @@ export const StationStatusProvider = ({ children }: { children: ReactNode }) => 
     };
     load();
 
-    const channel = supabase
-      .channel("public:availability")
-      .on(
-        "postgres_changes",
-        { event: "UPDATE", schema: "public", table: "availability" },
-        (payload) => {
-          const newRow = payload.new as StationStatus;
-          setLegacyStatus((prev) => ({
-            ...prev,
-            [newRow.station_id]: { ...newRow, availabilityVerified: true },
-          }));
-        },
-      )
-      .subscribe();
+    // A browser may refuse the socket by throwing. Live updates are extra: never lose the page.
+    let channel: ReturnType<typeof supabase.channel> | undefined;
+    try {
+      channel = supabase
+        .channel("public:availability")
+        .on(
+          "postgres_changes",
+          { event: "UPDATE", schema: "public", table: "availability" },
+          (payload) => {
+            const newRow = payload.new as StationStatus;
+            setLegacyStatus((prev) => ({
+              ...prev,
+              [newRow.station_id]: { ...newRow, availabilityVerified: true },
+            }));
+          },
+        )
+        .subscribe();
+    } catch {
+      // No live updates in this browser
+    }
 
     return () => {
-      supabase?.removeChannel(channel);
+      if (channel) supabase?.removeChannel(channel);
     };
   }, []);
 
