@@ -106,6 +106,13 @@ export const cancelRequest = async (id: string) => {
   check(await db().rpc("cancel_charge_request", { request: id }));
 };
 export const deleteMyAccount = async () => {
+  // Station photos are files, not rows, so they are removed before the account goes
+  const { data: auth } = await db().auth.getUser();
+  if (auth.user) {
+    const folder = db().storage.from("station-photos");
+    const { data } = await folder.list(auth.user.id, { limit: 100 });
+    if (data?.length) await folder.remove(data.map((f) => `${auth.user!.id}/${f.name}`));
+  }
   check(await db().rpc("delete_my_account"));
 };
 

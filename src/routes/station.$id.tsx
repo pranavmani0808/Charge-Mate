@@ -68,7 +68,8 @@ const AMENITY_COLORS: Record<AmenityCategory, string> = {
 export const Route = createFileRoute("/station/$id")({
   head: ({ params }) =>
     pageMeta(
-      ALL_DIRECTORY_STATIONS.find((s) => s.id === params.id)?.name ?? "Station not found",
+      ALL_DIRECTORY_STATIONS.find((s) => s.id === params.id)?.name ??
+        (params.id.startsWith("cm-") ? "Charging station" : "Station not found"),
       "Station details, connectors and power from open map listings, with live availability where the network shares it.",
     ),
   component: StationDetail,
@@ -80,7 +81,7 @@ function StationDetail() {
   const { id } = Route.useParams();
   const router = useRouter();
   const statusMap = useStationStatus();
-  const { catalog, ocpiSummaries } = useOcpiDirectory();
+  const { catalog, ocpiSummaries, ownerStationsReady } = useOcpiDirectory();
   const summary = ocpiSummaries[id];
   const [ocpiDetail, setOcpiDetail] = useState<OcpiStationDetailDto | null>(null);
 
@@ -104,6 +105,12 @@ function StationDetail() {
     catalog.find((st) => st.id === id) ??
     (ocpiDetail ? ocpiSummaryToDirectoryStation(ocpiDetail.station) : undefined);
 
+  if (!s && id.startsWith("cm-") && !ownerStationsReady)
+    return (
+      <main className="mx-auto max-w-7xl px-5 py-16">
+        <p role="status">Loading station…</p>
+      </main>
+    );
   if (!s)
     return (
       <main className="mx-auto max-w-7xl px-5 py-16">
@@ -118,7 +125,7 @@ function StationDetail() {
   const statusInfo = statusMap[s.id];
   const tariff = ocpiDetail?.station.primaryTariff;
   const isPartner = Boolean(ocpiDetail ?? summary);
-  const sourceName = isPartner ? s.brand : s.osmUrl ? "OpenStreetMap" : s.beeRecord ? "BEE (government)" : "Open Charge Map";
+  const sourceName = isPartner ? s.brand : s.photos ? "station staff" : s.osmUrl ? "OpenStreetMap" : s.beeRecord ? "BEE (government)" : "Open Charge Map";
 
   const showFree = s.connectors.some((c) => c.available !== undefined);
 
@@ -205,6 +212,20 @@ function StationDetail() {
           )}
         </div>
       </div>
+      {s.photos && s.photos.length > 0 && (
+        <ul aria-label="Photos from the station" className="mt-6 grid gap-3 sm:grid-cols-3">
+          {s.photos.map((src, i) => (
+            <li key={src}>
+              <img
+                src={src}
+                alt={`${s.name}, photo ${i + 1}`}
+                loading="lazy"
+                className="aspect-[4/3] w-full rounded-lg border border-border object-cover"
+              />
+            </li>
+          ))}
+        </ul>
+      )}
       <div className="grid gap-8 py-7 lg:grid-cols-[1.1fr_1fr] lg:grid-rows-[auto_1fr]">
         {/* On a phone, asking comes before the long details */}
         <div className="min-w-0 empty:hidden lg:col-start-2 lg:row-start-1">
@@ -349,7 +370,9 @@ function StationDetail() {
                   <p className="mt-1 text-xs text-muted-foreground">
                     {isPartner
                       ? `${sourceName} has not given a price for this station`
-                      : `Price from the ${sourceName} listing, not an operator quote`}
+                      : s.photos
+                        ? "Price given by the station when it was added"
+                        : `Price from the ${sourceName} listing, not an operator quote`}
                   </p>
                 )}
               </div>
@@ -518,6 +541,8 @@ function StationDetail() {
           <p className="mt-4 text-xs leading-relaxed text-muted-foreground">
             {isPartner ? (
               `Station data from ${sourceName}.`
+            ) : s.photos ? (
+              "Sent in by the station's staff and approved by ChargeMate."
             ) : s.osmUrl ? (
               <>
                 <a href={s.osmUrl} target="_blank" rel="noopener noreferrer" className="underline">

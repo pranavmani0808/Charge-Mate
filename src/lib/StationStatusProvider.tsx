@@ -3,6 +3,7 @@ import { supabase } from "./supabase";
 import { type StationStatus } from "./types";
 import { ALL_DIRECTORY_STATIONS, type Station } from "./demo-data";
 import { findListing, mergeCatalog } from "./partner-stations";
+import { useOwnerStations } from "./owner-stations";
 import {
   ageStatus,
   fetchAllOcpiStations,
@@ -23,6 +24,7 @@ interface OcpiContextValue {
   ocpiSummaries: Record<string, OcpiStationSummaryDto>;
   providers: OcpiProviderDto[];
   backendOnline: boolean;
+  ownerStationsReady: boolean;
 }
 
 const StatusContext = createContext<StatusMap | null>(null);
@@ -33,6 +35,7 @@ const OcpiContext = createContext<OcpiContextValue>({
   ocpiSummaries: {},
   providers: [],
   backendOnline: false,
+  ownerStationsReady: false,
 });
 
 export const useStationStatus = () => {
@@ -81,6 +84,8 @@ export const StationStatusProvider = ({ children }: { children: ReactNode }) => 
   const [partners, setPartners] = useState<PartnerData>(NO_PARTNERS);
   const [providers, setProviders] = useState<OcpiProviderDto[]>([]);
   const [backendOnline, setBackendOnline] = useState(false);
+
+  const owners = useOwnerStations();
 
   // 1. Partner availability and prices from the ChargeMate OCPI service, refreshed while the page is visible
   useEffect(() => {
@@ -161,11 +166,12 @@ export const StationStatusProvider = ({ children }: { children: ReactNode }) => 
       statusMap: { ...legacyStatus, ...partners.status },
       ocpiStations: partners.stations,
       ocpiSummaries: partners.summaries,
-      catalog: mergeCatalog(partners.stations, ALL_DIRECTORY_STATIONS),
+      catalog: [...owners.stations, ...mergeCatalog(partners.stations, ALL_DIRECTORY_STATIONS)],
+      ownerStationsReady: owners.ready,
       providers,
       backendOnline,
     }),
-    [legacyStatus, partners, providers, backendOnline],
+    [legacyStatus, partners, providers, backendOnline, owners],
   );
 
   return (
