@@ -1,4 +1,4 @@
-import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { Check, Hand, Phone } from "lucide-react";
 import { useState, type FormEvent } from "react";
@@ -6,7 +6,7 @@ import { SignIn } from "@/components/SignIn";
 import { StaffStatus } from "@/components/StaffStatus";
 import { Button } from "@/components/ui/button";
 import { useAccount } from "@/lib/account";
-import { askStation } from "@/lib/account-data";
+import { askStation, myDetails, type DriverDetails } from "@/lib/account-data";
 import { EV_PROFILES, type Station } from "@/lib/demo-data";
 import { logInterest, useStationLive, type StationLive } from "@/lib/station-live";
 import { supabase } from "@/lib/supabase";
@@ -118,7 +118,8 @@ function Ask({ station, live }: { station: Station; live: StationLive }) {
       {open && !sent && (
         <div className="mt-4">
           {account.state === "signed-in" ? (
-            <AskForm
+            <AskWithDetails
+              userId={account.user.id}
               station={station}
               onSent={() => setSent(true)}
               onClose={() => setOpen(false)}
@@ -135,11 +136,27 @@ function Ask({ station, live }: { station: Station; live: StationLive }) {
   );
 }
 
+type AskProps = { station: Station; onSent: () => void; onClose: () => void };
+
+/** Waits for the saved details, so the form opens already filled in. */
+function AskWithDetails({ userId, ...props }: AskProps & { userId: string }) {
+  const details = useQuery({ queryKey: ["my-details", userId], queryFn: myDetails });
+  if (details.isPending)
+    return (
+      <p role="status" className="text-sm text-muted-foreground">
+        Loading your details
+      </p>
+    );
+  return <AskForm {...props} details={details.data ?? null} />;
+}
+
 function AskForm({
   station,
+  details,
   onSent,
   onClose,
 }: {
+  details: DriverDetails | null;
   station: Station;
   onSent: () => void;
   onClose: () => void;
@@ -166,7 +183,6 @@ function AskForm({
     ask.mutate({
       station_id: station.id,
       station_name: station.name.slice(0, 200),
-      driver_name: text("name"),
       car: text("car"),
       connector: text("connector"),
       arrive_at: arrive.toISOString(),
@@ -208,21 +224,11 @@ function AskForm({
         </label>
       )}
       <label className="block text-sm font-medium">
-        Your name
-        <input
-          name="name"
-          required
-          maxLength={40}
-          autoComplete="given-name"
-          className="field-input mt-2"
-        />
-      </label>
-      <label className="block text-sm font-medium">
         Your car
         <input
           name="car"
           maxLength={60}
-          defaultValue={car && car.id !== "custom" ? car.name : ""}
+          defaultValue={details?.car ?? (car && car.id !== "custom" ? car.name : "")}
           className="field-input mt-2"
         />
       </label>
@@ -248,12 +254,13 @@ function AskForm({
           name="phone"
           type="tel"
           autoComplete="tel"
+          defaultValue={details?.phone ?? ""}
           pattern="\+?[0-9 \(\)\-]{7,20}"
           title="7 to 20 digits"
           className="field-input mt-2"
         />
         <span className="mt-1.5 block text-xs font-normal text-muted-foreground">
-          Only this station sees your name and phone, until a day after you arrive.
+          Only this station sees your phone, until a day after you arrive.
         </span>
       </label>
       {ask.error && (

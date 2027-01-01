@@ -3,7 +3,6 @@ import "./lib/error-capture";
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
 import { rateLimit, RATE_LIMIT_CONFIG, getClientIp } from "./lib/rate-limit";
-import { createNonce } from "./lib/csp";
 
 type ServerEntry = {
   fetch: (request: Request, env: unknown, ctx: unknown) => Promise<Response> | Response;
@@ -147,7 +146,9 @@ export default {
             styleSrc,
             "img-src 'self' data: https: https://unpkg.com",
             "font-src 'self' data: https://fonts.gstatic.com https://fonts.googleapis.com",
-            "connect-src 'self' ws: wss: https://*.supabase.co http://localhost:8090 http://127.0.0.1:8090" + API_ORIGINS,
+            "connect-src 'self' https://*.supabase.co" +
+              (isDev ? " ws: wss: http://localhost:8090 http://127.0.0.1:8090" : "") +
+              API_ORIGINS,
             "frame-ancestors 'none'",
             "base-uri 'self'",
             "form-action 'self'",
