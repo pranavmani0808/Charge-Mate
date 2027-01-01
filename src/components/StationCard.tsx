@@ -1,7 +1,8 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowUpRight, MapPin, PlugZap, Zap } from "lucide-react";
+import { ArrowUpRight, MapPin, Navigation, PlugZap, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { connectorLabel, powerLabel, type Station } from "@/lib/demo-data";
+import { brandLabel, directionsUrl } from "@/lib/discovery";
+import { connectorLabel, powerLabel, unknownAmenities, type Station } from "@/lib/demo-data";
 import { useStationStatus } from "@/lib/StationStatusProvider";
 import { formatDistanceToNowStrict, parseISO } from "date-fns";
 import { type AvailabilityStatus, type FreshnessLevel } from "@/lib/types";
@@ -67,12 +68,22 @@ export function StationCard({
     ? formatOcpiTariffLabel(statusInfo.tariff)
     : s.priceLabel;
 
+  const noPrice = /not listed|unavailable/i.test(priceDisplay);
+  const noHours = s.hours === "Hours not listed";
+  const known = [!noPrice && priceDisplay, !noHours && s.hours].filter(Boolean);
+  const missing = [
+    !(isVerified || updatedAt) && "live status",
+    noPrice && "price",
+    noHours && "hours",
+    ...unknownAmenities(s).map((a) => a.toLowerCase()),
+  ].filter(Boolean);
+
   return (
     <article
       className={`flex min-w-0 flex-col rounded-md border bg-card p-5 transition-colors ${selected ? "border-moss ring-1 ring-moss" : "border-border hover:border-sage"}`}
     >
       <div className="flex items-center justify-between gap-2">
-        <span className="text-xs font-medium text-moss">{s.brand}</span>
+        <span className="text-xs font-medium text-moss">{brandLabel(s.brand)}</span>
         <div className="flex items-center gap-1.5">
           {isSimulated && (
             <span className="label-mono rounded bg-amber-500/15 px-1.5 py-0.5 text-[10px] font-semibold text-amber-700 dark:text-amber-300">
@@ -88,8 +99,6 @@ export function StationCard({
             <span className="label-mono font-medium text-primary bg-primary/10 rounded px-1.5 py-0.5 text-xs">
               {distanceKm < 1 ? `${Math.round(distanceKm * 1000)} m away` : `${distanceKm.toFixed(1)} km away`}
             </span>
-          ) : !isVerified ? (
-            <span className="label-mono text-muted-foreground">Listed</span>
           ) : null}
         </div>
       </div>
@@ -125,36 +134,43 @@ export function StationCard({
         </span>
       </div>
 
-      {/* Authoritative EVSE Status & Data Freshness */}
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2">
-          <span
-            className={`inline-block size-2.5 rounded-full ${statusColor[status]}`}
-            aria-label={`Station ${status}`}
-          />
-          {isVerified && statusInfo?.totalEvses !== undefined ? (
-            <span className="text-xs font-medium text-foreground">
-              {statusInfo.availableEvses ?? 0} Free · {statusInfo.occupiedEvses ?? 0} Busy ·{" "}
-              {statusInfo.unavailableEvses ?? 0} Offline
-              {(statusInfo.unknownEvses ?? 0) > 0 ? ` · ${statusInfo.unknownEvses} Unknown` : ""}
+      {/* Live status only when a network reports it; the rest is named once as not known */}
+      {(isVerified || updatedAt) && (
+        <>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <span
+                className={`inline-block size-2.5 rounded-full ${statusColor[status]}`}
+                aria-label={`Station ${status}`}
+              />
+              {isVerified && statusInfo?.totalEvses !== undefined ? (
+                <span className="text-xs font-medium text-foreground">
+                  {statusInfo.availableEvses ?? 0} Free · {statusInfo.occupiedEvses ?? 0} Busy ·{" "}
+                  {statusInfo.unavailableEvses ?? 0} Offline
+                  {(statusInfo.unknownEvses ?? 0) > 0
+                    ? ` · ${statusInfo.unknownEvses} Unknown`
+                    : ""}
+                </span>
+              ) : (
+                <span className="text-xs font-medium text-muted-foreground">
+                  Availability unknown
+                </span>
+              )}
+            </div>
+            <span
+              className={`rounded px-1.5 py-0.5 text-[10px] font-medium ${freshnessBadgeStyle[freshness]}`}
+            >
+              {freshnessLabel[freshness]}
             </span>
-          ) : (
-            <span className="text-xs font-medium text-muted-foreground">Availability unknown</span>
+          </div>
+          {updatedAt && (
+            <p className="mt-2 text-xs text-muted-foreground">
+              Updated {formatDistanceToNowStrict(parseISO(updatedAt))} ago
+            </p>
           )}
-        </div>
-        <span className={`rounded px-1.5 py-0.5 text-[10px] font-medium ${freshnessBadgeStyle[freshness]}`}>
-          {freshnessLabel[freshness]}
-        </span>
-      </div>
-
-      <div className="mt-2 flex flex-wrap justify-between gap-2 text-xs">
-        <span className="text-muted-foreground">
-          {updatedAt
-            ? `Updated ${formatDistanceToNowStrict(parseISO(updatedAt))} ago`
-            : "Live status not reported"}
-        </span>
-        <span className="font-medium text-foreground">{priceDisplay}</span>
-      </div>
+        </>
+      )}
+      {known.length > 0 && <p className="text-xs font-medium">{known.join(" · ")}</p>}
 
       {riders && (
         <p
@@ -166,22 +182,37 @@ export function StationCard({
         </p>
       )}
 
-      <p className="mt-3 text-xs text-muted-foreground">
-        {s.amenities.length > 0
-          ? `Nearby: ${s.amenities
-              .slice(0, 3)
-              .map((a) => a.name)
-              .join(" · ")}`
-          : "Food, tea and restroom: not known"}
-      </p>
+      {s.amenities.length > 0 && (
+        <p className="mt-1 text-xs">
+          Nearby:{" "}
+          {s.amenities
+            .slice(0, 3)
+            .map((a) => a.name)
+            .join(" · ")}
+        </p>
+      )}
+      {missing.length > 0 && (
+        <p className="mt-1 text-xs text-muted-foreground">Not known: {missing.join(", ")}</p>
+      )}
 
       <div className="mt-auto flex items-center justify-between gap-2 pt-4">
         {onRoute ? (
           <span className="text-xs text-muted-foreground">
             km {s.km} · {s.detourKm} km from route
           </span>
+        ) : s.lat && s.lng ? (
+          <Button asChild size="sm" variant="outline">
+            <a
+              href={directionsUrl(s)}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Directions to ${s.name}`}
+            >
+              <Navigation /> Directions
+            </a>
+          </Button>
         ) : (
-          <span className="text-xs text-muted-foreground">{s.hours}</span>
+          <span />
         )}
         {onSelect ? (
           <Button size="sm" variant="ghost" onClick={onSelect}>

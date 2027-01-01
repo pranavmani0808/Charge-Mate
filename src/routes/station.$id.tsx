@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useRouter } from "@tanstack/react-router";
 import { useStationStatus, useOcpiDirectory } from "@/lib/StationStatusProvider";
 import { AvailabilityStatus } from "@/lib/types";
 import { formatDistanceToNowStrict, parseISO } from "date-fns";
@@ -28,10 +28,10 @@ import { RouteMap } from "@/components/RouteMap";
 import { OpenStreetMap } from "@/components/OpenStreetMap";
 import { ALL_DIRECTORY_STATIONS, LOCATION_CHECKS, powerLabel, unknownAmenities } from "@/lib/demo-data";
 import { type Amenity, type AmenityCategory } from "@/lib/types";
-import { pageMeta } from "@/lib/discovery";
+import { brandLabel, directionsUrl, pageMeta } from "@/lib/discovery";
 import { getCpoAppForBrand } from "@/lib/cpo-deeplinks";
 import { StationReviewsSection } from "@/components/StationReviewsSection";
-import { ExternalLink, Smartphone, Cpu } from "lucide-react";
+import { ExternalLink, Smartphone } from "lucide-react";
 import {
   fetchOcpiStationDetail,
   formatOcpiTariffLabel,
@@ -76,10 +76,10 @@ const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
 
 function StationDetail() {
   const { id } = Route.useParams();
+  const router = useRouter();
   const statusMap = useStationStatus();
   const { catalog, ocpiSummaries } = useOcpiDirectory();
   const summary = ocpiSummaries[id];
-  const [directions, setDirections] = useState(false);
   const [ocpiDetail, setOcpiDetail] = useState<OcpiStationDetailDto | null>(null);
 
   useEffect(() => {
@@ -107,7 +107,7 @@ function StationDetail() {
       <main className="mx-auto max-w-7xl px-5 py-16">
         <h1 className="text-2xl font-semibold">Station not found</h1>
         <Button asChild variant="outline" className="mt-5">
-          <Link to="/stations" search={{ q: "", connector: "", power: "", state: "" }}>
+          <Link to="/stations" >
             Back to stations
           </Link>
         </Button>
@@ -117,6 +117,8 @@ function StationDetail() {
   const tariff = ocpiDetail?.station.primaryTariff;
   const isPartner = Boolean(ocpiDetail ?? summary);
   const sourceName = isPartner ? s.brand : s.osmUrl ? "OpenStreetMap" : s.beeRecord ? "BEE (government)" : "Open Charge Map";
+
+  const showFree = s.connectors.some((c) => c.available !== undefined);
 
   // Group amenities by category
   const amenitiesByCategory = s.amenities.reduce<Record<string, Amenity[]>>((acc, amenity) => {
@@ -132,15 +134,20 @@ function StationDetail() {
     <main className="mx-auto w-full max-w-7xl px-5 py-7 md:px-8">
       <Link
         to="/stations"
-        search={{ q: "", connector: "", power: "", state: s.state }}
-        className="inline-flex items-center gap-2 text-xs text-muted-foreground hover:text-moss"
+        onClick={(e) => {
+          // Back to the list or trip the rider came from, with its filters
+          if (e.metaKey || e.ctrlKey || e.shiftKey || !router.history.canGoBack()) return;
+          e.preventDefault();
+          router.history.back();
+        }}
+        className="-my-2 inline-flex items-center gap-2 py-2 text-xs text-muted-foreground hover:text-moss"
       >
         <ArrowLeft className="size-3.5" />
-        Station directory
+        Back
       </Link>
       <div className="mt-6 flex flex-wrap items-start justify-between gap-5 border-b border-border pb-7">
         <div>
-          <p className="text-sm font-medium text-moss">{s.brand}</p>
+          <p className="text-sm font-medium text-moss">{brandLabel(s.brand)}</p>
           <h1 className="mt-2 text-3xl font-semibold">{s.name}</h1>
           <p className="mt-3 flex items-center gap-2 text-sm text-muted-foreground">
             <MapPin className="size-4 shrink-0 text-moss" />
@@ -166,7 +173,19 @@ function StationDetail() {
             </div>
           )}
         </div>
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex w-full flex-wrap items-center gap-3 sm:w-auto sm:flex-col sm:items-end">
+          {s.lat && s.lng && (
+            <Button asChild variant="lime" className="h-11 w-full sm:w-auto">
+              <a
+                href={directionsUrl(s)}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-testid="directions"
+              >
+                <Navigation /> Directions
+              </a>
+            </Button>
+          )}
           {ocpiDetail?.station.availability.simulated || statusInfo?.simulated ? (
             <span className="label-mono rounded-sm border border-amber-500/40 bg-amber-500/15 px-3 py-1.5 text-amber-700 dark:text-amber-300">
               SIMULATED · SANDBOX OCPI
@@ -212,7 +231,7 @@ function StationDetail() {
                   <th className="px-3 py-3 font-medium">Connector</th>
                   <th className="px-3 py-3 font-medium">Power</th>
                   <th className="px-3 py-3 font-medium">Ports</th>
-                  <th className="px-3 py-3 font-medium">Available</th>
+                  {showFree && <th className="px-3 py-3 font-medium">Available</th>}
                 </tr>
               </thead>
               <tbody>
@@ -221,7 +240,7 @@ function StationDetail() {
                     <td className="px-3 py-4 font-medium">{c.type}</td>
                     <td className="px-3 py-4 font-mono">{c.kw ? `${c.kw} kW` : "Unknown"}</td>
                     <td className="px-3 py-4 font-mono">{c.count ?? "Unknown"}</td>
-                    <td className="px-3 py-4">
+                    {showFree && <td className="px-3 py-4">
                       <div className="flex items-center gap-1.5">
                         {c.available !== undefined ? (
                           <>
@@ -238,7 +257,7 @@ function StationDetail() {
                           <span className="text-muted-foreground">—</span>
                         )}
                       </div>
-                    </td>
+                    </td>}
                   </tr>
                 ))}
                 {!s.connectors.length && (
@@ -400,22 +419,6 @@ function StationDetail() {
               </div>
             )}
 
-            {/* Separated Future ML Prediction Placeholder (never fabricates predictions) */}
-            <div className="mt-5 rounded-md border border-dashed border-border bg-muted/30 p-3.5 text-xs">
-              <div className="flex items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-1.5 font-medium text-foreground">
-                  <Cpu className="size-3.5 text-moss" />
-                  Predictive Availability (AI Arrival Forecast)
-                </span>
-                <span className="label-mono rounded bg-muted px-1.5 py-0.5 text-[10px] text-muted-foreground">
-                  {ocpiDetail?.station.availability.mlPrediction?.modelStatus ?? "NOT_DEPLOYED"}
-                </span>
-              </div>
-              <p className="mt-1 text-[11px] text-muted-foreground">
-                No ML prediction active. Historical EVSE status transitions and session records are being stored for upcoming demand and wait-time forecasting.
-              </p>
-            </div>
-
             {/* CPO Direct App Handover & Start Charge */}
             {(() => {
               const cpo = getCpoAppForBrand(s.brand);
@@ -429,32 +432,32 @@ function StationDetail() {
                       </div>
                       <div>
                         <h4 className="text-xs font-semibold text-foreground">
-                          Start & Pay for Charging with {cpo.displayName}
+                          Start and pay with {cpo.displayName}
                         </h4>
                         <p className="text-[11px] text-muted-foreground">
-                          Open the official operator app to scan QR, unlock gun, and pay seamlessly.
+                          Charging starts in the operator’s own app.
                         </p>
                       </div>
                     </div>
-                    <div className="flex items-center gap-2">
+                    <div className="flex flex-wrap items-center gap-2">
                       {cpo.playStoreUrl && (
-                        <Button asChild size="sm" variant="outline" className="h-7 text-xs gap-1">
+                        <Button asChild size="sm" variant="outline" className="gap-1">
                           <a href={cpo.playStoreUrl} target="_blank" rel="noopener noreferrer">
-                            Android App <ExternalLink className="size-3" />
+                            Android app <ExternalLink className="size-3" />
                           </a>
                         </Button>
                       )}
                       {cpo.iosAppStoreUrl && (
-                        <Button asChild size="sm" variant="outline" className="h-7 text-xs gap-1">
+                        <Button asChild size="sm" variant="outline" className="gap-1">
                           <a href={cpo.iosAppStoreUrl} target="_blank" rel="noopener noreferrer">
-                            iOS App <ExternalLink className="size-3" />
+                            iPhone app <ExternalLink className="size-3" />
                           </a>
                         </Button>
                       )}
                       {cpo.webUrl && (
-                        <Button asChild size="sm" variant="lime" className="h-7 text-xs gap-1">
+                        <Button asChild size="sm" variant="lime" className="gap-1">
                           <a href={cpo.webUrl} target="_blank" rel="noopener noreferrer">
-                            CPO Portal <ArrowRight className="size-3" />
+                            Website <ArrowRight className="size-3" />
                           </a>
                         </Button>
                       )}
@@ -475,13 +478,13 @@ function StationDetail() {
               <OpenStreetMap
                 stations={[s]}
                 selectedId={s.id}
-                onSelect={() => setDirections(true)}
+                onSelect={() => {}}
               />
             ) : (
               <RouteMap
                 stations={[s]}
                 selectedId={s.id}
-                onSelect={() => setDirections(true)}
+                onSelect={() => {}}
               />
             )}
           </div>
@@ -490,41 +493,13 @@ function StationDetail() {
             <p className="mt-2 text-sm text-muted-foreground">
               {[s.town, s.state].filter(Boolean).join(" · ")}
             </p>
-            <Button
-              className="mt-5 w-full"
-              variant="lime"
-              data-testid="toggle-directions-btn"
-              onClick={() => setDirections((prev) => !prev)}
-            >
-              <Navigation />
-              {directions ? "Hide directions preview" : "Directions"}
-            </Button>
-            {directions && (
-              <div role="status" className="mt-4 border-l-2 border-moss bg-accent p-4 text-sm">
-                <p className="font-semibold">Directions & Location</p>
-                <p className="mt-2 text-xs leading-relaxed">
-                  {s.address ? s.address : `Located in ${[s.town, s.state].filter(Boolean).join(", ")}.`}
-                  {s.lat && s.lng && (
-                    <span className="block mt-1 font-mono text-[11px] text-muted-foreground">
-                      Coordinates: {s.lat.toFixed(5)}, {s.lng.toFixed(5)}
-                    </span>
-                  )}
-                </p>
-                {s.lat && s.lng && (
-                  <Button asChild variant="outline" size="sm" className="mt-3">
-                    <a
-                      href={`https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lng}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5"
-                    >
-                      <Navigation className="size-3.5" />
-                      Open in Google Maps
-                      <ArrowRight className="size-3.5" />
-                    </a>
-                  </Button>
-                )}
-              </div>
+            {s.lat && s.lng && (
+              <Button asChild className="mt-5 w-full" variant="lime">
+                <a href={directionsUrl(s)} target="_blank" rel="noopener noreferrer">
+                  <Navigation />
+                  Open in Google Maps
+                </a>
+              </Button>
             )}
           </div>
           <p className="mt-4 text-xs leading-relaxed text-muted-foreground">

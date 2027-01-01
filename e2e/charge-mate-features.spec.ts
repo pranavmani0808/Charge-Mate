@@ -71,7 +71,7 @@ test.describe('ChargeMate Core 9 Features Test Suite', () => {
     await page.goto('/planner?from=Chennai&to=Coimbatore');
     await page.waitForLoadState('networkidle');
     
-    const exportBtn = page.getByRole('link', { name: /Export to Google Maps/i });
+    const exportBtn = page.getByRole('link', { name: /Open in Google Maps/i });
     await expect(exportBtn).toBeVisible();
     
     const href = await exportBtn.getAttribute('href');
@@ -90,13 +90,13 @@ test.describe('ChargeMate Core 9 Features Test Suite', () => {
     await page.goto('/planner?from=Chennai&to=Madurai');
     await page.waitForLoadState('networkidle');
 
-    const startNavBtn = page.getByRole('button', { name: /Start In-App Navigation/i });
+    const startNavBtn = page.getByRole('button', { name: /Start navigation here/i });
     await expect(startNavBtn).toBeVisible();
     await startNavBtn.click();
 
     // Verify in-app navigation mode activated
     await expect(page.getByText('Live GPS Tracking Active')).toBeVisible();
-    await expect(page.getByRole('button', { name: 'Stop Navigation' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Stop Navigation', exact: true })).toBeVisible();
   });
 
   // Feature 7: Interactive OpenStreetMap with Station Markers
@@ -104,7 +104,7 @@ test.describe('ChargeMate Core 9 Features Test Suite', () => {
     await page.goto('/planner?from=Chennai&to=Madurai');
 
     // Verify OpenStreetMap engine switch button and active banner
-    await expect(page.getByRole('button', { name: 'OpenStreetMap' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Map', exact: true })).toBeVisible();
     await expect(page.getByText('Route on real roads')).toBeVisible();
   });
 
@@ -128,7 +128,7 @@ test.describe('ChargeMate Core 9 Features Test Suite', () => {
     }).toPass({ timeout: 5000 });
 
     // Geolocation trigger button
-    const nearBtn = page.getByRole('button', { name: /Sort by nearest|Near my location/i });
+    const nearBtn = page.getByRole('button', { name: /Nearest to me/i });
     await expect(nearBtn).toBeVisible();
   });
 
@@ -140,16 +140,10 @@ test.describe('ChargeMate Core 9 Features Test Suite', () => {
     await expect(page.locator('h1')).toContainText('JC Residency Madurai');
     await expect(page.getByRole('definition').filter({ hasText: 'kW' })).toBeVisible();
     
-    // Click Directions button once React hydration completes
-    const directionsBtn = page.getByTestId('toggle-directions-btn');
-    await expect(directionsBtn).toBeVisible();
-    await expect(async () => {
-      await directionsBtn.click();
-      await expect(page.getByRole('link', { name: /Open in Google Maps/i })).toBeVisible({ timeout: 500 });
-    }).toPass({ timeout: 5000 });
-
-    const gmapsLink = page.getByRole('link', { name: /Open in Google Maps/i });
-    const href = await gmapsLink.getAttribute('href');
+    // One tap, near the top of the page
+    const directions = page.getByTestId('directions');
+    await expect(directions).toBeInViewport();
+    const href = await directions.getAttribute('href');
     expect(href).toContain('https://www.google.com/maps/dir/?api=1&destination=');
   });
 
@@ -198,7 +192,6 @@ test.describe('ChargeMate Core 9 Features Test Suite', () => {
     await expect(page.getByText('SIMULATED · SANDBOX OCPI')).toBeVisible();
     await expect(page.getByText(/Operator-Reported EVSE Bays \(3\)/)).toBeVisible();
     await expect(page.getByText('BAY-A1')).toBeVisible();
-    await expect(page.getByText('NOT_DEPLOYED')).toBeVisible();
   });
 
   // Feature 12: Trips anywhere in India, and honest answers when there is no plan
@@ -249,6 +242,61 @@ test.describe('ChargeMate Core 9 Features Test Suite', () => {
       expect(await alert.getByTestId('reachable').count()).toBeGreaterThanOrEqual(4);
     });
   }
+
+  // Feature 15: Filters, trips and location survive moving between screens
+  test('15. Back from a station keeps the filters', async ({ page }) => {
+    await page.goto('/');
+    await page.waitForLoadState('networkidle'); // typing before hydration is lost
+    await page.getByRole('link', { name: 'CCS2' }).click();
+    await expect(page.getByRole('button', { name: 'Remove filter CCS2' })).toBeVisible();
+    await page.getByLabel('Find a station').pressSequentially('madurai');
+    await expect(page).toHaveURL(/q=madurai/);
+    await expect(page.getByLabel('Find a station')).toHaveValue('madurai');
+    const count = await page.locator('article').count();
+    await page.locator('article a').first().click();
+    await expect(page).toHaveURL(/\/station\//);
+    await page.getByRole('link', { name: 'Back', exact: true }).click();
+    await expect(page.getByLabel('Find a station')).toHaveValue('madurai');
+    await expect(page.locator('article')).toHaveCount(count);
+    // The menu link starts afresh
+    await page.getByRole('link', { name: 'Stations', exact: true }).click();
+    await expect(page.getByLabel('Find a station')).toHaveValue('');
+  });
+
+  test('16. A planned trip is kept after looking at a stop', async ({ page }) => {
+    await page.goto('/planner?from=Chennai&to=Madurai');
+    await expect(page.getByText('Trip distance')).toBeVisible();
+    await page.getByLabel('Destination', { exact: true }).fill('Salem');
+    await page.getByLabel('Driving range').fill('250');
+    await page.getByRole('button', { name: /Find charging stops/ }).click();
+    await expect(page.getByRole('heading', { name: 'Chennai → Salem' })).toBeVisible();
+    await page.getByRole('region', { name: 'Your plan' }).getByRole('link').first().click();
+    await page.getByRole('link', { name: 'Back', exact: true }).click();
+    await expect(page.getByRole('heading', { name: 'Chennai → Salem' })).toBeVisible();
+    await expect(page.getByLabel('Driving range')).toHaveValue('250');
+  });
+
+  test('17. Nearby chargers sorts by distance, and a blocked location says so', async ({ page, context }) => {
+    await page.goto('/');
+    await page.getByRole('link', { name: 'Nearby chargers' }).click();
+    await expect(page.getByText(/Location is blocked/)).toBeVisible();
+
+    await context.grantPermissions(['geolocation']);
+    await context.setGeolocation({ latitude: 9.9252, longitude: 78.1198 });
+    await page.getByRole('button', { name: 'Nearest to me' }).click();
+    await expect(page.locator('article').first()).toContainText(/m away/);
+    // The same location fills in the start of a trip without asking again
+    await page.getByRole('link', { name: 'Trip planner' }).click();
+    await page.getByRole('button', { name: 'Use my location' }).click();
+    await expect(page.getByLabel('Origin', { exact: true })).toHaveValue(/Madurai/);
+  });
+
+  test('18. The stations page has a map view', async ({ page }) => {
+    await page.goto('/stations?city=Madurai&view=map');
+    await page.waitForTimeout(1500);
+    await expect(page.getByText('Tap a dot to see the station.')).toBeVisible();
+    await expect(page.locator('canvas').first()).toBeVisible();
+  });
 
   test('14. No alert when the battery covers the trip', async ({ page }) => {
     await page.goto('/planner?from=Chennai&to=Madurai');

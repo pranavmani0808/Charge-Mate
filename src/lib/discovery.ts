@@ -82,6 +82,26 @@ export const OPERATORS = byCount(ALL_DIRECTORY_STATIONS.map((s) => s.brand))
   .filter(([brand, n]) => n > 1 && !/unknown|not listed|business owner/i.test(brand))
   .map(([brand]) => brand);
 
+/** A network name as riders know it, without the country tags some listings add. */
+export const brandLabel = (brand: string) =>
+  /unknown/i.test(brand) ? "Operator not listed" : brand.replace(/ \((India|IN)\)$/, "");
+
+/** Opens the rider's own maps app or Google Maps with the charger as the destination. */
+export const directionsUrl = (s: Pick<Station, "lat" | "lng">) =>
+  `https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lng}`;
+
+/** Town of the closest listed station, for turning a GPS position into a name. */
+export const nearestTown = (lat: number, lng: number) => {
+  let best = "";
+  let bestKm = Infinity;
+  for (const s of ALL_DIRECTORY_STATIONS) {
+    if (!s.lat || !s.lng) continue;
+    const km = haversineDistance(lat, lng, s.lat, s.lng);
+    if (km < bestKm) [best, bestKm] = [townOf(s), km];
+  }
+  return best;
+};
+
 // Listings often name a suburb, so a city also covers stations close to its centre.
 export const CITY_RADIUS_KM = 15;
 const CITY_CENTRES = new Map<string, { lat: number; lng: number }>();

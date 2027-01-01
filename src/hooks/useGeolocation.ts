@@ -1,104 +1,85 @@
-import { useState, useEffect } from 'react';
+import { useSyncExternalStore } from "react";
+
+/** A town the rider picked to measure distances from, when they do not share their location. */
+export interface PickedPlace {
+  name: string;
+  lat: number;
+  lng: number;
+}
+
+interface LocationState {
+  /** The device's own position, never a picked town */
+  position: GeolocationPosition | null;
+  error: string | null;
+  enabled: boolean;
+  place: PickedPlace | null;
+}
+
+const INITIAL: LocationState = { position: null, error: null, enabled: false, place: null };
+let state = INITIAL;
+let watchId: number | null = null;
+const listeners = new Set<() => void>();
+
+const update = (change: Partial<LocationState>) => {
+  state = { ...state, ...change };
+  listeners.forEach((l) => l());
+};
+const stopWatching = () => {
+  if (watchId !== null) navigator.geolocation.clearWatch(watchId);
+  watchId = null;
+};
+const subscribe = (listener: () => void) => {
+  listeners.add(listener);
+  return () => {
+    listeners.delete(listener);
+    // Nobody on screen uses the location any more, so stop the GPS
+    if (!listeners.size) {
+      stopWatching();
+      state = { ...state, enabled: false };
+    }
+  };
+};
+
+/** Asks for permission and starts tracking. Call it from a button, never on page load. */
+const request = () => {
+  if (typeof navigator === "undefined" || !navigator.geolocation) {
+    update({ error: "This browser cannot share your location." });
+    return;
+  }
+  update({ error: null, enabled: true, place: null });
+  if (watchId !== null) return;
+  watchId = navigator.geolocation.watchPosition(
+    (position) => update({ position, error: null }),
+    (e) => {
+      // A short signal loss while driving keeps the last position and keeps trying
+      if (state.position && e.code !== e.PERMISSION_DENIED) return;
+      stopWatching();
+      update({
+        enabled: false,
+        position: null,
+        error:
+          e.code === e.PERMISSION_DENIED
+            ? "Location is blocked. Allow it for this site in your browser settings."
+            : "Could not find your location. Try again in a moment.",
+      });
+    },
+    { enableHighAccuracy: true, maximumAge: 30_000, timeout: 10_000 },
+  );
+};
+
+const pickPlace = (place: PickedPlace | null) => update({ place, error: null });
 
 /**
- * Geolocation hook that respects privacy.
- * Call `request()` (e.g. on a button click) to ask for permission and start tracking.
- * The hook never persists the location; it stays in memory only.
+ * The rider's location, shared by every screen so it is asked for once.
+ * It stays in memory only and is never saved.
  */
 export function useGeolocation() {
-  const [position, setPosition] = useState<GeolocationPosition | null>(() => {
-    if (typeof window !== "undefined") {
-      const savedMock = localStorage.getItem("chargemate_mock_location");
-      if (savedMock) {
-        try {
-          const parsed = JSON.parse(savedMock);
-          return {
-            coords: {
-              latitude: parsed.latitude,
-              longitude: parsed.longitude,
-              altitude: null,
-              accuracy: 10,
-              altitudeAccuracy: null,
-              heading: null,
-              speed: null,
-            },
-            timestamp: Date.now(),
-          } as GeolocationPosition;
-        } catch {
-          // ignore
-        }
-      }
-    }
-    return null;
-  });
-  const [error, setError] = useState<string | null>(null);
-  const [enabled, setEnabled] = useState(false);
-
-  useEffect(() => {
-    if (!enabled) return;
-    if (!navigator.geolocation) {
-      setError('Geolocation not supported by this browser.');
-      return;
-    }
-
-    const onSuccess = (pos: GeolocationPosition) => {
-      setPosition(pos);
-      setError(null);
-    };
-    const onError = (e: GeolocationPositionError) => {
-      setEnabled(false);
-      switch (e.code) {
-        case e.PERMISSION_DENIED:
-          setError('Location permission denied in browser.');
-          break;
-        case e.POSITION_UNAVAILABLE:
-          setError('Location unavailable.');
-          break;
-        case e.TIMEOUT:
-          setError('Location request timed out.');
-          break;
-        default:
-          setError('Unknown location error.');
-      }
-    };
-
-    const watchId = navigator.geolocation.watchPosition(onSuccess, onError, {
-      enableHighAccuracy: true,
-      maximumAge: 30_000,
-      timeout: 10_000,
-    });
-
-    return () => navigator.geolocation.clearWatch(watchId);
-  }, [enabled]);
-
-  // Set mock / manual city position (e.g. Chennai, Coimbatore, Madurai)
-  const setSimulatedCity = (cityName: string, lat: number, lng: number) => {
-    const mockPos = {
-      coords: {
-        latitude: lat,
-        longitude: lng,
-        altitude: null,
-        accuracy: 10,
-        altitudeAccuracy: null,
-        heading: null,
-        speed: null,
-      },
-      timestamp: Date.now(),
-    } as GeolocationPosition;
-    setPosition(mockPos);
-    setError(null);
-    if (typeof window !== "undefined") {
-      localStorage.setItem("chargemate_mock_location", JSON.stringify({ latitude: lat, longitude: lng, cityName }));
-    }
-  };
-
-  // Explicit request to start tracking – called from UI
-  const request = () => {
-    setError(null);
-    setEnabled(true);
-  };
-
-  return { position, error, enabled, request, setSimulatedCity };
+  const current = useSyncExternalStore(
+    subscribe,
+    () => state,
+    () => INITIAL,
+  );
+  return { ...current, request, pickPlace };
 }
 
 /**

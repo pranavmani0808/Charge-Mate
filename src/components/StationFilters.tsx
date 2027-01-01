@@ -1,6 +1,6 @@
-import { Search, SlidersHorizontal } from "lucide-react";
+import { SlidersHorizontal } from "lucide-react";
 import { BREAK_AMENITIES, CONNECTORS, POWER_TIERS } from "@/lib/demo-data";
-import { emptyFilters, citiesIn, OPERATORS, STATE_COUNTS, type StationFilters as Filters } from "@/lib/discovery";
+import { brandLabel, emptyFilters, citiesIn, OPERATORS, STATE_COUNTS, type StationFilters as Filters } from "@/lib/discovery";
 import { useOcpiDirectory } from "@/lib/StationStatusProvider";
 import { Button } from "@/components/ui/button";
 
@@ -19,7 +19,9 @@ export function StationFilters({
   onChange: (f: Filters) => void;
   compact?: boolean;
 }) {
-  const { providers } = useOcpiDirectory();
+  const { providers, statusMap } = useOcpiDirectory();
+  // Without a connected network this filter could only ever give an empty list
+  const hasLiveData = value.available || Object.values(statusMap).some((s) => s.availabilityVerified);
   const dynamicBrands = Array.from(
     new Set([...OPERATORS, ...providers.map((p) => p.providerName)]),
   );
@@ -32,23 +34,11 @@ export function StationFilters({
           <SlidersHorizontal className="size-4" />
           Filters
         </h2>
-        <Button variant="ghost" size="sm" onClick={() => onChange({ ...emptyFilters })}>
+        <Button variant="ghost" size="sm" onClick={() => onChange({ ...emptyFilters, query: value.query })}>
           Reset
         </Button>
       </div>
-      {!compact && (
-        <label className="relative block">
-          <Search className="absolute left-3 top-3.5 size-4 text-muted-foreground" />
-          <input
-            aria-label="Search stations"
-            className="field-input pl-9"
-            placeholder="Station, city or operator"
-            value={value.query}
-            onChange={(e) => set("query", e.target.value)}
-          />
-        </label>
-      )}
-      <div className={compact ? "grid gap-3 sm:grid-cols-4" : "space-y-4"}>
+      <div className={compact ? "grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5" : "space-y-4"}>
         {[
           { key: "brand", label: "Operator", options: dynamicBrands },
           ...(!compact
@@ -83,7 +73,9 @@ export function StationFilters({
                 {key === "city"
                   ? "All cities / areas"
                   : key === "maxPrice"
-                    ? "Any price"
+                    ? "Any, or not listed"
+                    : key === "power"
+                      ? "Any power"
                     : key === "amenity"
                       ? "Any, or unknown"
                     : `All ${label.toLowerCase()}s`}
@@ -96,6 +88,8 @@ export function StationFilters({
                       ? PRICE_TIERS.find((t) => t.id === o)?.label
                       : key === "amenity"
                         ? `${BREAK_AMENITIES.find((a) => a.category === o)?.label} within 200 m`
+                      : key === "brand"
+                        ? brandLabel(o)
                       : o}
                 </option>
               ))}
@@ -104,21 +98,23 @@ export function StationFilters({
         ))}
       </div>
       <div className="flex flex-wrap gap-x-5 gap-y-3 text-xs">
-        <label className="flex items-center gap-2">
-          <input
-            type="checkbox"
-            checked={value.available}
-            onChange={(e) => set("available", e.target.checked)}
-            className="accent-moss"
-          />
-          Available chargers
-        </label>
-        <label className="flex items-center gap-2">
+        {hasLiveData && (
+          <label className="flex items-center gap-2 pointer-coarse:min-h-10">
+            <input
+              type="checkbox"
+              checked={value.available}
+              onChange={(e) => set("available", e.target.checked)}
+              className="size-4 accent-moss"
+            />
+            Available chargers
+          </label>
+        )}
+        <label className="flex items-center gap-2 pointer-coarse:min-h-10">
           <input
             type="checkbox"
             checked={value.open}
             onChange={(e) => set("open", e.target.checked)}
-            className="accent-moss"
+            className="size-4 accent-moss"
           />
           Open now
         </label>

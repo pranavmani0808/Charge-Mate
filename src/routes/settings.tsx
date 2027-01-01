@@ -4,25 +4,21 @@ import {
   Settings,
   CarFront,
   BatteryCharging,
-  Sliders,
   Map,
-  Volume2,
   RotateCcw,
   Check,
   ArrowLeft,
-  Shield,
-  Zap,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useUserSettings } from "@/lib/UserSettingsProvider";
-import { EV_PROFILES, BRANDS, CONNECTORS } from "@/lib/demo-data";
+import { EV_PROFILES } from "@/lib/demo-data";
 import { pageMeta } from "@/lib/discovery";
 
 export const Route = createFileRoute("/settings")({
   head: () =>
     pageMeta(
       "User Settings",
-      "Configure your default EV model, battery buffers, map engine preference, and preferred charging networks."
+      "Set your car, battery reserve and map view for the trip planner."
     ),
   component: SettingsPage,
 });
@@ -55,24 +51,6 @@ function SettingsPage() {
     setTimeout(() => setSavedNotice(false), 2500);
   };
 
-  const toggleConnector = (connector: string) => {
-    const exists = settings.preferredConnectors.includes(connector);
-    const updated = exists
-      ? settings.preferredConnectors.filter((c) => c !== connector)
-      : [...settings.preferredConnectors, connector];
-    updateSettings({ preferredConnectors: updated });
-    triggerSaveNotice();
-  };
-
-  const toggleOperator = (op: string) => {
-    const exists = settings.preferredOperators.includes(op);
-    const updated = exists
-      ? settings.preferredOperators.filter((o) => o !== op)
-      : [...settings.preferredOperators, op];
-    updateSettings({ preferredOperators: updated });
-    triggerSaveNotice();
-  };
-
   return (
     <main className="mx-auto w-full max-w-5xl px-5 pb-16 pt-8 md:px-8">
       {/* Header */}
@@ -90,12 +68,15 @@ function SettingsPage() {
             User Settings
           </h1>
           <p className="mt-1 text-sm text-muted-foreground">
-            Personalize your EV specs, highway charging reserves, and map preferences.
+            Your car and charging habits, used by the trip planner. Saved on this device.
           </p>
         </div>
         <div className="flex items-center gap-3">
           {savedNotice && (
-            <span className="flex items-center gap-1.5 rounded-sm bg-moss/10 px-2.5 py-1 text-xs font-medium text-moss animate-in fade-in">
+            <span
+              role="status"
+              className="fixed bottom-4 left-1/2 z-50 flex -translate-x-1/2 items-center gap-1.5 rounded-md bg-primary px-4 py-2.5 text-sm font-medium text-primary-foreground shadow-lg"
+            >
               <Check className="size-3.5" /> Saved to browser
             </span>
           )}
@@ -118,20 +99,20 @@ function SettingsPage() {
 
       <div className="space-y-8">
         {/* Section 1: Vehicle Details & Technical Specifications */}
-        <section className="rounded-lg border border-border bg-card p-6 shadow-xs">
+        <section className="rounded-lg border border-border bg-card p-4 shadow-xs sm:p-6">
           <div className="flex items-center gap-2.5 border-b border-border pb-3">
-            <CarFront className="size-5 text-moss" />
+            <CarFront className="size-5 shrink-0 text-moss" />
             <div>
-              <h2 className="font-semibold text-base">Your Vehicle Details & Specifications</h2>
+              <h2 className="font-semibold text-base">Your car</h2>
               <p className="text-xs text-muted-foreground">
-                These specs calibrate charging curve speeds, battery consumption, and highway stop timings.
+                Used to work out your charging stops and how long they take.
               </p>
             </div>
           </div>
 
-          <div className="mt-5 grid gap-5 sm:grid-cols-3">
-            <div className="sm:col-span-2">
-              <label className="block text-xs font-medium">Select EV Model Preset</label>
+          <div className="mt-5">
+            <div>
+              <label className="block text-xs font-medium">Car model</label>
               <select
                 aria-label="Default EV Model"
                 className="field-input mt-2"
@@ -146,41 +127,9 @@ function SettingsPage() {
               </select>
             </div>
 
-            <div>
-              <label className="block text-xs font-medium">Model Year</label>
-              <input
-                aria-label="Vehicle Year"
-                type="number"
-                min="2018"
-                max="2026"
-                className="field-input mt-2"
-                value={settings.vehicleYear}
-                onChange={(e) => {
-                  updateSettings({ vehicleYear: Number(e.target.value) });
-                  triggerSaveNotice();
-                }}
-              />
-            </div>
           </div>
 
-          <div className="mt-5 grid gap-5 sm:grid-cols-4 border-t border-border pt-5">
-            <div>
-              <label className="block text-xs font-medium">Battery Pack (kWh)</label>
-              <input
-                aria-label="Battery Pack Capacity"
-                type="number"
-                step="0.1"
-                min="15"
-                max="150"
-                className="field-input mt-1.5"
-                value={settings.batteryCapacityKwh}
-                onChange={(e) => {
-                  updateSettings({ batteryCapacityKwh: Number(e.target.value) });
-                  triggerSaveNotice();
-                }}
-              />
-            </div>
-
+          <div className="mt-5 grid gap-5 sm:grid-cols-3 border-t border-border pt-5">
             <div>
               <label className="block text-xs font-medium">Usable Battery (kWh)</label>
               <input
@@ -251,41 +200,21 @@ function SettingsPage() {
                 }}
               />
               <p className="mt-1 text-[11px] text-muted-foreground">
-                Actual verified highway range with highway speeds (80–100 km/h).
+                What you really get on the highway at 80–100 km/h.
               </p>
             </div>
 
-            <div>
-              <label className="block text-xs font-medium">
-                Highway Consumption (Wh / km)
-              </label>
-              <input
-                aria-label="Energy Consumption Efficiency"
-                type="number"
-                min="90"
-                max="260"
-                className="field-input mt-1.5"
-                value={settings.efficiencyWhPerKm}
-                onChange={(e) => {
-                  updateSettings({ efficiencyWhPerKm: Number(e.target.value) });
-                  triggerSaveNotice();
-                }}
-              />
-              <p className="mt-1 text-[11px] text-muted-foreground">
-                e.g. 132 Wh/km (~7.5 km/kWh). Used to calculate exact remaining battery % at arrival.
-              </p>
-            </div>
           </div>
         </section>
 
         {/* Section 2: Route Calculation & Highway Driving Style */}
-        <section className="rounded-lg border border-border bg-card p-6 shadow-xs">
+        <section className="rounded-lg border border-border bg-card p-4 shadow-xs sm:p-6">
           <div className="flex items-center gap-2.5 border-b border-border pb-3">
-            <BatteryCharging className="size-5 text-moss" />
+            <BatteryCharging className="size-5 shrink-0 text-moss" />
             <div>
-              <h2 className="font-semibold text-base">Route Calculation & Driving Style</h2>
+              <h2 className="font-semibold text-base">Battery on a trip</h2>
               <p className="text-xs text-muted-foreground">
-                Parameters that determine when the planner recommends pulling over for a charging stop.
+                Decides when the planner tells you to stop and charge.
               </p>
             </div>
           </div>
@@ -302,6 +231,7 @@ function SettingsPage() {
                 max="100"
                 step="5"
                 className="mt-3 w-full accent-moss cursor-pointer"
+                aria-label="Default departure battery"
                 value={settings.defaultStartingBattery}
                 onChange={(e) => {
                   updateSettings({ defaultStartingBattery: Number(e.target.value) });
@@ -324,6 +254,7 @@ function SettingsPage() {
                 max="30"
                 step="5"
                 className="mt-3 w-full accent-moss cursor-pointer"
+                aria-label="Minimum safety reserve"
                 value={settings.batteryReservePercent}
                 onChange={(e) => {
                   updateSettings({ batteryReservePercent: Number(e.target.value) });
@@ -346,6 +277,7 @@ function SettingsPage() {
                 max="100"
                 step="5"
                 className="mt-3 w-full accent-moss cursor-pointer"
+                aria-label="Target charge at stops"
                 value={settings.targetChargeAtStopsPercent}
                 onChange={(e) => {
                   updateSettings({ targetChargeAtStopsPercent: Number(e.target.value) });
@@ -358,58 +290,23 @@ function SettingsPage() {
             </div>
           </div>
 
-          <div className="mt-6 grid gap-5 sm:grid-cols-2 border-t border-border pt-5">
-            <div>
-              <label className="block text-xs font-medium">Driving Style / Speed</label>
-              <select
-                aria-label="Driving Style"
-                className="field-input mt-2"
-                value={settings.drivingStyle}
-                onChange={(e) => {
-                  updateSettings({ drivingStyle: e.target.value as any });
-                  triggerSaveNotice();
-                }}
-              >
-                <option value="efficient">Eco / 80 km/h (Longest highway range)</option>
-                <option value="normal">Balanced / 90–100 km/h (Standard)</option>
-                <option value="spirited">Expressway / 110+ km/h (Higher consumption)</option>
-              </select>
-            </div>
-
-            <div>
-              <label className="block text-xs font-medium">Air Conditioning / Climate</label>
-              <select
-                aria-label="AC Usage"
-                className="field-input mt-2"
-                value={settings.acUsage}
-                onChange={(e) => {
-                  updateSettings({ acUsage: e.target.value as any });
-                  triggerSaveNotice();
-                }}
-              >
-                <option value="always_on">Always On (Tamil Nadu summer comfort, ~10% impact)</option>
-                <option value="moderate">Moderate / Auto 24°C</option>
-                <option value="off">Off / Fan only</option>
-              </select>
-            </div>
-          </div>
         </section>
 
         {/* Section 3: Map & Navigation Preferences */}
-        <section className="rounded-lg border border-border bg-card p-6 shadow-xs">
+        <section className="rounded-lg border border-border bg-card p-4 shadow-xs sm:p-6">
           <div className="flex items-center gap-2.5 border-b border-border pb-3">
-            <Map className="size-5 text-moss" />
+            <Map className="size-5 shrink-0 text-moss" />
             <div>
-              <h2 className="font-semibold text-base">Map & Navigation Engine</h2>
+              <h2 className="font-semibold text-base">Map</h2>
               <p className="text-xs text-muted-foreground">
-                Choose the visual style and navigation preferences across corridors.
+                How the trip planner draws your route.
               </p>
             </div>
           </div>
 
           <div className="mt-5 grid gap-5 sm:grid-cols-2">
             <div>
-              <label className="block text-xs font-medium">Preferred Map Engine</label>
+              <label className="block text-xs font-medium">Show trips as</label>
               <div className="mt-2 flex gap-3">
                 <Button
                   type="button"
@@ -421,7 +318,7 @@ function SettingsPage() {
                   }}
                   className="flex-1 text-xs"
                 >
-                  Live OpenStreetMap
+                  Map
                 </Button>
                 <Button
                   type="button"
@@ -433,91 +330,14 @@ function SettingsPage() {
                   }}
                   className="flex-1 text-xs"
                 >
-                  Schematic Route Map
+                  Diagram
                 </Button>
               </div>
             </div>
 
-            <div className="flex items-center justify-between border-t border-border pt-4 sm:border-t-0 sm:pt-0">
-              <div>
-                <p className="text-xs font-medium flex items-center gap-1.5">
-                  <Volume2 className="size-3.5 text-moss" /> Audio Navigation Cues
-                </p>
-                <p className="text-[11px] text-muted-foreground mt-0.5">
-                  Chime alerts when approaching planned charging stops.
-                </p>
-              </div>
-              <input
-                type="checkbox"
-                checked={settings.enableAudioNavigationAlerts}
-                onChange={(e) => {
-                  updateSettings({ enableAudioNavigationAlerts: e.target.checked });
-                  triggerSaveNotice();
-                }}
-                className="size-4 accent-moss cursor-pointer"
-              />
-            </div>
           </div>
         </section>
 
-        {/* Section 4: Preferred Operators & Plugs */}
-        <section className="rounded-lg border border-border bg-card p-6 shadow-xs">
-          <div className="flex items-center gap-2.5 border-b border-border pb-3">
-            <Sliders className="size-5 text-moss" />
-            <div>
-              <h2 className="font-semibold text-base">Network & Connector Preferences</h2>
-              <p className="text-xs text-muted-foreground">
-                Highlight and prioritize stations supporting your vehicle standards.
-              </p>
-            </div>
-          </div>
-
-          <div className="mt-5 space-y-4">
-            <div>
-              <label className="block text-xs font-medium mb-2">Connectors Supported</label>
-              <div className="flex flex-wrap gap-2">
-                {CONNECTORS.map((c) => {
-                  const active = settings.preferredConnectors.includes(c);
-                  return (
-                    <Button
-                      key={c}
-                      type="button"
-                      size="sm"
-                      variant={active ? "secondary" : "outline"}
-                      onClick={() => toggleConnector(c)}
-                      className="text-xs"
-                    >
-                      {active && <Check className="mr-1.5 size-3 text-moss" />}
-                      {c}
-                    </Button>
-                  );
-                })}
-              </div>
-            </div>
-
-            <div className="border-t border-border pt-4">
-              <label className="block text-xs font-medium mb-2">Preferred CPO Brands</label>
-              <div className="flex flex-wrap gap-2">
-                {BRANDS.map((b) => {
-                  const active = settings.preferredOperators.includes(b);
-                  return (
-                    <Button
-                      key={b}
-                      type="button"
-                      size="sm"
-                      variant={active ? "secondary" : "outline"}
-                      onClick={() => toggleOperator(b)}
-                      className="text-xs"
-                    >
-                      {active && <Check className="mr-1.5 size-3 text-moss" />}
-                      {b}
-                    </Button>
-                  );
-                })}
-              </div>
-            </div>
-          </div>
-        </section>
       </div>
     </main>
   );
