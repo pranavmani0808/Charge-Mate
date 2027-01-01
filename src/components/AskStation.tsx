@@ -6,7 +6,7 @@ import { SignIn } from "@/components/SignIn";
 import { StaffStatus } from "@/components/StaffStatus";
 import { Button } from "@/components/ui/button";
 import { useAccount } from "@/lib/account";
-import { askStation, myDetails, type DriverDetails } from "@/lib/account-data";
+import { askStation, isAdmin, myDetails, type DriverDetails } from "@/lib/account-data";
 import { EV_PROFILES, type Station } from "@/lib/demo-data";
 import { logInterest, useStationLive, type StationLive } from "@/lib/station-live";
 import { supabase } from "@/lib/supabase";
@@ -85,9 +85,8 @@ function Ask({ station, live }: { station: Station; live: StationLive }) {
     <>
       <h2 className="font-semibold">Ask before you drive</h2>
       <div className="mt-3">
-        {live.state ? (
-          <StaffStatus live={live} />
-        ) : (
+        <StaffStatus live={live} />
+        {!live.state && (
           <p className="text-xs text-muted-foreground">The staff have not set a status yet.</p>
         )}
       </div>
@@ -141,7 +140,14 @@ type AskProps = { station: Station; onSent: () => void; onClose: () => void };
 /** Waits for the saved details, so the form opens already filled in. */
 function AskWithDetails({ userId, ...props }: AskProps & { userId: string }) {
   const details = useQuery({ queryKey: ["my-details", userId], queryFn: myDetails });
-  if (details.isPending)
+  const admin = useQuery({ queryKey: ["is-admin", userId], queryFn: isAdmin });
+  if (admin.data)
+    return (
+      <p className="text-sm text-muted-foreground">
+        This is the admin account, which cannot book. Use another email to book as a driver.
+      </p>
+    );
+  if (details.isPending || admin.isPending)
     return (
       <p role="status" className="text-sm text-muted-foreground">
         Loading your details

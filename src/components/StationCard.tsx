@@ -9,7 +9,7 @@ import { type AvailabilityStatus, type FreshnessLevel } from "@/lib/types";
 import { formatOcpiTariffLabel } from "@/lib/ocpi-api";
 import { useCheckinSummaries } from "@/lib/rider-checkins";
 import { StaffStatus } from "@/components/StaffStatus";
-import { logInterest, staffUpdate, useStationLive } from "@/lib/station-live";
+import { logInterest, staffOffer, staffUpdate, useStationLive } from "@/lib/station-live";
 
 export function StationCard({
   station: s,
@@ -31,21 +31,21 @@ export function StationCard({
   const statusInfo = statusMap[s.id];
   const riders = useCheckinSummaries().get(s.id);
   const staff = useStationLive().get(s.id);
-  const staffSays = staffUpdate(staff);
+  const staffNow = staffUpdate(staff);
   const isVerified = Boolean(statusInfo?.availabilityVerified);
   const isSimulated = Boolean(statusInfo?.simulated);
   const status = (statusInfo?.status ?? "unknown") as AvailabilityStatus;
   const updatedAt = statusInfo?.updated_at;
 
-  const freshness: FreshnessLevel = statusInfo?.freshness ?? (
-    updatedAt
+  const freshness: FreshnessLevel =
+    statusInfo?.freshness ??
+    (updatedAt
       ? Date.now() - parseISO(updatedAt).getTime() <= 5 * 60 * 1000
         ? "FRESH"
         : Date.now() - parseISO(updatedAt).getTime() <= 30 * 60 * 1000
           ? "DELAYED"
           : "STALE"
-      : "UNKNOWN"
-  );
+      : "UNKNOWN");
 
   const statusColor: Record<AvailabilityStatus, string> = {
     available: "bg-green-500",
@@ -68,15 +68,13 @@ export function StationCard({
     UNKNOWN: "Unknown",
   };
 
-  const priceDisplay = statusInfo?.tariff
-    ? formatOcpiTariffLabel(statusInfo.tariff)
-    : s.priceLabel;
+  const priceDisplay = statusInfo?.tariff ? formatOcpiTariffLabel(statusInfo.tariff) : s.priceLabel;
 
   const noPrice = /not listed|unavailable/i.test(priceDisplay);
   const noHours = s.hours === "Hours not listed";
   const known = [!noPrice && priceDisplay, !noHours && s.hours].filter(Boolean);
   const missing = [
-    !(isVerified || updatedAt || staffSays?.fresh) && "live status",
+    !(isVerified || updatedAt || staffNow?.fresh) && "live status",
     noPrice && "price",
     noHours && "hours",
     ...unknownAmenities(s).map((a) => a.toLowerCase()),
@@ -101,7 +99,9 @@ export function StationCard({
           )}
           {distanceKm !== undefined ? (
             <span className="label-mono font-medium text-primary bg-primary/10 rounded px-1.5 py-0.5 text-xs">
-              {distanceKm < 1 ? `${Math.round(distanceKm * 1000)} m away` : `${distanceKm.toFixed(1)} km away`}
+              {distanceKm < 1
+                ? `${Math.round(distanceKm * 1000)} m away`
+                : `${distanceKm.toFixed(1)} km away`}
             </span>
           ) : null}
         </div>
@@ -124,7 +124,9 @@ export function StationCard({
 
       <p className="mt-2 flex items-center gap-1.5 text-xs text-muted-foreground">
         <MapPin className="size-3.5 shrink-0" />
-        <span className="truncate">{s.address ? s.address : [s.town, s.state].filter(Boolean).join(", ")}</span>
+        <span className="truncate">
+          {s.address ? s.address : [s.town, s.state].filter(Boolean).join(", ")}
+        </span>
       </p>
 
       <div className="my-4 flex flex-wrap items-center gap-x-4 gap-y-2 border-y border-border py-3 text-sm">
@@ -138,7 +140,7 @@ export function StationCard({
         </span>
       </div>
 
-      {staffSays && (
+      {(staffNow || staffOffer(staff)) && (
         <div className="mb-2">
           <StaffStatus live={staff} />
         </div>

@@ -18,6 +18,9 @@ import {
   stationRequests,
   withdrawClaim,
   type StationClaim,
+  addStationBooking,
+  cancelRequest,
+  setStationOffer,
 } from "@/lib/account-data";
 import { ALL_DIRECTORY_STATIONS, type Station } from "@/lib/demo-data";
 import { brandLabel, pageMeta } from "@/lib/discovery";
@@ -166,6 +169,7 @@ function Dashboard({ claim }: { claim: StationClaim }) {
         </Link>
         <StateButtons stationId={claim.station_id} live={live} />
       </div>
+      <OfferForm key={live?.station_id ?? ""} stationId={claim.station_id} live={live} />
       <Arrivals stationId={claim.station_id} name={claim.station_name} />
       <div className="border-b border-border p-5 md:p-6">
         <h3 className="font-semibold">Drivers in the last 30 days</h3>
@@ -309,6 +313,10 @@ function Arrivals({ stationId, name }: { stationId: string; name: string }) {
       replyToRequest(id, answer),
     onSettled: () => void client.invalidateQueries({ queryKey: ["station-requests", stationId] }),
   });
+  const remove = useMutation({
+    mutationFn: cancelRequest,
+    onSettled: () => void client.invalidateQueries({ queryKey: ["station-requests", stationId] }),
+  });
   const open = requests.data?.filter((r) => r.status === "waiting").length ?? 0;
   useEffect(() => {
     if (!open) return;
@@ -322,13 +330,14 @@ function Arrivals({ stationId, name }: { stationId: string; name: string }) {
   return (
     <div className="border-b border-border p-5 md:p-6">
       <h3 className="font-semibold">
-        Drivers coming{open > 0 && <span className="text-moss"> · {open} to answer</span>}
+        Bookings and arrivals{open > 0 && <span className="text-moss"> · {open} to answer</span>}
       </h3>
       <p className="mt-1 text-xs text-muted-foreground">
         Keep this page open. New drivers show here within 20 seconds. We do not send a message or
-        call yet.
+        call yet, and ChargeMate cannot lock the charger, so keep it free yourself.
       </p>
-      <ListState query={requests} empty="Nobody has told you they are coming.">
+      <AddBooking stationId={stationId} name={name} />
+      <ListState query={requests} empty="No bookings or arrivals yet.">
         <ul className="mt-4 divide-y divide-border">
           {requests.data?.map((r) => (
             <li key={r.id} className="py-4 text-sm first:pt-0 last:pb-0">
@@ -345,9 +354,23 @@ function Arrivals({ stationId, name }: { stationId: string; name: string }) {
                   </a>
                 )}
               </div>
-              <p className="mt-1 text-xs text-muted-foreground">{r.connector}</p>
+              <p className="mt-1 text-xs text-muted-foreground">
+                {r.added_by_station ? "Added by the station" : r.connector}
+              </p>
               {r.status === "cancelled" ? (
-                <p className="mt-2 text-xs font-medium">Cancelled by the driver</p>
+                <p className="mt-2 text-xs font-medium">
+                  {r.added_by_station ? "Removed" : "Cancelled by the driver"}
+                </p>
+              ) : r.added_by_station ? (
+                <Button
+                  size="sm"
+                  variant="ghost"
+                  className="mt-2"
+                  disabled={remove.isPending}
+                  onClick={() => remove.mutate(r.id)}
+                >
+                  Remove this booking
+                </Button>
               ) : (
                 <div
                   role="group"
@@ -379,12 +402,158 @@ function Arrivals({ stationId, name }: { stationId: string; name: string }) {
           ))}
         </ul>
       </ListState>
+      {remove.error && (
+        <p role="alert" className="mt-2 text-sm text-destructive">
+          {remove.error.message}
+        </p>
+      )}
       {reply.error && (
         <p role="alert" className="mt-2 text-sm text-destructive">
           {reply.error.message}
         </p>
       )}
     </div>
+  );
+}
+
+function OfferForm({ stationId, live }: { stationId: string; live: StationLive | undefined }) {
+  const save = useMutation({
+    mutationFn: ({ kw, price }: { kw: number | null; price: number | null }) =>
+      setStationOffer(stationId, kw, price),
+    onSuccess: refreshStationLive,
+  });
+  return (
+    <form
+      onSubmit={(e) => {
+        e.preventDefault();
+        const form = new FormData(e.currentTarget);
+        const number = (key: string) => Number(form.get(key)) || null;
+        save.mutate({ kw: number("kw"), price: number("price") });
+      }}
+      onChange={() => save.isSuccess && save.reset()}
+      className="border-b border-border p-5 md:p-6"
+    >
+      <h3 className="font-semibold">Your power and price</h3>
+      <p className="mt-1 text-xs text-muted-foreground">Drivers see this as coming from you.</p>
+      <div className="mt-4 grid gap-4 sm:grid-cols-2">
+        <label className="block text-sm font-medium">
+          Fastest charger (kW)
+          <input
+            name="kw"
+            type="number"
+            min={1}
+            max={500}
+            defaultValue={live?.max_kw ?? ""}
+            className="field-input mt-2"
+          />
+        </label>
+        <label className="block text-sm font-medium">
+          Price per kWh (₹)
+          <input
+            name="price"
+            type="number"
+            min={1}
+            max={100}
+            step="0.01"
+            defaultValue={live?.price_per_kwh ?? ""}
+            className="field-input mt-2"
+          />
+        </label>
+      </div>
+      <div className="mt-4 flex items-center gap-3">
+        <Button type="submit" variant="outline" disabled={save.isPending}>
+          Save power and price
+        </Button>
+        {save.isSuccess && (
+          <span role="status" className="text-xs">
+            Saved.
+          </span>
+        )}
+      </div>
+      {save.error && (
+        <p role="alert" className="mt-2 text-sm text-destructive">
+          {save.error.message}
+        </p>
+      )}
+    </form>
+  );
+}
+
+function AddBooking({ stationId, name }: { stationId: string; name: string }) {
+  const client = useQueryClient();
+  const [open, setOpen] = useState(false);
+  const add = useMutation({
+    mutationFn: addStationBooking,
+    onSuccess: () => {
+      setOpen(false);
+      void client.invalidateQueries({ queryKey: ["station-requests", stationId] });
+    },
+  });
+  // datetime-local wants the device's own clock, without a zone
+  const local = (t: number) =>
+    new Date(t - new Date(t).getTimezoneOffset() * 60_000).toISOString().slice(0, 16);
+  if (!open)
+    return (
+      <Button variant="outline" size="sm" className="mt-3" onClick={() => setOpen(true)}>
+        Add a booking
+      </Button>
+    );
+  return (
+    <form
+      onSubmit={(e) => {
+        e.preventDefault();
+        const form = new FormData(e.currentTarget);
+        const text = (key: string) => String(form.get(key) ?? "").trim();
+        add.mutate({
+          station: stationId,
+          station_title: name.slice(0, 200),
+          arrives: new Date(text("at")).toISOString(),
+          vehicle: text("car"),
+          contact: text("phone") || null,
+        });
+      }}
+      className="mt-3 grid gap-3 rounded-md border border-border p-4 sm:grid-cols-3"
+    >
+      <label className="block text-sm font-medium">
+        Arrival time
+        <input
+          name="at"
+          type="datetime-local"
+          required
+          defaultValue={local(Date.now() + 3600_000)}
+          min={local(Date.now())}
+          max={local(Date.now() + 6.9 * 24 * 3600_000)}
+          className="field-input mt-2"
+        />
+      </label>
+      <label className="block text-sm font-medium">
+        Car
+        <input name="car" maxLength={60} required className="field-input mt-2" />
+      </label>
+      <label className="block text-sm font-medium">
+        Phone <span className="font-normal text-muted-foreground">(optional)</span>
+        <input
+          name="phone"
+          type="tel"
+          pattern="\+?[0-9 \(\)\-]{7,20}"
+          title="7 to 20 digits"
+          className="field-input mt-2"
+        />
+      </label>
+      <div className="flex gap-2 sm:col-span-3">
+        <Button type="submit" variant="lime" size="sm" disabled={add.isPending}>
+          Save booking
+        </Button>
+        <Button type="button" variant="ghost" size="sm" onClick={() => setOpen(false)}>
+          Close
+        </Button>
+      </div>
+      {add.error && (
+        <p role="alert" className="text-sm text-destructive sm:col-span-3">
+          {add.error.message}
+        </p>
+      )}
+    </form>
   );
 }
 

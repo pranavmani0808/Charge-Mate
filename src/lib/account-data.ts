@@ -80,6 +80,7 @@ export interface ChargeRequest {
   status: RequestStatus;
   reply_note: string;
   replied_at: string | null;
+  added_by_station: boolean;
 }
 
 /** An owner can also read requests sent to their station, so "mine" is asked for by name. */
@@ -89,6 +90,7 @@ export const myRequests = async (userId: string) =>
       .from("charge_requests")
       .select("*")
       .eq("user_id", userId)
+      .eq("added_by_station", false)
       .order("arrive_at", { ascending: false })
       .limit(20),
   ) as ChargeRequest[];
@@ -167,6 +169,18 @@ export const setStationState = async (station: string, state: StaffState, note: 
 export const setStationPhone = async (station: string, phone: string) => {
   check(await db().rpc("set_station_phone", { station, new_phone: phone }));
 };
+export const setStationOffer = async (station: string, kw: number | null, price: number | null) => {
+  check(await db().rpc("set_station_offer", { station, new_kw: kw, new_price: price }));
+};
+export const addStationBooking = async (booking: {
+  station: string;
+  station_title: string;
+  arrives: string;
+  vehicle: string;
+  contact: string | null;
+}) => {
+  check(await db().rpc("add_station_booking", booking));
+};
 export const stationNumbers = async () =>
   check(await db().rpc("station_numbers")) as StationNumbers[];
 
@@ -181,6 +195,18 @@ export const allClaims = async () =>
       .order("created_at", { ascending: false })
       .limit(200),
   ) as StationClaim[];
+export interface AdminCounts {
+  accounts: number;
+  drivers: number;
+  owners: number;
+}
+export const adminCounts = async () =>
+  (check(await db().rpc("admin_counts")) as AdminCounts[])[0] ?? null;
+export type AdminBooking = Pick<
+  ChargeRequest,
+  "id" | "station_id" | "station_name" | "arrive_at" | "car" | "status" | "added_by_station"
+>;
+export const adminBookings = async () => check(await db().rpc("admin_bookings")) as AdminBooking[];
 export const decideClaim = async (id: string, approve: boolean) => {
   check(await db().rpc("decide_claim", { claim: id, approve }));
 };

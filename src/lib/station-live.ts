@@ -12,7 +12,18 @@ export interface StationLive {
   note: string;
   state_at: string | null;
   phone: string | null;
+  max_kw: number | null;
+  price_per_kwh: number | null;
 }
+
+/** Power and price as the station's own staff gave them, or an empty string. */
+export const staffOffer = (live: StationLive | undefined) =>
+  [
+    live?.price_per_kwh && `₹${Number(live.price_per_kwh)} per kWh`,
+    live?.max_kw && `up to ${live.max_kw} kW`,
+  ]
+    .filter(Boolean)
+    .join(", ");
 
 export const STAFF_STATES: { id: StaffState; label: string; driver: string }[] = [
   { id: "working", label: "Working and free", driver: "Working, charger free" },
@@ -60,7 +71,7 @@ export async function refreshStationLive() {
   try {
     const { data, error } = await supabase
       .from("station_live")
-      .select("station_id,state,note,state_at,phone")
+      .select("station_id,state,note,state_at,phone,max_kw,price_per_kwh")
       .limit(1000);
     if (error || !data) return;
     rows = new Map((data as StationLive[]).map((r) => [r.station_id, r]));
