@@ -1,10 +1,12 @@
 """Save the OpenStreetMap villages, roads and fuel stations that build-tn-locations.py checks stations against.
 
-Usage: python3 scripts/fetch-tn-map.py <map folder>     (needs: pip install pyarrow shapely)
+Usage: python3 scripts/fetch-tn-map.py <map folder> [osm]     (needs: pip install pyarrow shapely)
 Villages and roads come from the latest monthly Overture Maps release, OpenStreetMap rows only (ODbL).
-Businesses (fuel stations, showrooms, hotels, places to eat) come from Overture Places, which has no OpenStreetMap rows.
-OpenStreetMap's own fuel stations, chargers and public toilets come from the public Overpass server, in squares of a degree.
-That server is often busy: run the script again to fetch only the squares still missing.
+Businesses (fuel stations, showrooms, hotels, places to eat) come from Overture Places, which has no OpenStreetMap rows,
+and from Foursquare's open places list (Apache-2.0, February 2025, the last one on Source Cooperative).
+OpenStreetMap's own fuel stations, chargers, toilets, hotels, showrooms and places to eat come from the public Overpass
+server, in squares of half a degree.
+That server is often busy: run the script again with "osm" to fetch only the squares still missing.
 """
 import json, math, os, pickle, re, sys, time, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
@@ -88,29 +90,61 @@ def stations():
     return [s for s in rows if s.get("state", "Tamil Nadu") == "Tamil Nadu"]
 
 
-def overpass(path, box, what):
+def foursquare(s3):
+    """Every open place on Foursquare's list in the area. The files are sorted by location, so few are read."""
+    bucket, prefix = "us-west-2.opendata.source.coop", "fused/fsq-os-places/2025-02-06/places/"
+    with urllib.request.urlopen(f"https://s3.us-west-2.amazonaws.com/{bucket}?list-type=2&prefix={prefix}", timeout=60) as r:
+        keys = re.findall(r"<Key>([^<]+\.parquet)</Key>", r.read().decode())
+    columns = ["fsq_place_id", "name", "latitude", "longitude", "country", "date_refreshed", "date_closed", "fsq_category_labels"]
+
+    def read(key):
+        f = pq.ParquetFile(s3.open_input_file(f"{bucket}/{key}"))
+        meta, rows = f.metadata, []
+        column = {meta.schema.column(i).path: i for i in range(meta.num_columns)}
+        for i in range(meta.num_row_groups):
+            lat, lng = (meta.row_group(i).column(column[c]).statistics for c in ("latitude", "longitude"))
+            if lat is None or lat.min > NORTH or lat.max < SOUTH or lng.min > EAST or lng.max < WEST:
+                continue
+            for x in f.read_row_group(i, columns=columns).to_pylist():
+                if (x["country"] == "IN" and x["name"] and not x["date_closed"]
+                        and SOUTH <= x["latitude"] <= NORTH and WEST <= x["longitude"] <= EAST):
+                    rows.append({"id": x["fsq_place_id"], "lat": x["latitude"], "lng": x["longitude"], "name": x["name"],
+                                 "kind": " | ".join(x["fsq_category_labels"] or []), "refreshed": x["date_refreshed"]})
+        return rows
+
+    with ThreadPoolExecutor(8) as pool:
+        return [x for part in pool.map(read, keys) for x in part]
+
+
+WANTED = ('nwr[amenity~"^(fuel|toilets|food_court|charging_station|restaurant|fast_food|cafe)$"];'
+          'nwr[tourism=hotel];nwr[shop~"^(mall|car|motorcycle)$"];')
+
+
+def overpass(path, box):
     if os.path.exists(path):
         return True
-    query = f"[out:json][timeout:90][bbox:{box}];nwr[{what}];out center tags;"
+    query = f"[out:json][timeout:60][bbox:{box}];({WANTED});out center tags;"
     for _ in range(40):
         try:
             body = urllib.parse.urlencode({"data": query}).encode()
             request = urllib.request.Request(OVERPASS, body, {"User-Agent": "station-location-check/1.0"})
-            with urllib.request.urlopen(request, timeout=100) as r:
+            with urllib.request.urlopen(request, timeout=75) as r:
                 data = json.load(r)
             if "remark" not in data:
                 json.dump(data, open(path, "w", encoding="utf-8"), ensure_ascii=False)
                 return True
         except (OSError, ValueError):
             pass
-        time.sleep(8)
+        time.sleep(10)  # what the server asks for when it is busy
     print("  still missing:", os.path.basename(path))
     return False
 
 
-def main(folder):
+def main(folder, only=None):
     os.makedirs(folder, exist_ok=True)
     here = stations()
+    if only == "osm":  # the squares still missing, without reading the other sources again
+        return squares(folder, here)
     release = sorted(re.findall(r"<Prefix>release/([^<]+)/</Prefix>", listing("prefix=release/&delimiter=/")))[-1]
     options = {"proxy_options": os.environ["HTTPS_PROXY"]} if os.environ.get("HTTPS_PROXY") else {}
     if os.environ.get("SSL_CERT_FILE"):
@@ -132,15 +166,21 @@ def main(folder):
     pickle.dump(found, open(os.path.join(folder, "shops.pkl"), "wb"))
     print(f"{len(found)} businesses")
 
-    points = 'amenity~"^(toilets|food_court|charging_station)$"'
-    overpass(os.path.join(folder, "osm_points.json"), f"{SOUTH},{WEST},{NORTH},{EAST}", points)
-    corners = sorted({(math.floor(s["lat"]), math.floor(s["lng"] - 0.1) + 0.1) for s in here})
+    found = foursquare(s3)
+    pickle.dump(found, open(os.path.join(folder, "foursquare.pkl"), "wb"))
+    print(f"{len(found)} Foursquare places")
+    squares(folder, here)
+
+
+def squares(folder, here):
+    corners = sorted({(math.floor(s["lat"] * 2) / 2, math.floor(s["lng"] * 2) / 2) for s in here})
+    # A little overlap, so a station on an edge still sees what is across it
     square = lambda c: overpass(
-        os.path.join(folder, f"fuel_{c[0]}_{c[1]}.json"), f"{c[0]},{c[1]},{c[0] + 1},{c[1] + 1}", "amenity=fuel")
+        os.path.join(folder, f"osm_{c[0]}_{c[1]}.json"), f"{c[0] - 0.003},{c[1] - 0.003},{c[0] + 0.503},{c[1] + 0.503}")
     with ThreadPoolExecutor(2) as pool:
         done = sum(pool.map(square, corners))
-    print(f"fuel stations: {done} of {len(corners)} squares")
+    print(f"OpenStreetMap squares: {done} of {len(corners)}")
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    main(*sys.argv[1:])
