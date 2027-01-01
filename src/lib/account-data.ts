@@ -25,6 +25,19 @@ export const stationById = (id: string): Station | undefined => BY_ID.get(id);
 
 // --- Driver -----------------------------------------------------------------
 
+export interface DriverDetails {
+  phone: string;
+  car: string;
+  range_km: number;
+}
+export const myDetails = async () =>
+  check(
+    await db().from("driver_profiles").select("phone, car, range_km").maybeSingle(),
+  ) as DriverDetails | null;
+export const saveDetails = async (details: DriverDetails) => {
+  check(await db().from("driver_profiles").upsert(details, { onConflict: "user_id" }));
+};
+
 export interface TripParams {
   from: string;
   to: string;
@@ -82,7 +95,7 @@ export const myRequests = async (userId: string) =>
 export const askStation = async (
   ask: Pick<
     ChargeRequest,
-    "station_id" | "station_name" | "driver_name" | "car" | "connector" | "arrive_at" | "phone"
+    "station_id" | "station_name" | "car" | "connector" | "arrive_at" | "phone"
   >,
 ) => {
   check(await db().from("charge_requests").insert(ask));

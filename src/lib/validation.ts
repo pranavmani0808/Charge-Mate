@@ -32,11 +32,6 @@ export const plannerInputsSchema = z.object({
   reserve: z.number().min(5).max(30),
 });
 
-// Admin login
-export const adminLoginSchema = z.object({
-  password: z.string().min(1, "Password is required").max(100),
-});
-
 // Station form (for admin)
 export const stationFormSchema = z.object({
   name: z.string().min(1).max(100).transform((v) => v.trim()),

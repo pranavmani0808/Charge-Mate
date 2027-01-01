@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Phone, Trash2 } from "lucide-react";
 import { ListState, PageTitle, when } from "@/components/AccountParts";
+import { DriverDetailsForm } from "@/components/DriverDetailsForm";
 import { SignIn } from "@/components/SignIn";
 import { StaffStatus } from "@/components/StaffStatus";
 import { Button } from "@/components/ui/button";
@@ -58,6 +59,7 @@ function SignedIn({ userId }: { userId: string }) {
   const leave = useMutation({ mutationFn: deleteMyAccount, onSuccess: signOut });
   return (
     <div className="space-y-10">
+      <DriverDetailsForm userId={userId} />
       <Requests userId={userId} />
       <Trips userId={userId} />
       <section className="flex flex-wrap gap-3 border-t border-border pt-6">
@@ -80,7 +82,7 @@ function SignedIn({ userId }: { userId: string }) {
           onClick={() => {
             if (
               confirm(
-                "Delete your account, saved trips, requests and any station you manage? This cannot be undone.",
+                "Delete your account, your details, saved trips, requests and any station you manage? This cannot be undone.",
               )
             )
               leave.mutate();

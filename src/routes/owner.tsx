@@ -334,7 +334,7 @@ function Arrivals({ stationId, name }: { stationId: string; name: string }) {
             <li key={r.id} className="py-4 text-sm first:pt-0 last:pb-0">
               <div className="flex flex-wrap justify-between gap-x-4 gap-y-1">
                 <p className="font-semibold">
-                  {r.driver_name}, {when(r.arrive_at)}
+                  {r.car || "A driver"}, {when(r.arrive_at)}
                 </p>
                 {r.phone && r.status !== "cancelled" && (
                   <a
@@ -345,15 +345,13 @@ function Arrivals({ stationId, name }: { stationId: string; name: string }) {
                   </a>
                 )}
               </div>
-              <p className="mt-1 text-xs text-muted-foreground">
-                {[r.car, r.connector].filter(Boolean).join(" · ")}
-              </p>
+              <p className="mt-1 text-xs text-muted-foreground">{r.connector}</p>
               {r.status === "cancelled" ? (
                 <p className="mt-2 text-xs font-medium">Cancelled by the driver</p>
               ) : (
                 <div
                   role="group"
-                  aria-label={`Answer ${r.driver_name}`}
+                  aria-label={`Answer ${r.car || "the driver"}, arriving ${when(r.arrive_at)}`}
                   className="mt-3 flex flex-wrap gap-2"
                 >
                   {(
