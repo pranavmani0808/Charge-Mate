@@ -16,6 +16,7 @@ import beeStations from "@/lib/bee-stations.json";
 import wrongPins from "@/lib/wrong-pins.json";
 import tnLocations from "@/lib/tn-locations.json";
 import tnAmenities from "@/lib/tn-amenities.json";
+import tnNames from "@/lib/tn-names.json";
 import { HIGHWAY_LAT_LONS } from "@/components/OpenStreetMap";
 
 describe("Verified Tamil Nadu stations", () => {
@@ -55,6 +56,27 @@ describe("Verified Tamil Nadu stations", () => {
   });
 });
 
+describe("Station names", () => {
+  it("fills in a missing name only from a named source, and never replaces a listed one", () => {
+    const shown = new Map(ALL_DIRECTORY_STATIONS.map((s) => [s.id, s]));
+    const names = Object.entries(tnNames);
+    expect(names.length).toBeGreaterThan(100);
+    for (const [id, { name, from }] of names) {
+      expect(name.trim()).not.toBe("");
+      expect(shown.get(id)?.name).toBe(name);
+      expect(shown.get(id)?.nameFrom).toBe(from);
+      expect([
+        "Overture Maps",
+        "OpenStreetMap",
+        "Foursquare",
+        "the address in the government list",
+      ]).toContain(from);
+    }
+    const listed = ALL_DIRECTORY_STATIONS.filter((s) => s.id.startsWith("ocm-"));
+    expect(listed.every((s) => !s.nameFrom)).toBe(true);
+  });
+});
+
 describe("Station data", () => {
   it("only lists stations with real coordinates, and a power rating on every Open Charge Map one", () => {
     expect(STORED_STATIONS.length).toBeGreaterThan(100);
@@ -82,7 +104,8 @@ describe("Station data", () => {
     expect(bee).toHaveLength(beeStations.filter((s) => !(s.id in wrongPins)).length);
     expect(STORED_STATIONS.some((s) => s.id in wrongPins)).toBe(false);
     expect(bee.length).toBeGreaterThan(1600);
-    expect(bee.every((s) => s.name.startsWith("Unnamed ") && s.priceLabel === "Price not listed")).toBe(true);
+    expect(bee.every((s) => s.priceLabel === "Price not listed")).toBe(true);
+    expect(bee.every((s) => s.name.startsWith("Unnamed ") !== (s.id in tnNames))).toBe(true);
     const ids = new Set(STORED_STATIONS.map((s) => s.id));
     expect(beeFlagged.length).toBeGreaterThanOrEqual(7);
     expect(beeFlagged.some((s) => ids.has(s.id))).toBe(false);

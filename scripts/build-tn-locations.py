@@ -15,8 +15,12 @@ gives the nearest village or area, the road the pin stands on, and how far the p
 Moving every pin 1 to 5 km at random and checking again shows how often a wrong pin would pass: see chance_rate().
 It also writes src/lib/tn-amenities.json: named places to eat, tea and coffee places, food courts and public toilets
 mapped within 200 m of a verified station, with the distance. A missing entry means unknown, never "no".
+And src/lib/tn-names.json: the name of a station whose listing has none, where the address of the listing starts with the
+dealer's name or the business that verifies the pin has a name of its own. "from" says which.
+tn-reviewed-venues.json holds matches a person or Claude read one by one, because the map words the venue's name differently
+from the listing. Each still has to be on the map within 100 m when this runs.
 The output holds OpenStreetMap names, so it is ODbL 1.0, apart from the station files. Overture places are from Meta,
-Microsoft, Foursquare, AllThePlaces and others (CDLA-Permissive-2.0, Apache-2.0, CC0).
+Microsoft, Foursquare, AllThePlaces and others (CDLA-Permissive-2.0, Apache-2.0, CC0), Foursquare places are Apache-2.0.
 """
 import collections, csv, json, math, os, pickle, random, re, sys
 
@@ -28,7 +32,8 @@ from india import distance_m
 
 LIB = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src", "lib")
 FUEL = {
-    "BPCL": r"bharat|bpcl|\bbp\b", "IOCL": r"indian ?oil|iocl|\bioc\b", "HPCL": r"hindustan|hpcl|\bhp\b",
+    "BPCL": r"bh?arath? ?p|bh?arath?$|bpcl|\bbp\b|பாரத்", "IOCL": r"indian ?oil|iocl|\bioc\b|இந்தியன் ?ஆயில்",
+    "HPCL": r"hindust?h?an|hpcl|\bhp\b|இந்துஸ்தான்|ஹிந்துஸ்தான்",
 }
 COMPANY = {"BPCL": "a Bharat Petroleum", "IOCL": "an Indian Oil", "HPCL": "a Hindustan Petroleum"}
 SAME_NETWORK = {"eDrive BPCL (IN)": "BPCL", "Bharat Petroleum eDrive": "BPCL", "HP eCharge": "HPCL"}
@@ -42,8 +47,17 @@ NETWORK_NAMES = {
     "Vida": r"\bvida\b", "JIO BP Pulse (India)": r"jio-?\s?bp", "Shell Recharge (IN)": r"\bshell\b", "Kazam": r"\bkazam\b",
 }
 NOT_FUEL = r"gas agenc|indane|bharat ?gas|hp ?gas|\blpg\b|cylinder|vayu"
-FOOD = r"restaurant|bakery|indian_sweets_shop|diner|sandwich_shop|delicatessen|cafeteria"
+FOOD = r"restaurant|bakery|indian_sweets_shop|diner|sandwich_shop|delicatessen|cafeteria|^fast_food$"
 TEA = r"^(cafe|coffee_shop|tea_room|coffee_roastery)$"
+# Foursquare also lists areas, roads and private homes, which say nothing about one site
+NOT_A_BUSINESS = r"Neighborhood|States and Municipalities|> Road|Residential|Home \(private\)|Bus S|Intersection|^Landmarks|^Event|^$"
+AREA_NAME = r"(nagar|colony|road|rd|street|st|avenue|salai|puram|stand|stop|junction|bridge|signal)\.?$"
+# What only says which company a fuel station belongs to, or what it is
+PLAIN = set("""indian oil indianoil ioc iocl corporation ltd limited hindustan petroleum hp hpcl bharat bharath barath bp bpcl
+petrol diesel pump pumps bunk station fuel fuels filling service retail outlet gas dealer dealers the and of company co coco
+pertoleum petroloeum petrolium petroleums products private pvt india indain care auto speed ghar jio reliance shell relux charging pulse ev zeon""".split())
+LANDMARK = r"\b(?:opp(?:osite)?(?: to)?|near(?: to)?|next to|behind|beside)\b[^,]*"
+DEALER = r"agency|agencies|fuels?|enterprises?|filling station|service station|petroleums?|automobiles?|traders|energy|energies|petro|motors|auto|oils?|services?|station|stores?|associates|brothers|bros|sons"
 # Words too common in venue names to tell one venue from another
 VENUE_WORDS = """restaurant hotels veg vegetarian bhavan cafe charging charger electric vehicle fuels fuel pump parking mall
 showroom motors motor private limited store shop office tower complex center centre park resort resorts mobility energy
@@ -183,7 +197,8 @@ def fuel_company(tags):
 class Shops:
     """Businesses on Overture Maps: fuel stations, showrooms, hotels, places to eat."""
 
-    def __init__(self, rows, places):
+    def __init__(self, rows, places, source="Overture Maps"):
+        self.source = source
         self.rows = [x for x in rows if x["confidence"] >= 0.5 and x["operating_status"] != "permanently_closed"]
         self.tree = shapely.STRtree(shapely.points([x["lng"] for x in self.rows], [x["lat"] for x in self.rows]))
         self.common = SKIP | {sound(w) for w in VENUE_WORDS} | places.by_sound.keys()
@@ -201,39 +216,49 @@ class Shops:
         company = SAME_NETWORK.get(s["operator"], s["operator"])
         network = NETWORK_NAMES.get(company)
         text = f"{s.get('name') or ''},{s.get('address') or ''}"
-        parts = [p for p in re.split(r"[,/()|;:]| - |\bopp\b|\bnear\b", text, flags=re.I) if p.strip()]
+        # "Sringeri Mutt Rd" is a road, not the mutt
+        parts = [p for p in re.split(r"[,/()|;:]| - |\bopp\b|\bnear\b", text, flags=re.I) if p.strip() and not re.search(AREA_NAME, p.strip(), re.I)]
         for d, x in self.near(s, SAME_SITE_M):
             name = x["name"]
-            if company in FUEL and re.search("gas_station|fuel", x["kind"]) and not re.search(NOT_FUEL, name, re.I):
+            if company in FUEL and re.search("gas_station|fuel|Fuel Station", x["kind"]) and not re.search(NOT_FUEL, name, re.I):
                 if fuel_company({"name": name, "brand": x["brand"] or ""}) == company:
                     return f"{COMPANY[company]} fuel station", x
             if network and re.search(network, name, re.I):
                 return name, x
+            if re.search(AREA_NAME, name.strip(), re.I):
+                continue
             words = self.telling(name)
             if words and any(words & self.telling(p) and fuzz.token_sort_ratio(sound(p), sound(name)) >= 85 for p in parts):
                 return f"{name}, named in the listing,", x
         return None
 
 
-def verify(s, fuel, second, shops, chargers):
+def verify(s, fuel, second, maps, chargers, reviewed):
     """Second source for the exact site, or None."""
     code = plus_code_pin(s.get("address"), s)
     company = SAME_NETWORK.get(s["operator"], s["operator"])
     if code and distance_m(s, code) <= SAME_SITE_M:
         return {"why": "The plus code in the address is at this pin"}
     pump = min(((distance_m(s, f), f["id"]) for f in fuel[company]), default=(1e9, None)) if company in fuel else (1e9, None)
-    if pump[0] <= SAME_SITE_M:
+    if pump[0] <= SAME_SITE_M and not s["id"].startswith("osm-"):
         return {"why": f"OpenStreetMap has {COMPANY[company]} fuel station at this pin", "osm": pump[1]}
     if s["id"] in second:
         return {"why": "A second station list puts the same network at this pin"}
-    found = shops.proof(s)
-    if found:
-        return {"why": f"Overture Maps has {found[0]} at this pin"}
+    # An OpenStreetMap station is not checked against OpenStreetMap
+    others = [m for m in maps if not (s["id"].startswith("osm-") and m.source == "OpenStreetMap")]
+    for m in others:
+        found = m.proof(s)
+        if found:
+            return {"why": f"{m.source} has {found[0]} at this pin", "match": found[1]}
+    for m in others:
+        for d, x in m.near(s, SAME_SITE_M):
+            if x["name"] == reviewed.get(s["id"]):
+                return {"why": f"{m.source} has {x['name']}, the place in the listing, at this pin", "match": x}
     network = NETWORK_NAMES.get(company) or FUEL.get(company)
     if network and not s["id"].startswith("osm-"):
         for c in chargers:
             if distance_m(s, c) <= SAME_SITE_M and re.search(network, c["name"], re.I):
-                return {"why": "OpenStreetMap has a charger of the same network at this pin"}
+                return {"why": f"OpenStreetMap has a {c['what']} of the same network at this pin"}
     return None
 
 
@@ -244,25 +269,72 @@ def chance_rate(rows, *sources):
     for s in rows:
         angle, far = random.random() * 2 * math.pi, random.uniform(1, 5) / 111.2
         moved = {**s, "lat": s["lat"] + far * math.sin(angle), "lng": s["lng"] + far * math.cos(angle) / math.cos(math.radians(11))}
-        passed += bool(verify(moved, sources[0], set(), *sources[1:]))
+        passed += bool(verify(moved, sources[0], set(), *sources[1:], {}))
     return passed
 
 
-def amenities(s, shops, toilets):
+def amenities(s, maps, toilets):
     out = []
     for kind, pattern in (("food court", "^food_court$"), ("food", FOOD), ("cafe", TEA)):
-        seen = set()
-        for d, x in shops.near(s, AMENITY_M):
+        seen = []
+        for d, x in sorted(((d, x) for m in maps for d, x in m.near(s, AMENITY_M)), key=lambda h: h[0]):
             # Some places filed as food courts are single shops, so the name has to say it too
             court = x["kind"] == "food_court" and re.search(r"food ?(court|street|plaza)", x["name"], re.I)
             group = "restaurant" if x["kind"] == "food_court" and not court else x["kind"]
-            if x["confidence"] >= 0.7 and re.search(pattern, group) and x["name"].lower() not in seen and len(seen) < AMENITIES_EACH:
-                seen.add(x["name"].lower())
+            # Two maps spell one place differently
+            again = any(fuzz.token_set_ratio(sound(x["name"]), sound(n)) >= 80 for n in seen)
+            if x["confidence"] >= 0.7 and re.search(pattern, group) and not again and len(seen) < AMENITIES_EACH:
+                seen.append(x["name"])
                 out.append({"kind": kind, "name": x["name"], "m": max(10, round(d, -1))})
     near = sorted((distance_m(s, t), t["kind"], t["name"]) for t in toilets if abs(t["lat"] - s["lat"]) < 0.003)
     for kind, count in (("restroom", 1), ("food court", 1)):
         out += [{"kind": kind, "name": n, "m": max(10, round(d, -1))} for d, k, n in near if k == kind and d <= AMENITY_M][:count]
     return [{**a, "m": int(a["m"])} for a in out]
+
+
+def dealer(s):
+    """The dealer's own name, when the address in the listing starts with it."""
+    first = re.sub(r"^(m/?s\.? ?/?hsd|ms ?& ?hsd|adhoc|m/s\.?|hpcl|ms)\b[ .:-]*", "", (s.get("address") or "").strip(), flags=re.I)
+    first = re.split(r",| - |/|\(", first)[0]
+    first = re.sub(r"^(adhoc|hpcl)\b[ .:-]*", "", first, flags=re.I)
+    m = re.match(rf"([A-Za-z][A-Za-z.&' ]*?\b(?:{DEALER}))\b(?: *(?:{DEALER})\b)*", first, re.I)
+    if not m or own_words(m[0]) < 1 or re.search(r"\b(road|village|near|opp|dealers?|taluk|nagar|street|no|hotel|prop)\b", m[0], re.I):
+        return None
+    # "Rr Fuels" in the list stands for initials
+    return " ".join(w.upper() if re.fullmatch(r"[B-DF-HJ-NP-TV-XZ][b-df-hj-np-tv-xz]{1,3}", w) and w != "Dr" else w for w in m[0].split())
+
+
+def own_words(name):
+    """How many words of a fuel station's name say more than the company."""
+    words = re.findall(r"[^\W\d_]+", name.lower())
+    return bool(re.search(r"([A-Za-z]\.){2}", name)) + sum(len(w) > 1 and w not in PLAIN and not re.search(FUEL["BPCL"], w) for w in words)
+
+
+def given_name(s, proof, maps):
+    """A name for a station whose listing has none, and where it comes from."""
+    if s.get("name"):
+        return None
+    company = SAME_NETWORK.get(s["operator"], s["operator"])
+    if company not in FUEL:
+        x = proof.get("match")
+        # A shop the address only calls "near" or "opposite" is not the place itself
+        said = sound(re.sub(LANDMARK, "", s.get("address") or "", flags=re.I))
+        network = NETWORK_NAMES.get(company)
+        if not x or not own_words(x["name"]) or not (network and re.search(network, x["name"], re.I)
+                                                     or any(len(w) >= 4 and w in said for w in sound(x["name"]).split())):
+            return None
+        return {"name": x["name"], "from": next(m.source for m in maps if any(x is y for _, y in m.near(s, SAME_SITE_M)))}
+    own = dealer(s)
+    if own:
+        return {"name": own, "from": "the address in the government list"}
+    found = {}
+    for m in maps:
+        for d, x in m.near(s, SAME_SITE_M):
+            if (re.search("gas_station|fuel|Fuel Station", x["kind"]) and not re.search(NOT_FUEL + "|snack|shop|atm", x["name"], re.I)
+                    and fuel_company({"name": x["name"], "brand": x["brand"] or ""}) == company and own_words(x["name"])):
+                found.setdefault(sound(x["name"]), {"name": x["name"], "from": m.source})
+    # Two bunks of one company at the pin: no telling which has the charger
+    return next(iter(found.values())) if len(found) == 1 else None
 
 
 def check(s, places, roads, proof):
@@ -329,37 +401,62 @@ def main(folder, station_list=None):
     rows = [s for s in bee + load("ocm-stations.json") + load("osm-stations.json")
             if s.get("state", "Tamil Nadu") == "Tamil Nadu" and s["id"] not in replaced]
     places, roads = Places(pick("places.pkl")), Roads(pick("roads.pkl"))
-    fuel, squares = collections.defaultdict(list), 0
+    fuel, squares, elements = collections.defaultdict(list), 0, {}
     for name in sorted(os.listdir(folder)):
-        if re.fullmatch(r"fuel_.*\.json", name):
+        if re.fullmatch(r"osm_.*\.json", name):
             squares += 1
-            for e in json.load(open(os.path.join(folder, name), encoding="utf-8"))["elements"]:
-                at, company = e.get("center", e), fuel_company(e.get("tags", {}))
-                if company:
-                    fuel[company].append({"id": f"{e['type']}/{e['id']}", "lat": at["lat"], "lng": at["lon"]})
+            elements.update({(e["type"], e["id"]): e for e in json.load(open(os.path.join(folder, name), encoding="utf-8"))["elements"]})
+    elements = [e for e in elements.values() if e.get("tags")]
+    for e in elements:
+        at, company = e.get("center", e), fuel_company(e["tags"])
+        if e["tags"].get("amenity") == "fuel" and company:
+            fuel[company].append({"id": f"{e['type']}/{e['id']}", "lat": at["lat"], "lng": at["lon"]})
     second = two_sources(rows, station_list)
-    shops = Shops(pick("shops.pkl"), places)
-    chargers, toilets = [], []
-    for e in json.load(open(os.path.join(folder, "osm_points.json"), encoding="utf-8"))["elements"]:
+    chargers, toilets, venues = [], [], []
+    for e in elements:
         at, tags = e.get("center", e), e["tags"]
-        name = tags.get("name:en") or tags.get("name") or ""
+        name, amenity = tags.get("name:en") or tags.get("name") or "", tags.get("amenity")
         point = {"lat": at["lat"], "lng": at["lon"]}
-        if tags["amenity"] == "charging_station":
-            chargers.append({**point, "name": " ".join(tags.get(k, "") for k in ("name", "operator", "brand", "network"))})
-        elif tags.get("access") not in ("private", "no", "customers", "permit"):
-            kind = "restroom" if tags["amenity"] == "toilets" else "food court"
+        labels = " ".join(tags.get(k, "") for k in ("name", "operator", "brand", "network"))
+        closed = tags.get("access") in ("private", "no", "customers", "permit")
+        if amenity == "charging_station" or tags.get("shop") in ("car", "motorcycle"):
+            chargers.append({**point, "name": labels, "what": "charger" if amenity else "showroom"})
+        if amenity in ("toilets", "food_court") and not closed:
+            kind = "restroom" if amenity == "toilets" else "food court"
             toilets.append({**point, "kind": kind, "name": "Public toilet" if kind == "restroom" else name or "Food court"})
-    proofs = {s["id"]: verify(s, fuel, second, shops, chargers) for s in rows}
-    out = {s["id"]: {k: v for k, v in check(s, places, roads, proofs[s["id"]]).items() if v} for s in rows}
+        elif amenity == "fuel" and tags.get("toilets") == "yes":
+            toilets.append({**point, "kind": "restroom", "name": "Toilet at the fuel station"})
+        if name and amenity not in ("toilets", "food_court", "charging_station") and not re.search(r"[\u0900-\u0dff]", name):
+            venues.append({**point, "name": name, "kind": amenity or tags.get("shop") or "hotel", "confidence": 1,
+                           "brand": tags.get("brand") or tags.get("operator"), "operating_status": None})
+    square_rows = [{**x, "confidence": 1, "brand": None, "operating_status": None} for x in pick("foursquare.pkl")
+                   if not re.search(NOT_A_BUSINESS, x["kind"])]
+    maps = [Shops(pick("shops.pkl"), places), Shops(venues, places, "OpenStreetMap"), Shops(square_rows, places, "Foursquare")]
+    listed = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "tn-reviewed-venues.json"), encoding="utf-8"))
+    # [name on the map, clearer name to show] where the two differ
+    reviewed = {i: v[0] if isinstance(v, list) else v for i, v in listed.items()}
+    proofs = {s["id"]: verify(s, fuel, second, maps, chargers, reviewed) for s in rows}
+    lost = [i for i in reviewed if not proofs.get(i)]
+    if lost:
+        print("reviewed venues no longer on the map:", lost)
+    names = {s["id"]: n for s in rows if proofs[s["id"]] and s["id"] not in hidden and (n := given_name(s, proofs[s["id"]], maps))}
+    for i, v in listed.items():
+        if i in names and isinstance(v, list):
+            names[i]["name"] = v[1]
+    write("tn-names.json", names)
+    public = {i: p and {k: v for k, v in p.items() if k != "match"} for i, p in proofs.items()}
+    out = {s["id"]: {k: v for k, v in check(s, places, roads, public[s["id"]]).items() if v} for s in rows}
     write("tn-locations.json", out)
     verified = [s for s in rows if proofs[s["id"]] and s["id"] not in hidden]
-    near = {s["id"]: a for s in verified if (a := amenities(s, shops, toilets))}
+    # Foursquare's list is from early 2025 and has no ratings of its own certainty, so it is not used for food
+    near = {s["id"]: a for s in verified if (a := amenities(s, maps[:2], toilets))}
     write("tn-amenities.json", near)
-    print(f"{len(verified)} verified; after a random move of 1 to 5 km {chance_rate(rows, fuel, shops, chargers)} of {len(rows)} would pass")
+    print(f"{len(verified)} verified; after a random move of 1 to 5 km {chance_rate(rows, fuel, maps, chargers)} of {len(rows)} would pass")
+    print(f"{len(names)} names:", dict(collections.Counter(n["from"] for n in names.values())))
     kinds = collections.Counter(k for a in near.values() for k in {x["kind"] for x in a})
     print(f"{len(near)} verified stations with a known amenity within {AMENITY_M} m: {dict(kinds)}")
     shown = [v for k, v in out.items() if k not in hidden]
-    print(f"{squares} fuel squares, {({c: len(v) for c, v in fuel.items()})}, {len(second)} in two lists")
+    print(f"{squares} OpenStreetMap squares, {({c: len(v) for c, v in fuel.items()})}, {len(second)} in two lists")
     print(f"{len(shown)} shown stations:", dict(collections.Counter(v["check"] for v in shown)))
     print("with a place:", sum("place" in v for v in shown), " with a road:", sum("road" in v for v in shown))
 
@@ -371,6 +468,11 @@ def self_check():
     assert distance_m(pin, {"lat": 13.088284, "lng": 80.174713}) < 30
     assert fuel_company({"brand": "Bharat Petroleum"}) == "BPCL" and fuel_company({"name": "HP Petrol Bunk"}) == "HPCL"
     assert fuel_company({"name": "Jio-bp"}) is None
+    assert dealer({"address": "Mshsd Sri Venkateswara Agency, No-291"}) == "Sri Venkateswara Agency"
+    assert dealer({"address": "Indian Oil Dealer Elaiyur"}) is None and dealer({"address": "SALEM BANGALORE NH"}) is None
+    assert dealer({"address": "Ms/Hsd Radhika Filling Station, No-233/3"}) == "Radhika Filling Station"
+    assert dealer({"address": "Mshsd Rr Fuels, Nesal"}) == "RR Fuels" and dealer({"address": "Hp Auto Care, Kethandapatti"}) is None
+    assert not own_words("Bharat Petroleum Petrol Pump") and own_words("V.A.S Agencies - Bharat Petroleum")
 
 
 if __name__ == "__main__":

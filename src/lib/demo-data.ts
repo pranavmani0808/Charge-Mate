@@ -4,6 +4,7 @@ import osmRawStations from "./osm-stations.json";
 import wrongPins from "./wrong-pins.json";
 import tnLocations from "./tn-locations.json";
 import tnAmenities from "./tn-amenities.json";
+import tnNames from "./tn-names.json";
 import { type Amenity, type AmenityCategory, type ConnectorStatus } from "./types";
 
 export type Connector = "CCS2" | "Type 2" | "CHAdeMO" | "Bharat DC-001";
@@ -32,6 +33,7 @@ export interface Station {
   osmUrl?: string; // set only for OpenStreetMap records (ODbL)
   beeRecord?: string; // set only for records from the government (BEE) list
   location?: PinLocation; // set only in Tamil Nadu
+  nameFrom?: string; // set when the listing has no name and another real source gave one
 }
 
 // Where a Tamil Nadu pin stands and how far it could be checked against OpenStreetMap, ODbL 1.0
@@ -44,6 +46,8 @@ export interface PinLocation {
   osm?: string; // the OpenStreetMap fuel station that matches
 }
 const TN_LOCATIONS = tnLocations as Record<string, PinLocation>;
+// Names for stations whose own listing has none (see scripts/build-tn-locations.py)
+const TN_NAMES = tnNames as Record<string, { name: string; from: string }>;
 
 export const LOCATION_CHECKS: Record<PinLocation["check"], string> = {
   map: "Exact location verified",
@@ -209,7 +213,7 @@ interface OsmStation {
 
 const OSM_STATIONS: Station[] = (osmRawStations as OsmStation[]).map((o) => ({
   id: o.id,
-  name: o.name ?? "Unnamed charging station",
+  name: o.name ?? TN_NAMES[o.id]?.name ?? "Unnamed charging station",
   brand: o.operator ?? "Operator not listed",
   town: o.town,
   state: o.state,
@@ -233,7 +237,8 @@ const OSM_STATIONS: Station[] = (osmRawStations as OsmStation[]).map((o) => ({
 }));
 
 // Tamil Nadu charge points from the government's BEE list, to 26 Oct 2025 (see scripts/build-bee-stations.py).
-// The list has no names, prices or hours; those stay visibly unknown. Rows with a wrong pin are kept out of
+// The list has no names, prices or hours. A name comes from tn-names.json where a real source has one;
+// everything else stays visibly unknown. Rows with a wrong pin are kept out of
 // the app, in bee-flagged.json.
 interface BeeStation {
   id: string; operator: string | null; town: string; address: string | null; lat: number; lng: number;
@@ -249,7 +254,7 @@ const unnamed = (o: BeeStation) => {
 const BEE_RECORDS = beeRawStations as BeeStation[];
 const BEE_STATIONS: Station[] = BEE_RECORDS.map((o) => ({
   id: o.id,
-  name: unnamed(o),
+  name: TN_NAMES[o.id]?.name ?? unnamed(o),
   brand: o.operator ?? "Operator not listed",
   town: o.town,
   state: "Tamil Nadu",
@@ -305,7 +310,9 @@ export const STORED_STATIONS: Station[] = [
   .filter((s) => !(s.id in wrongPins)) // the listed address and the pin are in different towns
   .map((s) => {
     const location = TN_LOCATIONS[s.id];
-    return location ? { ...s, location, amenities: mappedAmenities(s.id) } : s;
+    if (!location) return s;
+    const named = TN_NAMES[s.id];
+    return { ...s, location, amenities: mappedAmenities(s.id), ...(named && { nameFrom: named.from }) };
   });
 
 /** The stations riders see: in Tamil Nadu, with a second source that puts the same site at the pin. */
