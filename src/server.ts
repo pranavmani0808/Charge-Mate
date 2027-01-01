@@ -146,7 +146,8 @@ export default {
             styleSrc,
             "img-src 'self' data: https: https://unpkg.com",
             "font-src 'self' data: https://fonts.gstatic.com https://fonts.googleapis.com",
-            "connect-src 'self' https://*.supabase.co" +
+            // wss: Safari throws, and the whole page fails, if live updates are not allowed here
+            "connect-src 'self' https://*.supabase.co wss://*.supabase.co" +
               (isDev ? " ws: wss: http://localhost:8090 http://127.0.0.1:8090" : "") +
               API_ORIGINS,
             "frame-ancestors 'none'",
