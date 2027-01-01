@@ -30,6 +30,8 @@ import { ALL_DIRECTORY_STATIONS, LOCATION_CHECKS, powerLabel, unknownAmenities }
 import { type Amenity, type AmenityCategory } from "@/lib/types";
 import { brandLabel, directionsUrl, pageMeta } from "@/lib/discovery";
 import { getCpoAppForBrand } from "@/lib/cpo-deeplinks";
+import { AskStation } from "@/components/AskStation";
+import { logInterest } from "@/lib/station-live";
 import { StationReviewsSection } from "@/components/StationReviewsSection";
 import { ExternalLink, Smartphone } from "lucide-react";
 import {
@@ -179,6 +181,7 @@ function StationDetail() {
             <Button asChild variant="lime" className="h-11 w-full sm:w-auto">
               <a
                 href={directionsUrl(s)}
+                onClick={() => void logInterest(s.id, "directions")}
                 target="_blank"
                 rel="noopener noreferrer"
                 data-testid="directions"
@@ -202,8 +205,12 @@ function StationDetail() {
           )}
         </div>
       </div>
-      <div className="grid gap-8 py-7 lg:grid-cols-[1.1fr_1fr]">
-        <div className="min-w-0">
+      <div className="grid gap-8 py-7 lg:grid-cols-[1.1fr_1fr] lg:grid-rows-[auto_1fr]">
+        {/* On a phone, asking comes before the long details */}
+        <div className="min-w-0 empty:hidden lg:col-start-2 lg:row-start-1">
+          <AskStation station={s} />
+        </div>
+        <div className="min-w-0 lg:col-start-1 lg:row-span-2 lg:row-start-1">
           <dl className="grid grid-cols-2 gap-y-5 border-b border-border pb-6 sm:grid-cols-4">
             {[
               [Zap, "Max power", powerLabel(s)],
@@ -473,7 +480,7 @@ function StationDetail() {
           <StationReviewsSection stationId={s.id} stationName={s.name} />
         </div>
 
-        <aside>
+        <aside className="min-w-0 lg:col-start-2">
           <div className="h-[340px] md:h-[400px]">
             {s.lat && s.lng ? (
               <OpenStreetMap
@@ -496,7 +503,12 @@ function StationDetail() {
             </p>
             {s.lat && s.lng && (
               <Button asChild className="mt-5 w-full" variant="lime">
-                <a href={directionsUrl(s)} target="_blank" rel="noopener noreferrer">
+                <a
+                  href={directionsUrl(s)}
+                  onClick={() => void logInterest(s.id, "directions")}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
                   <Navigation />
                   Open in Google Maps
                 </a>

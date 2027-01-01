@@ -8,6 +8,8 @@ import { formatDistanceToNowStrict, parseISO } from "date-fns";
 import { type AvailabilityStatus, type FreshnessLevel } from "@/lib/types";
 import { formatOcpiTariffLabel } from "@/lib/ocpi-api";
 import { useCheckinSummaries } from "@/lib/rider-checkins";
+import { StaffStatus } from "@/components/StaffStatus";
+import { logInterest, staffUpdate, useStationLive } from "@/lib/station-live";
 
 export function StationCard({
   station: s,
@@ -28,6 +30,8 @@ export function StationCard({
   const statusMap = useStationStatus();
   const statusInfo = statusMap[s.id];
   const riders = useCheckinSummaries().get(s.id);
+  const staff = useStationLive().get(s.id);
+  const staffSays = staffUpdate(staff);
   const isVerified = Boolean(statusInfo?.availabilityVerified);
   const isSimulated = Boolean(statusInfo?.simulated);
   const status = (statusInfo?.status ?? "unknown") as AvailabilityStatus;
@@ -72,7 +76,7 @@ export function StationCard({
   const noHours = s.hours === "Hours not listed";
   const known = [!noPrice && priceDisplay, !noHours && s.hours].filter(Boolean);
   const missing = [
-    !(isVerified || updatedAt) && "live status",
+    !(isVerified || updatedAt || staffSays?.fresh) && "live status",
     noPrice && "price",
     noHours && "hours",
     ...unknownAmenities(s).map((a) => a.toLowerCase()),
@@ -133,6 +137,12 @@ export function StationCard({
           {connectorLabel(s)}
         </span>
       </div>
+
+      {staffSays && (
+        <div className="mb-2">
+          <StaffStatus live={staff} />
+        </div>
+      )}
 
       {/* Live status only when a network reports it; the rest is named once as not known */}
       {(isVerified || updatedAt) && (
@@ -204,6 +214,7 @@ export function StationCard({
           <Button asChild size="sm" variant="outline">
             <a
               href={directionsUrl(s)}
+              onClick={() => void logInterest(s.id, "directions")}
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`Directions to ${s.name}`}

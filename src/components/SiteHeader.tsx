@@ -1,5 +1,7 @@
 import { Link } from "@tanstack/react-router";
-import { Zap } from "lucide-react";
+import { CircleUser, Zap } from "lucide-react";
+import { useAccount } from "@/lib/account";
+
 export function Wordmark() {
   return (
     <Link to="/" className="flex shrink-0 items-center gap-2 text-foreground">
@@ -14,10 +16,11 @@ const nav = [
   { to: "/", label: "Explore" },
   { to: "/stations", label: "Stations" },
   { to: "/planner", label: "Trip planner", search: { from: "Chennai", to: "Madurai" } },
-  { to: "/partners", label: "Partners" },
+  { to: "/for-stations", label: "For stations" },
   { to: "/settings", label: "Settings" },
 ] as const;
 export function SiteHeader() {
+  const { state } = useAccount();
   return (
     <header className="border-b border-border bg-card">
       <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-8 px-5 pt-4 md:h-16 md:flex-nowrap md:px-8 md:pt-0">
@@ -35,10 +38,13 @@ export function SiteHeader() {
             </Link>
           ))}
         </nav>
-        <span className="label-mono flex shrink-0 items-center gap-1.5 text-muted-foreground">
-          <span className="size-1.5 rounded-full bg-moss" />
-          Design preview
-        </span>
+        <Link
+          to="/account"
+          className="-my-2 flex min-h-11 shrink-0 items-center gap-1.5 text-sm font-medium hover:text-moss"
+        >
+          <CircleUser className="size-4 text-moss" />
+          {state === "signed-in" ? "Your account" : "Sign in"}
+        </Link>
       </div>
     </header>
   );
@@ -47,7 +53,12 @@ export function SiteFooter() {
   return (
     <footer className="mt-auto border-t border-border">
       <div className="mx-auto flex max-w-7xl flex-wrap justify-between gap-3 px-5 py-6 text-xs text-muted-foreground md:px-8">
-        <span>ChargeMate · Tamil Nadu</span>
+        <span>
+          ChargeMate · Tamil Nadu ·{" "}
+          <Link to="/partners" className="underline">
+            Partners
+          </Link>
+        </span>
         <span>
           Station data: Open Charge Map, CC BY 4.0, Bureau of Energy Efficiency (BEE) list to 26 Oct 2025, and{" "}
           <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" className="underline">

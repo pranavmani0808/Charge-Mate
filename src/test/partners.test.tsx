@@ -4,6 +4,12 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 const insert = vi.hoisted(() => vi.fn());
 vi.mock("@/lib/supabase", () => ({ supabase: { from: () => ({ insert }) } }));
 
+// The page links to other pages; the form under test needs no router
+vi.mock("@tanstack/react-router", async (original) => ({
+  ...(await original<typeof import("@tanstack/react-router")>()),
+  Link: ({ children }: { children: React.ReactNode }) => <a>{children}</a>,
+}));
+
 import { Route } from "@/routes/partners";
 
 const Page = Route.options.component!;

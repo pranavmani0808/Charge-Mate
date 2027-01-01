@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState, useMemo, useEffect, useRef } from "react";
+import { useState, useMemo, useCallback, useEffect, useRef } from "react";
 import { haversineDistance, useGeolocation, type VehiclePosition } from "@/hooks/useGeolocation";
 import { useUserSettings } from "@/lib/UserSettingsProvider";
 import {
@@ -25,6 +25,8 @@ import { Button } from "@/components/ui/button";
 import { RouteMap, fitsSchematic } from "@/components/RouteMap";
 import { OpenStreetMap } from "@/components/OpenStreetMap";
 import { ChargeBefore } from "@/components/ChargeBefore";
+import { SaveTrip } from "@/components/SaveTrip";
+import { StaffStatus } from "@/components/StaffStatus";
 import { StationCard } from "@/components/StationCard";
 import { StationFilters } from "@/components/StationFilters";
 import { CONNECTORS, EV_PROFILES, maxKw, powerLabel } from "@/lib/demo-data";
@@ -40,6 +42,7 @@ import {
 } from "@/lib/road-network";
 import { useOcpiDirectory } from "@/lib/StationStatusProvider";
 import { useCheckinSummaries } from "@/lib/rider-checkins";
+import { logInterest, staffUpdate, useStationLive } from "@/lib/station-live";
 import { cumulativeKm, projectOnLine, stationsAlongRoute } from "@/lib/route-stations";
 import { formatDuration, planStops, stationsInReach, type TripVehicle } from "@/lib/trip-planner";
 
@@ -272,10 +275,17 @@ function Trip({
     [places],
   );
   const riderReports = useCheckinSummaries();
-  const avoided = useMemo(
-    () => matching.filter((s) => riderReports.get(s.id)?.avoid),
-    [matching, riderReports],
+  // Riders agree it is broken, or its own staff say so
+  const live = useStationLive();
+  const shouldAvoid = useCallback(
+    (id: string) => {
+      const staff = staffUpdate(live.get(id));
+      if (staff?.fresh) return staff.state === "down";
+      return Boolean(riderReports.get(id)?.avoid);
+    },
+    [live, riderReports],
   );
+  const avoided = useMemo(() => matching.filter((s) => shouldAvoid(s.id)), [matching, shouldAvoid]);
 
   // A net climb costs energy, so the same battery covers less road
   const fullRangeKm = useMemo(() => {
@@ -333,7 +343,7 @@ function Trip({
       toGoKm,
       reachable: stationsInReach({
         along: matching.filter((s) => !skip.has(s.id)),
-        around: catalog.filter((s) => matchesStation(s, filters) && !riderReports.get(s.id)?.avoid),
+        around: catalog.filter((s) => matchesStation(s, filters) && !shouldAvoid(s.id)),
         here: progress && vehiclePosition ? vehiclePosition : places.origin,
         fromKm,
         leftKm,
@@ -351,7 +361,7 @@ function Trip({
     avoided,
     catalog,
     filters,
-    riderReports,
+    shouldAvoid,
     vehiclePosition,
     vehicle,
   ]);
@@ -947,6 +957,7 @@ function Trip({
                         km {s.station.km} · {s.station.town} · {powerLabel(s.station)}
                         {s.station.detourKm >= 1 && ` · ${s.station.detourKm} km off route`}
                       </p>
+                      <StaffStatus live={live.get(s.station.id)} />
                     </div>
                     <p className="text-xs">
                       <span className="font-mono">
@@ -969,11 +980,25 @@ function Trip({
                   </span>
                 </li>
               </ol>
+              <SaveTrip
+                trip={{
+                  search: {
+                    from: trip.from,
+                    to: trip.to,
+                    model: applied.model,
+                    range: applied.range,
+                    battery: Math.round(applied.battery * 10) / 10,
+                    reserve: applied.reserve,
+                  },
+                  distance_km: Math.round(route.distanceKm),
+                  station_ids: stopIds,
+                }}
+              />
             </section>
           )}
           {avoided.length > 0 && (
             <p className="mt-4 text-xs text-muted-foreground">
-              Skipped because of recent rider reports: {avoided.map((s) => s.name).join(", ")}.
+              Skipped because staff or riders say they are not working: {avoided.map((s) => s.name).join(", ")}.
             </p>
           )}
 
@@ -997,6 +1022,7 @@ function Trip({
                   )}&waypoints=${encodeURIComponent(
                     stopStations.map((s) => `${s.lat},${s.lng}`).join("|"),
                   )}&travelmode=driving`}
+                  onClick={() => stopIds.forEach((id) => void logInterest(id, "directions"))}
                   target="_blank"
                   rel="noopener noreferrer"
                 >

@@ -89,14 +89,16 @@ function checkHttpsRedirect(request: Request): Response | null {
   return null;
 }
 
-// Without this the browser blocks calls to a hosted OCPI service
-const OCPI_ORIGIN = (() => {
+// Without these the browser blocks calls to a hosted OCPI service, or to Supabase on its own domain
+const originOf = (url: string | undefined) => {
   try {
-    return ` ${new URL(import.meta.env.VITE_OCPI_API_URL).origin}`;
+    return ` ${new URL(url!).origin}`;
   } catch {
     return "";
   }
-})();
+};
+const API_ORIGINS =
+  originOf(import.meta.env.VITE_OCPI_API_URL) + originOf(import.meta.env.VITE_SUPABASE_URL);
 
 const BASE_CSP_HEADERS = {
   "X-Content-Type-Options": "nosniff",
@@ -145,7 +147,7 @@ export default {
             styleSrc,
             "img-src 'self' data: https: https://unpkg.com",
             "font-src 'self' data: https://fonts.gstatic.com https://fonts.googleapis.com",
-            "connect-src 'self' ws: wss: https://*.supabase.co http://localhost:8090 http://127.0.0.1:8090" + OCPI_ORIGIN,
+            "connect-src 'self' ws: wss: https://*.supabase.co http://localhost:8090 http://127.0.0.1:8090" + API_ORIGINS,
             "frame-ancestors 'none'",
             "base-uri 'self'",
             "form-action 'self'",
