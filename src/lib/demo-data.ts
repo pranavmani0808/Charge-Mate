@@ -34,6 +34,7 @@ export interface Station {
   beeRecord?: string; // set only for records from the government (BEE) list
   location?: PinLocation; // set only in Tamil Nadu
   nameFrom?: string; // set when the listing has no name and another real source gave one
+  photos?: string[]; // set only for stations sent in by their staff and approved
 }
 
 // Where a Tamil Nadu pin stands and how far it could be checked against OpenStreetMap, ODbL 1.0
