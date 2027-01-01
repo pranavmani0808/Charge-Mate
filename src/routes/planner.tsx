@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState, useMemo, useEffect } from "react";
-import { useGeolocation, type VehiclePosition } from "@/hooks/useGeolocation";
+import { useState, useMemo, useEffect, useRef } from "react";
+import { haversineDistance, useGeolocation, type VehiclePosition } from "@/hooks/useGeolocation";
 import { useUserSettings } from "@/lib/UserSettingsProvider";
 import {
   ArrowLeft,
@@ -16,6 +16,7 @@ import {
   ExternalLink,
   Flag,
   Loader2,
+  LocateFixed,
   Mountain,
   TrendingUp,
   TrendingDown,
@@ -26,13 +27,14 @@ import { OpenStreetMap } from "@/components/OpenStreetMap";
 import { ChargeBefore } from "@/components/ChargeBefore";
 import { StationCard } from "@/components/StationCard";
 import { StationFilters } from "@/components/StationFilters";
-import { EV_PROFILES, maxKw, powerLabel } from "@/lib/demo-data";
-import { emptyFilters, matchesStation, CITIES, pageMeta } from "@/lib/discovery";
+import { CONNECTORS, EV_PROFILES, maxKw, powerLabel } from "@/lib/demo-data";
+import { brandLabel, emptyFilters, matchesStation, CITIES, pageMeta } from "@/lib/discovery";
 import { climbBetween } from "@/lib/dynamic-routing";
 import {
   findPlace,
   findRoute,
   loadRoadData,
+  placeLabel,
   suggestPlaces,
   type RoadData,
 } from "@/lib/road-network";
@@ -41,11 +43,31 @@ import { useCheckinSummaries } from "@/lib/rider-checkins";
 import { cumulativeKm, projectOnLine, stationsAlongRoute } from "@/lib/route-stations";
 import { formatDuration, planStops, stationsInReach, type TripVehicle } from "@/lib/trip-planner";
 
+/** The whole trip is in the address, so Back, refresh and shared links keep it. */
+interface TripSearch {
+  from: string;
+  to: string;
+  model?: string;
+  range?: number;
+  battery?: number;
+  reserve?: number;
+}
+
 export const Route = createFileRoute("/planner")({
-  validateSearch: (s: Record<string, unknown>) => ({
-    from: typeof s["from"] === "string" ? s["from"] : "Chennai",
-    to: typeof s["to"] === "string" ? s["to"] : "Madurai",
-  }),
+  validateSearch: (s: Record<string, unknown>): TripSearch => {
+    const num = (key: string, min: number, max: number) => {
+      const v = Number(s[key] ?? NaN);
+      return v >= min && v <= max ? { [key]: v } : {};
+    };
+    return {
+      from: typeof s["from"] === "string" ? s["from"] : "Chennai",
+      to: typeof s["to"] === "string" ? s["to"] : "Madurai",
+      ...(EV_PROFILES.some((p) => p.id === s["model"]) ? { model: s["model"] as string } : {}),
+      ...num("range", 30, 700),
+      ...num("battery", 1, 100),
+      ...num("reserve", 0, 50),
+    };
+  },
   head: () =>
     pageMeta(
       "Trip planner",
@@ -60,22 +82,49 @@ const CARDS_AT_FIRST = 24;
 
 function Planner() {
   const search = Route.useSearch();
+  const navigate = Route.useNavigate();
+  const address = JSON.stringify(search);
+  const submitted = useRef(address);
+  // Start the form afresh for a link or Back, but not for the trip it has just submitted
+  const [form, setForm] = useState({ address, id: 0 });
+  if (form.address !== address) {
+    setForm({ address, id: address === submitted.current ? form.id : form.id + 1 });
+  }
   return (
-    <Trip key={`${search.from}-${search.to}`} initialFrom={search.from} initialTo={search.to} />
+    <Trip
+      key={form.id}
+      initial={search}
+      onPlan={(next) => {
+        submitted.current = JSON.stringify(next);
+        void navigate({ search: next, resetScroll: false });
+      }}
+    />
   );
 }
 
-function Trip({ initialFrom, initialTo }: { initialFrom: string; initialTo: string }) {
-  const [from, setFrom] = useState(initialFrom);
-  const [to, setTo] = useState(initialTo);
-  const [trip, setTrip] = useState({ from: initialFrom, to: initialTo });
+function Trip({
+  initial,
+  onPlan,
+}: {
+  initial: TripSearch;
+  onPlan: (next: Required<TripSearch>) => void;
+}) {
+  const [from, setFrom] = useState(initial.from);
+  const [to, setTo] = useState(initial.to);
+  const [trip, setTrip] = useState({ from: initial.from, to: initial.to });
+  const [locating, setLocating] = useState(false);
+  const mapRef = useRef<HTMLElement>(null);
   const { position, error: geoError, enabled, request: requestLocation } = useGeolocation();
   const { settings } = useUserSettings();
   const { catalog } = useOcpiDirectory();
-  const [model, setModel] = useState(() => settings.defaultEvModel || "custom");
-  const [range, setRange] = useState(() => settings.realHighwayRangeKm || 300);
-  const [battery, setBattery] = useState(() => settings.defaultStartingBattery || 80);
-  const [reserve, setReserve] = useState(() => settings.batteryReservePercent || 10);
+  const [model, setModel] = useState(() => initial.model ?? (settings.defaultEvModel || "custom"));
+  const [range, setRange] = useState(() => initial.range ?? (settings.realHighwayRangeKm || 300));
+  const [battery, setBattery] = useState(
+    () => initial.battery ?? (settings.defaultStartingBattery || 80),
+  );
+  const [reserve, setReserve] = useState(
+    () => initial.reserve ?? (settings.batteryReservePercent || 10),
+  );
   const [advanced, setAdvanced] = useState(false);
   const [filters, setFilters] = useState({ ...emptyFilters });
   const [sort, setSort] = useState("route");
@@ -120,6 +169,22 @@ function Trip({ initialFrom, initialTo }: { initialFrom: string; initialTo: stri
         : undefined,
     [position],
   );
+
+  // Fill in the nearest town once, only after the rider asked for it
+  useEffect(() => {
+    if (!locating || !roads) return;
+    if (position) {
+      const { latitude, longitude } = position.coords;
+      let best = roads.places[0];
+      let bestKm = Infinity;
+      for (const p of roads.places) {
+        const km = haversineDistance(latitude, longitude, p.lat, p.lng);
+        if (km < bestKm) [best, bestKm] = [p, km];
+      }
+      if (best) setFrom(placeLabel(best));
+    }
+    if (position || geoError) setLocating(false);
+  }, [locating, roads, position, geoError]);
 
   const places = useMemo(
     () =>
@@ -194,7 +259,10 @@ function Trip({ initialFrom, initialTo }: { initialFrom: string; initialTo: stri
       batteryKwh: own ? settings.usableBatteryKwh : profile.batteryKwh,
       maxDcKw: own ? settings.maxDcFastChargeKw : profile.maxChargeKw,
       maxAcKw: settings.maxAcChargeKw,
-      connector: profile.connector,
+      connector:
+        own && (CONNECTORS as string[]).includes(settings.chargingPortType)
+          ? (settings.chargingPortType as TripVehicle["connector"])
+          : profile.connector,
     };
   }, [applied, settings]);
 
@@ -306,6 +374,11 @@ function Trip({ initialFrom, initialTo }: { initialFrom: string; initialTo: stri
     };
   }, [progress, route, stops, plan, trip.to]);
 
+  const showMap = (onlyIfBelow = false) => {
+    const map = mapRef.current;
+    if (!map || (onlyIfBelow && window.matchMedia("(min-width: 1024px)").matches)) return;
+    map.scrollIntoView({ block: "start", behavior: "smooth" });
+  };
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
     setTrip({ from, to });
@@ -313,6 +386,9 @@ function Trip({ initialFrom, initialTo }: { initialFrom: string; initialTo: stri
     setSelected(undefined);
     setShowAll(false);
     setIsNavigating(false);
+    onPlan({ from, to, model, range, battery: Math.round(battery * 10) / 10, reserve });
+    // On a phone the answer is below the form
+    showMap(true);
   };
   const handleStartNavigation = () => {
     setIsNavigating(true);
@@ -321,8 +397,14 @@ function Trip({ initialFrom, initialTo }: { initialFrom: string; initialTo: stri
   const handleStopNavigation = () => setIsNavigating(false);
   const showOnMap = (id: string) => {
     setSelected(id);
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    showMap();
   };
+
+  // With a full plan the stops come first; without one, or on the road, the warning does
+  const warnFirst = !plan?.ok || isNavigating;
+  const chargeList = chargeBefore && (
+    <ChargeBefore {...chargeBefore} destination={trip.to} onMap={showOnMap} />
+  );
 
   const via = route?.highways.slice(0, 4).join(" · ") ?? "";
   // Public DC tariffs seen on Indian highways, ₹ per kWh
@@ -342,7 +424,6 @@ function Trip({ initialFrom, initialTo }: { initialFrom: string; initialTo: stri
           </Link>
           <h1 className="text-3xl font-semibold">Plan your charging stops.</h1>
         </div>
-        <span className="label-mono text-muted-foreground">Trip planner</span>
       </div>
       <div className="grid border-y border-border lg:grid-cols-[300px_1fr]">
         <aside className="border-b border-border py-6 lg:border-b-0 lg:border-r lg:pr-6">
@@ -352,22 +433,37 @@ function Trip({ initialFrom, initialTo }: { initialFrom: string; initialTo: stri
               Trip details
             </h2>
             <div className="relative space-y-3">
-              <label className="block text-xs font-medium">
-                From
+              <div className="text-xs font-medium">
+                <div className="flex items-center justify-between">
+                  <label htmlFor="planner-from">From</label>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      requestLocation();
+                      setLocating(true);
+                    }}
+                    className="-my-3 inline-flex items-center gap-1 py-3 pl-3 font-normal text-moss hover:underline"
+                  >
+                    <LocateFixed className="size-3.5" />
+                    {locating ? "Finding you" : "Use my location"}
+                  </button>
+                </div>
                 <input
+                  id="planner-from"
                   aria-label="Origin"
                   required
                   list="trip-cities"
                   className="field-input mt-1.5 pr-12"
                   value={from}
+                  onFocus={(e) => e.target.select()}
                   onChange={(e) => setFrom(e.target.value)}
                 />
-              </label>
+              </div>
               <Button
                 type="button"
                 variant="outline"
                 size="icon"
-                className="absolute right-3 top-[53px] z-10 size-7"
+                className="absolute right-2 top-[52px] z-10 size-8 pointer-coarse:top-[48px]"
                 title="Swap endpoints"
                 aria-label="Swap origin and destination"
                 onClick={() => {
@@ -385,6 +481,7 @@ function Trip({ initialFrom, initialTo }: { initialFrom: string; initialTo: stri
                   list="trip-cities"
                   className="field-input mt-1.5 pr-12"
                   value={to}
+                  onFocus={(e) => e.target.select()}
                   onChange={(e) => setTo(e.target.value)}
                 />
               </label>
@@ -393,6 +490,11 @@ function Trip({ initialFrom, initialTo }: { initialFrom: string; initialTo: stri
                   <option key={c} value={c} />
                 ))}
               </datalist>
+              {geoError && !isNavigating && (
+                <p role="status" className="text-xs text-destructive">
+                  {geoError}
+                </p>
+              )}
             </div>
             <div className="space-y-4 border-t border-border pt-5">
               <label className="block text-xs font-medium">
@@ -516,7 +618,7 @@ function Trip({ initialFrom, initialTo }: { initialFrom: string; initialTo: stri
             </Button>
           </form>
         </aside>
-        <section className="relative min-w-0 py-5 lg:pl-6">
+        <section ref={mapRef} className="relative min-w-0 scroll-mt-2 py-5 lg:pl-6">
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
             <h2 className="text-sm font-semibold">
               {trip.from} → {trip.to}
@@ -536,7 +638,7 @@ function Trip({ initialFrom, initialTo }: { initialFrom: string; initialTo: stri
                         : "text-muted-foreground hover:text-foreground"
                     }`}
                   >
-                    OpenStreetMap
+                    Map
                   </button>
                   <button
                     type="button"
@@ -547,7 +649,7 @@ function Trip({ initialFrom, initialTo }: { initialFrom: string; initialTo: stri
                         : "text-muted-foreground hover:text-foreground"
                     }`}
                   >
-                    Schematic
+                    Diagram
                   </button>
                 </div>
               )}
@@ -633,7 +735,8 @@ function Trip({ initialFrom, initialTo }: { initialFrom: string; initialTo: stri
                     <button
                       type="button"
                       onClick={handleStopNavigation}
-                      className="text-muted-foreground hover:text-foreground"
+                      aria-label="Stop navigation"
+                      className="-m-3 p-3 text-muted-foreground hover:text-foreground"
                     >
                       <X className="size-4" />
                     </button>
@@ -663,10 +766,12 @@ function Trip({ initialFrom, initialTo }: { initialFrom: string; initialTo: stri
               )}
 
               {detail && !isNavigating && (
-                <div className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-md border border-moss bg-card p-4">
+                <div
+                  className={`mt-3 flex flex-wrap items-center justify-between gap-3 rounded-md border border-moss bg-card p-4 ${mapEngine === "osm" || !schematicFits ? "sm:hidden" : ""}`}
+                >
                   <div>
                     <p className="text-xs text-moss">
-                      km {detail.km} · {detail.brand}
+                      km {detail.km} · {brandLabel(detail.brand)}
                     </p>
                     <p className="mt-1 text-sm font-semibold">{detail.name}</p>
                     <p className="mt-1 text-xs text-muted-foreground">
@@ -726,16 +831,14 @@ function Trip({ initialFrom, initialTo }: { initialFrom: string; initialTo: stri
 
       {route && plan && !problem && (
         <>
-          {chargeBefore && (
-            <ChargeBefore {...chargeBefore} destination={trip.to} onMap={showOnMap} />
-          )}
+          {warnFirst && chargeList}
           {outsideTamilNadu && (
             <p className="my-4 text-sm text-muted-foreground">
               ChargeMate only shows verified stations in Tamil Nadu for now, so the rest of this
               trip has none listed.
             </p>
           )}
-          <section className="grid gap-5 border-b border-border py-6 sm:grid-cols-2 lg:grid-cols-5">
+          <section className="grid grid-cols-2 gap-x-4 gap-y-5 border-b border-border py-6 lg:grid-cols-5">
             {[
               [
                 "Trip distance",
@@ -879,7 +982,7 @@ function Trip({ initialFrom, initialTo }: { initialFrom: string; initialTo: stri
             <div className="py-4 grid gap-3 sm:grid-cols-2">
               <Button variant="lime" className="w-full gap-2" onClick={handleStartNavigation}>
                 <NavigationIcon className="size-4" />
-                Start In-App Navigation
+                Start navigation here
               </Button>
               <Button
                 asChild
@@ -898,11 +1001,13 @@ function Trip({ initialFrom, initialTo }: { initialFrom: string; initialTo: stri
                   rel="noopener noreferrer"
                 >
                   <ExternalLink className="size-4" />
-                  Export to Google Maps
+                  Open in Google Maps
                 </a>
               </Button>
             </div>
           )}
+
+          {!warnFirst && chargeList}
 
           <section className="py-7">
             <div className="mb-5 flex flex-wrap items-center justify-between gap-3">

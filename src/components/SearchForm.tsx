@@ -2,47 +2,27 @@ import { useState, useEffect } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { ArrowUpDown, ArrowRight, LocateFixed } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { CITIES } from "@/lib/discovery";
-import { useGeolocation, haversineDistance } from "@/hooks/useGeolocation";
-import { ALL_DIRECTORY_STATIONS } from "@/lib/demo-data";
+import { CITIES, nearestTown } from "@/lib/discovery";
+import { useGeolocation } from "@/hooks/useGeolocation";
 
-export function SearchForm({
-  initialFrom = "Chennai",
-  initialTo = "Madurai",
-  compact = false,
-}: {
-  initialFrom?: string;
-  initialTo?: string;
-  compact?: boolean;
-}) {
-  const [from, setFrom] = useState(initialFrom);
-  const [to, setTo] = useState(initialTo);
+export function SearchForm() {
+  const [from, setFrom] = useState("Chennai");
+  const [to, setTo] = useState("Madurai");
+  const [locating, setLocating] = useState(false);
   const navigate = useNavigate();
-  const { position, request: requestLocation, enabled } = useGeolocation();
+  const { position, error, request } = useGeolocation();
 
-  // Find nearest town when location becomes available
+  // Fill in the nearest town once, only after the rider asked for it
   useEffect(() => {
-    if (position?.coords) {
-      const uLat = position.coords.latitude;
-      const uLng = position.coords.longitude;
-      let minDistance = Infinity;
-      let closestTown = "";
+    if (!locating) return;
+    if (position) setFrom(nearestTown(position.coords.latitude, position.coords.longitude));
+    if (position || error) setLocating(false);
+  }, [locating, position, error]);
 
-      ALL_DIRECTORY_STATIONS.forEach((s) => {
-        if (s.lat && s.lng) {
-          const d = haversineDistance(uLat, uLng, s.lat, s.lng);
-          if (d < minDistance) {
-            minDistance = d;
-            closestTown = s.town.replace(/^Near /, "");
-          }
-        }
-      });
-
-      if (closestTown && closestTown !== from) {
-        setFrom(closestTown);
-      }
-    }
-  }, [position]);
+  const swap = () => {
+    setFrom(to);
+    setTo(from);
+  };
 
   return (
     <form
@@ -50,79 +30,82 @@ export function SearchForm({
         e.preventDefault();
         navigate({ to: "/planner", search: { from, to } });
       }}
-      className={compact ? "space-y-3" : "grid items-end gap-3 md:grid-cols-[1fr_auto_1fr_auto]"}
     >
-      <label className="block text-xs font-medium">
-        <span className="flex items-center justify-between">
-          From
-          <button
-            type="button"
-            onClick={() => requestLocation()}
-            className="inline-flex items-center gap-1 text-[11px] font-normal text-moss hover:underline"
-            title="Use current GPS location"
-          >
-            <LocateFixed className="size-3" />
-            {enabled ? (position ? "Location applied" : "Locating...") : "Use my location"}
-          </button>
-        </span>
-        <input
-          aria-label="Origin"
-          list="route-cities"
-          required
-          className="field-input mt-2"
-          value={from}
-          onChange={(e) => setFrom(e.target.value)}
-        />
-      </label>
-      <Button
-        title="Swap origin and destination"
-        aria-label="Swap origin and destination"
-        variant="ghost"
-        size="icon"
-        type="button"
-        onClick={() => {
-          setFrom(to);
-          setTo(from);
-        }}
-        className={compact ? "ml-auto flex h-7" : "hidden md:flex"}
-      >
-        <ArrowUpDown />
-      </Button>
-      <label className="block text-xs font-medium">
-        To
-        <input
-          aria-label="Destination"
-          list="route-cities"
-          required
-          className="field-input mt-2"
-          value={to}
-          onChange={(e) => setTo(e.target.value)}
-        />
-      </label>
-      <datalist id="route-cities">
-        {CITIES.map((c) => (
-          <option key={c} value={c} />
-        ))}
-      </datalist>
-      <Button variant="lime" type="submit" className={compact ? "w-full" : "h-11"}>
-        {compact ? "Update route" : "Plan a trip"}
-        <ArrowRight />
-      </Button>
-      {!compact && (
+      <div className="grid items-end gap-3 md:grid-cols-[1fr_auto_1fr_auto]">
+        <div>
+          <div className="flex min-h-6 items-center justify-between text-xs font-medium">
+            <label htmlFor="trip-from">From</label>
+            <button
+              type="button"
+              onClick={() => {
+                request();
+                setLocating(true);
+              }}
+              className="-my-2 inline-flex items-center gap-1 py-2 pl-3 font-normal text-moss hover:underline"
+            >
+              <LocateFixed className="size-3.5" />
+              {locating ? "Finding you" : "Use my location"}
+            </button>
+          </div>
+          <input
+            id="trip-from"
+            aria-label="Origin"
+            list="route-cities"
+            required
+            className="field-input mt-2"
+            value={from}
+            onFocus={(e) => e.target.select()}
+            onChange={(e) => setFrom(e.target.value)}
+          />
+        </div>
         <Button
-          title="Swap origin and destination"
+          title="Swap start and destination"
           aria-label="Swap origin and destination"
-          className="md:hidden"
-          variant="outline"
+          variant="ghost"
+          size="icon"
           type="button"
-          onClick={() => {
-            setFrom(to);
-            setTo(from);
-          }}
+          onClick={swap}
+          className="hidden h-11 md:flex"
         >
           <ArrowUpDown />
-          Swap endpoints
         </Button>
+        <div>
+          <div className="flex min-h-6 items-center justify-between text-xs font-medium">
+            <label htmlFor="trip-to">To</label>
+            <button
+              type="button"
+              onClick={swap}
+              className="-my-2 inline-flex items-center gap-1 py-2 pl-3 font-normal text-moss hover:underline md:hidden"
+            >
+              <ArrowUpDown className="size-3.5" />
+              Swap
+            </button>
+          </div>
+          <input
+            id="trip-to"
+            aria-label="Destination"
+            list="route-cities"
+            required
+            className="field-input mt-2"
+            value={to}
+            onFocus={(e) => e.target.select()}
+            onChange={(e) => setTo(e.target.value)}
+          />
+        </div>
+        <datalist id="route-cities">
+          {CITIES.map((c) => (
+            <option key={c} value={c} />
+          ))}
+        </datalist>
+        <Button variant="lime" type="submit" className="h-11">
+          Plan a trip
+          <ArrowRight />
+        </Button>
+      </div>
+      {error && (
+        <p role="status" className="mt-3 text-xs text-destructive">
+          {error}
+        </p>
       )}
     </form>
   );

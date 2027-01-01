@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import {
   ArrowRight,
@@ -26,16 +26,18 @@ export const Route = createFileRoute("/")({
     ),
   component: Explore,
 });
+const CITIES_AT_FIRST = 12;
 function Explore() {
   const [city, setCity] = useState("");
-  const [connector, setConnector] = useState("");
-  const [power, setPower] = useState("");
+  const [allCities, setAllCities] = useState(false);
+  const navigate = useNavigate();
   const [state, setState] = useState("Tamil Nadu");
   // A search looks through every state; browsing shows the main cities of one.
   const query = city.trim().toLowerCase();
-  const cities = (
-    query ? citiesIn("").filter((c) => c.name.toLowerCase().includes(query)) : citiesIn(state)
-  ).slice(0, 24);
+  const matching = query
+    ? citiesIn("").filter((c) => c.name.toLowerCase().includes(query))
+    : citiesIn(state).slice(0, 36);
+  const cities = matching.slice(0, allCities ? undefined : CITIES_AT_FIRST);
   return (
     <main className="mx-auto w-full max-w-7xl px-5 pb-12 md:px-8">
       <section className="border-b border-border pb-8 pt-9 md:pt-12">
@@ -60,9 +62,9 @@ function Explore() {
                 asChild
                 variant="outline"
                 size="sm"
-                className="h-7 gap-1.5 text-xs text-moss hover:border-moss"
+                className="gap-1.5 text-moss hover:border-moss"
               >
-                <Link to="/stations" search={{ nearby: "true" }}>
+                <Link to="/stations" search={{ nearby: true }}>
                   <LocateFixed className="size-3.5" />
                   Nearby chargers
                 </Link>
@@ -73,39 +75,44 @@ function Explore() {
               </span>
             </div>
           </div>
-          <label className="relative mt-5 block">
-            <Search className="absolute left-3 top-3.5 size-4 text-muted-foreground" />
-            <input
-              aria-label="Search city or location"
-              className="field-input pl-10"
-              value={city}
-              onChange={(e) => setCity(e.target.value)}
-              placeholder="Search a city in Tamil Nadu"
-            />
-          </label>
+          <form
+            role="search"
+            className="mt-5 flex gap-2"
+            onSubmit={(e) => {
+              e.preventDefault();
+              navigate({ to: "/stations", search: { q: city.trim() } });
+            }}
+          >
+            <label className="relative block min-w-0 flex-1">
+              <Search className="absolute left-3 top-3.5 size-4 text-muted-foreground" />
+              <input
+                aria-label="Search city, station or operator"
+                type="search"
+                enterKeyHint="search"
+                className="field-input pl-10"
+                value={city}
+                onChange={(e) => setCity(e.target.value)}
+                placeholder="City, station or operator"
+              />
+            </label>
+            <Button type="submit" variant="outline" className="h-11">
+              Search
+            </Button>
+          </form>
           <div className="mt-4 flex flex-wrap gap-2">
             {CONNECTORS.slice(0, 3).map((c) => (
-              <Button
-                key={c}
-                variant={connector === c ? "secondary" : "outline"}
-                size="sm"
-                aria-pressed={connector === c}
-                onClick={() => setConnector(connector === c ? "" : c)}
-              >
-                <PlugZap />
-                {c}
+              <Button key={c} asChild variant="outline" size="sm">
+                <Link to="/stations" search={{ connector: c }}>
+                  <PlugZap />
+                  {c}
+                </Link>
               </Button>
             ))}
-            <span className="mx-1 hidden self-stretch border-l border-border sm:block" />
             {POWER_TIERS.map((t) => (
-              <Button
-                key={t.id}
-                variant={power === t.id ? "secondary" : "outline"}
-                size="sm"
-                aria-pressed={power === t.id}
-                onClick={() => setPower(power === t.id ? "" : t.id)}
-              >
-                {t.label}
+              <Button key={t.id} asChild variant="outline" size="sm">
+                <Link to="/stations" search={{ power: t.id }}>
+                  {t.label}
+                </Link>
               </Button>
             ))}
           </div>
@@ -135,11 +142,11 @@ function Explore() {
                 <Link
                   key={name}
                   to="/stations"
-                  search={{ q: "", city: name, connector, power, state: query ? "" : state }}
+                  search={{ city: name }}
                   className="flex min-w-0 items-center justify-between gap-2 border-b border-border py-3 text-sm hover:text-moss"
                 >
-                  <span>{name}</span>
-                  <span className="flex items-center gap-2 text-xs text-muted-foreground">
+                  <span className="truncate">{name}</span>
+                  <span className="flex shrink-0 items-center gap-2 text-xs text-muted-foreground">
                     {count}
                     <ArrowUpRight className="size-3.5" />
                   </span>
@@ -150,9 +157,22 @@ function Explore() {
           {!cities.length && (
             <p className="py-5 text-sm text-muted-foreground">
               {query
-                ? "No matching city. Try Chennai or Bengaluru."
+                ? "No city with that name. Press Search to look through station names and operators."
                 : "Stations here list no city yet."}
             </p>
+          )}
+          {matching.length > CITIES_AT_FIRST && (
+            <Button
+              variant="ghost"
+              size="sm"
+              className="mt-2 w-full"
+              aria-expanded={allCities}
+              onClick={() => setAllCities(!allCities)}
+            >
+              {allCities
+                ? "Show fewer cities"
+                : `Show ${matching.length - CITIES_AT_FIRST} more cities`}
+            </Button>
           )}
           <p className="mt-3 text-xs text-muted-foreground">
             Counts are Open Charge Map, OpenStreetMap and BEE government listings within{" "}
@@ -197,7 +217,7 @@ function Explore() {
             </p>
           </div>
           <Button asChild variant="ghost" size="sm">
-            <Link to="/stations" search={{ q: "", connector, power, state: "" }}>
+            <Link to="/stations">
               All stations <ArrowRight />
             </Link>
           </Button>

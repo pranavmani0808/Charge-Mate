@@ -34,13 +34,13 @@ function renderWithProviders(ui: React.ReactNode) {
 }
 
 describe("OCPI Frontend Integration & Availability Display", () => {
-  it("shows 'Availability unknown' instead of inventing live availability when unverified", async () => {
+  it("says live status is not known instead of inventing live availability when unverified", async () => {
     const sampleStation: Station = STATIONS[0]!;
     renderWithProviders(<StationCard station={sampleStation} />);
 
     expect(await screen.findByText(sampleStation.name)).toBeInTheDocument();
-    expect(screen.getByText("Availability unknown")).toBeInTheDocument();
-    expect(screen.getByText("Unknown")).toBeInTheDocument();
+    expect(screen.getByText(/^Not known: live status/)).toBeInTheDocument();
+    expect(screen.queryByText(/Free ·/)).not.toBeInTheDocument();
   });
 
   it("maps OCPI StationSummaryDto into verified EVSE counts and formats tariff price", () => {

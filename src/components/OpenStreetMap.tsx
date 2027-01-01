@@ -6,6 +6,7 @@ import {
   powerLabel,
   type Station,
 } from "@/lib/demo-data";
+import { brandLabel } from "@/lib/discovery";
 import { useStationStatus } from "@/lib/StationStatusProvider";
 import { type AvailabilityStatus } from "@/lib/types";
 import { type VehiclePosition } from "@/hooks/useGeolocation";
@@ -71,6 +72,10 @@ export function OpenStreetMap({
   const vehicleMarkerRef = useRef<any>(null);
   const accuracyCircleRef = useRef<any>(null);
   const statusMap = useStationStatus();
+  /** Where the map was looking, so a redraw for the same trip does not jump back out */
+  const viewRef = useRef<{ of: unknown; center: any; zoom: number } | null>(null);
+  const clickedRef = useRef<string | null>(null);
+  const shownSelectionRef = useRef(selectedId);
   const [isFollowing, setIsFollowing] = useState(followVehicle);
   const [showOnlyStops, setShowOnlyStops] = useState(true);
 
@@ -113,8 +118,11 @@ export function OpenStreetMap({
         center: [22, 79],
         zoom: 5,
         zoomControl: true,
-        scrollWheelZoom: true,
+        scrollWheelZoom: false, // the page keeps scrolling until the map is clicked
+        preferCanvas: true,
       });
+      map.on("focus", () => map.scrollWheelZoom.enable());
+      map.on("blur", () => map.scrollWheelZoom.disable());
 
       mapInstanceRef.current = map;
 
@@ -194,7 +202,7 @@ export function OpenStreetMap({
 
       // Filter displayed stations: if suggestedStopIds is provided and showOnlyStops is on, display only those stops
       const stationsToRender = (suggestedStopIds && suggestedStopIds.length > 0 && showOnlyStops)
-        ? stations.filter((s) => suggestedStopIds.includes(s.id))
+        ? stations.filter((s) => suggestedStopIds.includes(s.id) || s.id === selectedId)
         : stations;
 
       // Markers for EV Charging Stations
@@ -207,6 +215,27 @@ export function OpenStreetMap({
         const isSelected = s.id === selectedId;
         const stopIndex = suggestedStopIds ? suggestedStopIds.indexOf(s.id) : -1;
         const isSuggestedStop = stopIndex !== -1;
+
+        // Many stations at once are plain dots: quick to draw and no meaningless numbers
+        if (!hasRoute && stationsToRender.length > 1) {
+          L.circleMarker([s.lat, s.lng], {
+            radius: isSelected ? 11 : 8,
+            color: isSelected ? "#1b382b" : "#ffffff",
+            weight: 2,
+            fillColor: isSelected ? "#E2F163" : "#2D6A4F",
+            fillOpacity: 1,
+          })
+            .addTo(map)
+            .on("click", () => {
+              clickedRef.current = s.id;
+              onSelect(s.id);
+            })
+            .bindTooltip(`<strong>${escapeHtml(s.name)}</strong> (${powerLabel(s)})`, {
+              direction: "top",
+              offset: [0, -8],
+            });
+          return;
+        }
         // If showing suggested stops, label as 1, 2, 3... or the global station number
         const displayLabel = isSuggestedStop ? String(stopIndex + 1) : (STATION_NUMBER[s.id] ?? 1);
 
@@ -242,6 +271,7 @@ export function OpenStreetMap({
         const marker = L.marker([s.lat, s.lng], { icon: markerIcon }).addTo(map);
 
         marker.on("click", () => {
+          clickedRef.current = s.id;
           onSelect(s.id);
         });
 
@@ -253,13 +283,31 @@ export function OpenStreetMap({
       });
 
       // A trip shows the whole road; otherwise fit the stations
-      if (routeLine) {
+      const shows = customPolyline ?? stations;
+      const last = viewRef.current;
+      const chosen = stations.find((s) => s.id === selectedId);
+      const isNewChoice = selectedId !== shownSelectionRef.current;
+      shownSelectionRef.current = selectedId;
+      if (last?.of === shows) {
+        map.setView(last.center, last.zoom, { animate: false });
+        // Picked from a list rather than on the map: go and show it
+        if (isNewChoice && chosen?.lat && chosen.lng && clickedRef.current !== selectedId) {
+          map.setView([chosen.lat, chosen.lng], Math.max(last.zoom, 12), { animate: false });
+        }
+      } else if (routeLine) {
         map.fitBounds(routeLine.getBounds(), { padding: [40, 40] });
       } else if (boundsCoords.length === 1) {
         map.setView(boundsCoords[0]!, 14);
       } else if (boundsCoords.length > 1) {
         map.fitBounds(L.latLngBounds(boundsCoords), { padding: [40, 40] });
       }
+
+      clickedRef.current = null;
+      const remember = () => {
+        viewRef.current = { of: shows, center: map.getCenter(), zoom: map.getZoom() };
+      };
+      remember();
+      map.on("moveend", remember);
 
       // Ensure leaflet tiles and dimensions compute properly
       setTimeout(() => {
@@ -277,6 +325,9 @@ export function OpenStreetMap({
         mapInstanceRef.current.remove();
         mapInstanceRef.current = null;
       }
+      // These lived on the map that was just removed
+      vehicleMarkerRef.current = null;
+      accuracyCircleRef.current = null;
     };
   }, [stations, suggestedStopIds, showOnlyStops, selectedId, origin, destination, customPolyline]);
 
@@ -379,35 +430,30 @@ export function OpenStreetMap({
       {/* Leaflet OpenStreetMap Container */}
       <div ref={mapContainerRef} className="h-full w-full z-0" />
 
-      {/* Floating Top Banner info */}
-      <div className="label-mono absolute right-3 top-3 z-[400] hidden border border-border bg-card/95 px-2.5 py-1 text-xs text-muted-foreground shadow-sm backdrop-blur-sm sm:block">
-        {origin && destination
-          ? `${origin} → ${destination}`
-          : "OpenStreetMap"}
-      </div>
-
-      <div className="label-mono absolute left-14 top-3 z-[400] border border-border bg-card/95 px-2.5 py-1 text-xs text-muted-foreground shadow-sm backdrop-blur-sm">
-        {customPolyline ? "Route on real roads" : "OpenStreetMap"}
-      </div>
+      {customPolyline && (
+        <div className="label-mono absolute left-14 top-3 z-[400] hidden border border-border bg-card/95 px-2.5 py-1 text-xs text-muted-foreground shadow-sm backdrop-blur-sm sm:block">
+          Route on real roads
+        </div>
+      )}
 
       {/* Toggle between planned stops only vs all stations along corridor */}
       {suggestedStopIds && suggestedStopIds.length > 0 && (
-        <div className="absolute right-3 top-12 z-[400] flex items-center rounded-md border border-border bg-card/95 p-1 text-xs shadow-md backdrop-blur-sm">
+        <div className="absolute right-3 top-3 z-[400] flex items-center rounded-md border border-border bg-card/95 p-1 text-xs shadow-md backdrop-blur-sm">
           <button
             type="button"
             onClick={() => setShowOnlyStops(true)}
-            className={`rounded px-2 py-1 font-medium transition-colors ${
+            className={`rounded px-2 py-1 font-medium pointer-coarse:min-h-9 transition-colors ${
               showOnlyStops
                 ? "bg-moss text-white shadow-xs"
                 : "text-muted-foreground hover:text-foreground"
             }`}
           >
-            ⚡ {suggestedStopIds.length} Charging Stops
+            ⚡ {suggestedStopIds.length} {suggestedStopIds.length === 1 ? "stop" : "stops"}
           </button>
           <button
             type="button"
             onClick={() => setShowOnlyStops(false)}
-            className={`rounded px-2 py-1 font-medium transition-colors ${
+            className={`rounded px-2 py-1 font-medium pointer-coarse:min-h-9 transition-colors ${
               !showOnlyStops
                 ? "bg-moss text-white shadow-xs"
                 : "text-muted-foreground hover:text-foreground"
@@ -423,7 +469,7 @@ export function OpenStreetMap({
         <button
           type="button"
           onClick={handleFollowToggle}
-          className={`absolute left-3 top-3 z-[400] flex items-center gap-1.5 rounded-md border px-2.5 py-1.5 text-xs font-medium shadow-sm backdrop-blur-sm transition-colors ${
+          className={`absolute bottom-3 left-3 z-[400] flex min-h-10 items-center gap-1.5 rounded-md border px-3 py-1.5 text-xs font-medium shadow-sm backdrop-blur-sm transition-colors ${
             isFollowing
               ? "border-moss bg-moss text-white"
               : "border-border bg-card/95 text-muted-foreground hover:text-foreground"
@@ -437,19 +483,20 @@ export function OpenStreetMap({
 
       {/* Station Details Preview Popup */}
       {activeStation && (
-        <div className="absolute bottom-5 right-3 z-[500] w-80 max-w-[calc(100%-24px)] rounded-md border border-border bg-card/95 p-4 text-card-foreground shadow-xl backdrop-blur-md animate-in fade-in slide-in-from-bottom-2">
+        <div className={`${customPolyline ? "hidden sm:block" : ""} absolute bottom-5 right-3 z-[500] w-80 max-w-[calc(100%-24px)] rounded-md border border-border bg-card/95 p-4 text-card-foreground shadow-xl backdrop-blur-md animate-in fade-in slide-in-from-bottom-2`}>
           <div className="flex items-start justify-between gap-2 border-b border-border pb-2">
             <div className="min-w-0">
               <span className="text-[11px] font-medium text-moss">
-                Stop {STATION_NUMBER[activeStation.id]} · {activeStation.brand}
+                {brandLabel(activeStation.brand)}
               </span>
               <h4 className="mt-0.5 truncate text-sm font-semibold">{activeStation.name}</h4>
             </div>
             <button
               type="button"
               onClick={() => onSelect("")}
-              className="text-muted-foreground hover:text-foreground text-sm font-bold px-1"
+              className="-mr-2 -mt-2 grid size-10 shrink-0 place-items-center text-sm font-bold text-muted-foreground hover:text-foreground"
               title="Close"
+              aria-label="Close station"
             >
               ✕
             </button>
@@ -460,12 +507,14 @@ export function OpenStreetMap({
               <span>Town / City:</span>
               <span className="font-medium text-foreground">{activeStation.town}</span>
             </div>
-            <div className="flex items-center justify-between">
-              <span>From trip start:</span>
-              <span className="font-mono text-foreground">
-                {activeStation.km} km ({activeStation.detourKm} km off route)
-              </span>
-            </div>
+            {customPolyline && (
+              <div className="flex items-center justify-between">
+                <span>From trip start:</span>
+                <span className="font-mono text-foreground">
+                  {activeStation.km} km ({activeStation.detourKm} km off route)
+                </span>
+              </div>
+            )}
             <div className="flex items-center justify-between">
               <span>Max Power:</span>
               <span className="font-semibold text-foreground">{powerLabel(activeStation)}</span>
@@ -498,7 +547,7 @@ export function OpenStreetMap({
             <Link
               to="/station/$id"
               params={{ id: activeStation.id }}
-              className="inline-flex w-full items-center justify-center gap-1 rounded bg-lime px-2.5 py-1.5 text-xs font-semibold text-lime-foreground transition-colors hover:opacity-90"
+              className="inline-flex w-full items-center justify-center gap-1 rounded bg-lime px-2.5 py-2.5 text-xs font-semibold text-lime-foreground transition-colors hover:opacity-90"
             >
               Station details →
             </Link>

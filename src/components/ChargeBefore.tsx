@@ -5,9 +5,9 @@ import { Button } from "@/components/ui/button";
 import { powerLabel } from "@/lib/demo-data";
 import { MIN_CHOICES, type Reachable } from "@/lib/trip-planner";
 
-const SHOWN_AT_FIRST = 8;
+const SHOWN_AT_FIRST = 4;
 /** Lists up to this long are shown whole. */
-const SHORT_LIST = 12;
+const SHORT_LIST = 6;
 
 /** Shown when the range left does not cover the trip: where the rider can still charge. */
 export function ChargeBefore({

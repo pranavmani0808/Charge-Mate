@@ -62,9 +62,10 @@ export const BRANDS = [
 ] as const;
 export const CONNECTORS: Connector[] = ["CCS2", "Type 2", "CHAdeMO", "Bharat DC-001"];
 export const POWER_TIERS = [
-  { id: "60", label: "60 kW", min: 60, max: 119 },
-  { id: "120", label: "120 kW", min: 120, max: 179 },
-  { id: "180", label: "180 kW+", min: 180, max: 9999 },
+  { id: "slow", label: "Under 25 kW", min: 0.1, max: 24.9 },
+  { id: "25", label: "25–59 kW", min: 25, max: 59.9 },
+  { id: "60", label: "60–119 kW", min: 60, max: 119.9 },
+  { id: "120", label: "120 kW+", min: 120, max: 9999 },
 ] as const;
 
 export interface EVProfile {
