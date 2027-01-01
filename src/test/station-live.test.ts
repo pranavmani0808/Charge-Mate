@@ -8,6 +8,8 @@ const at = (state: StationLive["state"], hoursAgo: number): StationLive => ({
   note: "",
   state_at: new Date(now - hoursAgo * 3600_000).toISOString(),
   phone: null,
+  max_kw: null,
+  price_per_kwh: null,
 });
 
 describe("What station staff say", () => {

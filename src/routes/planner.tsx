@@ -1,6 +1,9 @@
+import { useQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState, useMemo, useCallback, useEffect, useRef } from "react";
 import { haversineDistance, useGeolocation, type VehiclePosition } from "@/hooks/useGeolocation";
+import { useAccount } from "@/lib/account";
+import { myDetails } from "@/lib/account-data";
 import { useUserSettings } from "@/lib/UserSettingsProvider";
 import {
   ArrowLeft,
@@ -153,6 +156,25 @@ function Trip({
       active = false;
     };
   }, [attempt]);
+
+  // The signed-in driver's saved car and range, unless the link already says
+  const account = useAccount();
+  const saved = useQuery({
+    queryKey: ["my-details", account.user?.id],
+    queryFn: myDetails,
+    enabled: Boolean(account.user),
+  }).data;
+  const [usedSaved, setUsedSaved] = useState(false);
+  if (saved && !usedSaved) {
+    setUsedSaved(true);
+    if (initial.range === undefined && initial.model === undefined) {
+      const known = EV_PROFILES.find((p) => p.name.toLowerCase() === saved.car.toLowerCase());
+      const mine = { model: known?.id ?? "custom", range: Math.min(saved.range_km, 700) };
+      setModel(mine.model);
+      setRange(mine.range);
+      setApplied((now) => ({ ...now, ...mine }));
+    }
+  }
 
   const activeProfile = EV_PROFILES.find((p) => p.id === model) ?? EV_PROFILES[0]!;
   const handleModelChange = (id: string) => {
@@ -957,6 +979,14 @@ function Trip({
                         km {s.station.km} · {s.station.town} · {powerLabel(s.station)}
                         {s.station.detourKm >= 1 && ` · ${s.station.detourKm} km off route`}
                       </p>
+                      <p className="mt-1 text-xs">
+                        {s.station.amenities.length
+                          ? `Nearby: ${s.station.amenities
+                              .slice(0, 4)
+                              .map((a) => a.name)
+                              .join(", ")}`
+                          : "Food and facilities: not known"}
+                      </p>
                       <StaffStatus live={live.get(s.station.id)} />
                     </div>
                     <p className="text-xs">
@@ -998,7 +1028,8 @@ function Trip({
           )}
           {avoided.length > 0 && (
             <p className="mt-4 text-xs text-muted-foreground">
-              Skipped because staff or riders say they are not working: {avoided.map((s) => s.name).join(", ")}.
+              Skipped because staff or riders say they are not working:{" "}
+              {avoided.map((s) => s.name).join(", ")}.
             </p>
           )}
 
