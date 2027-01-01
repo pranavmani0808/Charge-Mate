@@ -162,6 +162,7 @@ function StationDetail() {
               <p className="mt-1 text-xs">
                 <span className="font-medium text-foreground">{LOCATION_CHECKS[s.location.check]}.</span>{" "}
                 {s.location.why}.
+                {s.nameFrom && ` Station name from ${s.nameFrom}.`}
               </p>
             </div>
           )}
