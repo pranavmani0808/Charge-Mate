@@ -10,6 +10,10 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AccountRouteImport } from './routes/account'
+import { Route as AdminRouteImport } from './routes/admin'
+import { Route as ForStationsRouteImport } from './routes/for-stations'
+import { Route as OwnerRouteImport } from './routes/owner'
 import { Route as PartnersRouteImport } from './routes/partners'
 import { Route as PlannerRouteImport } from './routes/planner'
 import { Route as SettingsRouteImport } from './routes/settings'
@@ -20,6 +24,26 @@ import { Route as StationIdRouteImport } from './routes/station.$id'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AccountRoute = AccountRouteImport.update({
+  id: '/account',
+  path: '/account',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ForStationsRoute = ForStationsRouteImport.update({
+  id: '/for-stations',
+  path: '/for-stations',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OwnerRoute = OwnerRouteImport.update({
+  id: '/owner',
+  path: '/owner',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PartnersRoute = PartnersRouteImport.update({
@@ -55,6 +79,10 @@ const StationIdRoute = StationIdRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/account': typeof AccountRoute
+  '/admin': typeof AdminRoute
+  '/for-stations': typeof ForStationsRoute
+  '/owner': typeof OwnerRoute
   '/partners': typeof PartnersRoute
   '/planner': typeof PlannerRoute
   '/settings': typeof SettingsRoute
@@ -64,6 +92,10 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/account': typeof AccountRoute
+  '/admin': typeof AdminRoute
+  '/for-stations': typeof ForStationsRoute
+  '/owner': typeof OwnerRoute
   '/partners': typeof PartnersRoute
   '/planner': typeof PlannerRoute
   '/settings': typeof SettingsRoute
@@ -74,6 +106,10 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/account': typeof AccountRoute
+  '/admin': typeof AdminRoute
+  '/for-stations': typeof ForStationsRoute
+  '/owner': typeof OwnerRoute
   '/partners': typeof PartnersRoute
   '/planner': typeof PlannerRoute
   '/settings': typeof SettingsRoute
@@ -85,6 +121,10 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/account'
+    | '/admin'
+    | '/for-stations'
+    | '/owner'
     | '/partners'
     | '/planner'
     | '/settings'
@@ -94,6 +134,10 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/account'
+    | '/admin'
+    | '/for-stations'
+    | '/owner'
     | '/partners'
     | '/planner'
     | '/settings'
@@ -103,6 +147,10 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/account'
+    | '/admin'
+    | '/for-stations'
+    | '/owner'
     | '/partners'
     | '/planner'
     | '/settings'
@@ -113,6 +161,10 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AccountRoute: typeof AccountRoute
+  AdminRoute: typeof AdminRoute
+  ForStationsRoute: typeof ForStationsRoute
+  OwnerRoute: typeof OwnerRoute
   PartnersRoute: typeof PartnersRoute
   PlannerRoute: typeof PlannerRoute
   SettingsRoute: typeof SettingsRoute
@@ -128,6 +180,34 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/account': {
+      id: '/account'
+      path: '/account'
+      fullPath: '/account'
+      preLoaderRoute: typeof AccountRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/for-stations': {
+      id: '/for-stations'
+      path: '/for-stations'
+      fullPath: '/for-stations'
+      preLoaderRoute: typeof ForStationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/owner': {
+      id: '/owner'
+      path: '/owner'
+      fullPath: '/owner'
+      preLoaderRoute: typeof OwnerRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/partners': {
@@ -177,6 +257,10 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AccountRoute: AccountRoute,
+  AdminRoute: AdminRoute,
+  ForStationsRoute: ForStationsRoute,
+  OwnerRoute: OwnerRoute,
   PartnersRoute: PartnersRoute,
   PlannerRoute: PlannerRoute,
   SettingsRoute: SettingsRoute,

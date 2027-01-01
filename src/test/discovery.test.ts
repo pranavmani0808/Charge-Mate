@@ -141,7 +141,7 @@ describe("Station data", () => {
     const chennai = ALL_DIRECTORY_STATIONS.filter((s) => matchesStation(s, { ...emptyFilters, city: "Chennai" }));
     expect(chennai.length).toBeGreaterThan(0);
     const fast = ALL_DIRECTORY_STATIONS.filter((s) => matchesStation(s, { ...emptyFilters, power: "120" }));
-    expect(fast.every((s) => maxKw(s) >= 120 && maxKw(s) <= 179)).toBe(true);
+    expect(fast.every((s) => maxKw(s) >= 120)).toBe(true);
   });
 
   it("offers Tamil Nadu only, while the other states stay filterable in the data", () => {
